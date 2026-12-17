@@ -10,17 +10,27 @@ Run them from the repository root, not from this directory.
 
 ## Watch out for this first
 
-**`build_mech_index.py` is not in this repo** — it lives in a local folder and
-reads `index.html` from an *uploads* directory rather than from the repository.
-If you run it before repointing it at the repo, it will overwrite the home page
-and undo:
+**`build_mech_index.py` (and `mech_page.py`) sit in the repository root, but
+they are not runnable from the repo.** They still read their inputs from an
+*uploads* directory (`/mnt/user-data/uploads/index.html`, `mechs.json`) and
+write to `/mnt/user-data/outputs/for-site/`, and they import helpers that are
+not committed (`site_links.py`, `_home_feature.html`, `_page_css.html`). They
+are also served as-is by the static host, since they live outside
+`build-scripts/`.
+
+If you run `build_mech_index.py` against an uploads copy of `index.html` that
+is older than the repo's, then copy its output over the live page, it will
+undo:
 
 - the featured-guide shuffle block, which now swaps a real `<img>` `src` and
   `srcset` rather than a CSS background,
 - the section jump strip,
-- the position of the about strip, which sits below the tools now.
+- the position of the about strip, which sits below the tools now,
+- the shared header and footer, which `apply_chrome.py` and
+  `apply_footer.py` maintain (re-run both afterwards).
 
-Point it at the repo copy, or run it and then re-apply those three by hand.
+Upload the repo's current `index.html` before running it, or re-apply those by
+hand afterwards.
 
 ## Images
 

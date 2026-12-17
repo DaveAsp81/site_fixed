@@ -24,6 +24,40 @@
     <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
     <meta name="theme-color" content="#ff8c00">
     <style>
+        .site-search {
+            display: flex;
+            gap: 10px;
+            max-width: 620px;
+            margin: 0 0 30px;
+        }
+        .site-search input {
+            flex: 1;
+            background: #141414;
+            border: 1px solid #2a2a2a;
+            border-left: 3px solid #ff8c00;
+            border-radius: 8px;
+            color: #e8e8e8;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1rem;
+            padding: 11px 14px;
+            outline: none;
+        }
+        .site-search input:focus { border-color: #ff8c00; }
+        .site-search input::placeholder { color: #8b8b8b; }
+        .site-search button {
+            background: rgba(255,140,0,0.12);
+            border: 1px solid rgba(255,140,0,0.45);
+            color: #ff8c00;
+            border-radius: 8px;
+            padding: 0 20px;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            font-size: 0.82rem;
+            cursor: pointer;
+        }
+        .site-search button:hover { background: rgba(255,140,0,0.2); }
         .mech-card-image {
             background-color: #0d0d0d;
             background-size: contain;
@@ -106,6 +140,11 @@
         <p class="mech-intro">That is what these are. Every guide covers the full variant list with Battle Value and Alpha Strike figures, per-era faction availability off the Master Unit List, how to pilot the chassis, how to kill one, and how our <a href="/opfor-command" style="color:#ff8c00;">AI opponent</a> handles it in a solo game.</p>
         <p class="mech-intro">Every variant gets a verdict. If you want to know exactly what those verdicts mean and how the Trap rating is calculated, <a href="/rating-scale" style="color:#ff8c00;">the rating scale is written down here</a>.</p>
 
+        <form class="site-search" action="search.html" method="get" role="search">
+            <input type="search" name="q" placeholder="Search the whole site" aria-label="Search the site" autocomplete="off">
+            <button type="submit">Search</button>
+        </form>
+
         <div class="articles-grid" style="margin-top:36px;">
             <div class="article-card">
                 <div class="article-card-image mech-card-image"><img src="assets/images/marauder-schematic-356.webp" srcset="assets/images/marauder-schematic-356.webp 356w" sizes="(min-width: 700px) 230px, calc(100vw - 60px)" width="356" height="554" alt="" loading="lazy" decoding="async"></div>
@@ -152,20 +191,180 @@
                     <a href="/highlander" class="read-more">Read More &rarr;</a>
                 </div>
             </div>
+            <div class="article-card">
+                <div class="article-card-image mech-card-image"><img src="assets/images/battlemaster-schematic.webp" width="366" height="641" alt="" loading="lazy" decoding="async"></div>
+                <div class="article-card-content">
+                    <h3>BattleMaster</h3>
+                    <p class="mech-card-meta">85 tons &middot; Inner Sphere &middot; 32 variants</p>
+                    <p>It holds its PPC like a rifle and can throw it away. Every variant ranked, plus the ComStar filing error that armed the Draconis Combine by accident.</p>
+                    <a href="/battlemaster" class="read-more">Read More &rarr;</a>
+                </div>
+            </div>
+            <div class="article-card">
+                <div class="article-card-image mech-card-image"><img src="assets/images/bushwacker-schematic.webp" width="430" height="396" alt="" loading="lazy" decoding="async"></div>
+                <div class="article-card-content">
+                    <h3>Bushwacker</h3>
+                    <p class="mech-card-meta">55 tons &middot; Inner Sphere &middot; 6 variants</p>
+                    <p>A failed design, saved by schematics stolen from Clan Jade Falcon. Every variant ranked, and why the low profile nearly killed it.</p>
+                    <a href="/bushwacker" class="read-more">Read More &rarr;</a>
+                </div>
+            </div>
+            <div class="article-card">
+                <div class="article-card-image mech-card-image"><img src="assets/images/axman-schematic.webp" width="480" height="672" alt="" loading="lazy" decoding="async"></div>
+                <div class="article-card-content">
+                    <h3>Axman</h3>
+                    <p class="mech-card-meta">65 tons &middot; Inner Sphere &middot; 8 variants</p>
+                    <p>Built as a symbol of Federated Commonwealth unity, and the variant list records that union coming apart. Plus five tonnes of hatchet.</p>
+                    <a href="/axman" class="read-more">Read More &rarr;</a>
+                </div>
+            </div>
+            <div class="article-card">
+                <div class="article-card-image mech-card-image"><img src="assets/images/timber-wolf-schematic.webp" width="390" height="410" alt="" loading="lazy" decoding="async"></div>
+                <div class="article-card-content">
+                    <h3>Timber Wolf (Mad Cat)</h3>
+                    <p class="mech-card-meta">75 tons &middot; Clan OmniMech &middot; 20 variants</p>
+                    <p>Named after a targeting computer that could not decide between a Marauder and a Catapult. Every configuration ranked, and what an OmniMech actually changes.</p>
+                    <a href="/timber-wolf" class="read-more">Read More &rarr;</a>
+                </div>
+            </div>
+            <div class="article-card">
+                <div class="article-card-image mech-card-image"><img src="assets/images/ostroc-schematic.webp" width="480" height="521" alt="" loading="lazy" decoding="async"></div>
+                <div class="article-card-content">
+                    <h3>Ostroc</h3>
+                    <p class="mech-card-meta">60 tons &middot; Inner Sphere &middot; 15 variants</p>
+                    <p>Rare because the factory was small, rarer once it was destroyed, then passed over for upgrades because it was rare. Every variant ranked.</p>
+                    <a href="/ostroc" class="read-more">Read More &rarr;</a>
+                </div>
+            </div>
+            <div class="article-card">
+                <div class="article-card-image mech-card-image"><img src="assets/images/thunderbolt-schematic.webp" width="460" height="518" alt="" loading="lazy" decoding="async"></div>
+                <div class="article-card-content">
+                    <h3>Thunderbolt</h3>
+                    <p class="mech-card-meta">65 tons &middot; Mixed &middot; 30 variants</p>
+                    <p>The oldest mech on the site, built by a nation with no BattleMech experience, and famous for one very specific piece of advice: park it in a lake.</p>
+                    <a href="/thunderbolt" class="read-more">Read More &rarr;</a>
+                </div>
+            </div>
+            <div class="article-card">
+                <div class="article-card-image mech-card-image"><img src="assets/images/enforcer-schematic.webp" width="470" height="433" alt="" loading="lazy" decoding="async"></div>
+                <div class="article-card-content">
+                    <h3>Enforcer</h3>
+                    <p class="mech-card-meta">50 tons &middot; Inner Sphere &middot; 5 variants</p>
+                    <p>A flaw its own engineers tried to fix and gave up on, left broken on purpose. Every variant ranked, and the unbuilt Star League design it was built from.</p>
+                    <a href="/enforcer" class="read-more">Read More &rarr;</a>
+                </div>
+            </div>
+            <div class="article-card">
+                <div class="article-card-image mech-card-image"><img src="assets/images/awesome-schematic.webp" width="620" height="517" alt="" loading="lazy" decoding="async"></div>
+                <div class="article-card-content">
+                    <h3>Awesome</h3>
+                    <p class="mech-card-meta">80 tons &middot; Mixed &middot; 16 variants</p>
+                    <p>Three PPCs, twenty-eight heat sinks, and not one weapon that needs ammunition. Soldiers say the only defence against an Awesome is another Awesome.</p>
+                    <a href="/awesome" class="read-more">Read More &rarr;</a>
+                </div>
+            </div>
+            <div class="article-card">
+                <div class="article-card-image mech-card-image"><img src="assets/images/catapult-schematic.webp" width="282" height="461" alt="" loading="lazy" decoding="async"></div>
+                <div class="article-card-content">
+                    <h3>Catapult</h3>
+                    <p class="mech-card-meta">65 tons &middot; Inner Sphere &middot; 19 variants</p>
+                    <p>The Star League tried it for three years and turned it down. Three centuries later, whole invasions were launched just to capture the ones left.</p>
+                    <a href="/catapult" class="read-more">Read More &rarr;</a>
+                </div>
+            </div>
+            <div class="article-card">
+                <div class="article-card-image mech-card-image"><img src="assets/images/rifleman-schematic.webp" width="470" height="638" alt="" loading="lazy" decoding="async"></div>
+                <div class="article-card-content">
+                    <h3>Rifleman</h3>
+                    <p class="mech-card-meta">60 tons &middot; Mixed &middot; 23 variants</p>
+                    <p>An anti-aircraft gun everyone kept using as a front-line brawler. The awful heat management made sense for the job it was actually built for.</p>
+                    <a href="/rifleman" class="read-more">Read More &rarr;</a>
+                </div>
+            </div>
+            <div class="article-card">
+                <div class="article-card-image mech-card-image"><img src="assets/images/centurion-schematic.webp" width="470" height="579" alt="" loading="lazy" decoding="async"></div>
+                <div class="article-card-content">
+                    <h3>Centurion</h3>
+                    <p class="mech-card-meta">50 tons &middot; Inner Sphere &middot; 25 variants</p>
+                    <p>Its own autocannon is so unreliable the standard fix is tearing the whole gun out. Every variant ranked, plus the story of Yen-Lo-Wang across three generations.</p>
+                    <a href="/centurion" class="read-more">Read More &rarr;</a>
+                </div>
+            </div>
+            <div class="article-card">
+                <div class="article-card-image mech-card-image"><img src="assets/images/shadow-hawk-schematic.webp" width="700" height="775" alt="" loading="lazy" decoding="async"></div>
+                <div class="article-card-content">
+                    <h3>Shadow Hawk</h3>
+                    <p class="mech-card-meta">55 tons &middot; Inner Sphere &middot; 26 variants</p>
+                    <p>Sarna called it a bad &#x27;Mech and the comments argued for months. Every variant ranked, plus why pilots were trained to cover their own wounds with the mech&#x27;s hands.</p>
+                    <a href="/shadow-hawk" class="read-more">Read More &rarr;</a>
+                </div>
+            </div>
+            <div class="article-card">
+                <div class="article-card-image mech-card-image"><img src="assets/images/dire-wolf-schematic.webp" width="700" height="617" alt="" loading="lazy" decoding="async"></div>
+                <div class="article-card-content">
+                    <h3>Dire Wolf (Daishi)</h3>
+                    <p class="mech-card-meta">100 tons &middot; Clan OmniMech &middot; 15 variants</p>
+                    <p>Clan Wolf designed it. Clan Smoke Jaguar built it first, in a Trial fought before the blueprints were finished. Every configuration ranked, and why only two of the fifteen ever carried a jump jet.</p>
+                    <a href="/dire-wolf" class="read-more">Read More &rarr;</a>
+                </div>
+            </div>
+            <div class="article-card">
+                <div class="article-card-image mech-card-image"><img src="assets/images/summoner-schematic.webp" width="700" height="617" alt="" loading="lazy" decoding="async"></div>
+                <div class="article-card-content">
+                    <h3>Summoner (Thor)</h3>
+                    <p class="mech-card-meta">70 tons &middot; Clan OmniMech &middot; 17 variants</p>
+                    <p>Victor Steiner-Davion named this one himself, after a battle at Trellwan. Every configuration ranked, and why all seventeen of them carry jump five.</p>
+                    <a href="/summoner" class="read-more">Read More &rarr;</a>
+                </div>
+            </div>
+            <div class="article-card">
+                <div class="article-card-image mech-card-image"><img src="assets/images/mad-dog-schematic.webp" width="700" height="630" alt="" loading="lazy" decoding="async"></div>
+                <div class="article-card-content">
+                    <h3>Mad Dog (Vulture)</h3>
+                    <p class="mech-card-meta">60 tons &middot; Clan OmniMech &middot; 15 variants</p>
+                    <p>Clan Smoke Jaguar named it as a deliberate insult to Clan Wolf and Clan Coyote, whose designs it borrows from. Every configuration ranked, and why only one of fifteen ever jumps.</p>
+                    <a href="/mad-dog" class="read-more">Read More &rarr;</a>
+                </div>
+            </div>
+            <div class="article-card">
+                <div class="article-card-image mech-card-image"><img src="assets/images/crusader-schematic.webp" width="700" height="770" alt="" loading="lazy" decoding="async"></div>
+                <div class="article-card-content">
+                    <h3>Crusader</h3>
+                    <p class="mech-card-meta">65 tons &middot; Inner Sphere &middot; 28 variants</p>
+                    <p>The barrel-shaped forearm baffles started as a fix for exhaust damage. Every variant ranked, and how it quietly completes the Warhammer, Marauder and Thunderbolt as Star League&#x27;s big four.</p>
+                    <a href="/crusader" class="read-more">Read More &rarr;</a>
+                </div>
+            </div>
+            <div class="article-card">
+                <div class="article-card-image mech-card-image"><img src="assets/images/griffin-schematic.webp" width="309" height="418" alt="" loading="lazy" decoding="async"></div>
+                <div class="article-card-content">
+                    <h3>Griffin</h3>
+                    <p class="mech-card-meta">55 tons &middot; Inner Sphere &middot; 24 variants</p>
+                    <p>Built as a heavy, filed as a medium, and still the one to hand a new pilot. Every variant ranked, and why you should not jump and fire the PPC on the same turn.</p>
+                    <a href="/griffin" class="read-more">Read More &rarr;</a>
+                </div>
+            </div>
+            <div class="article-card">
+                <div class="article-card-image mech-card-image"><img src="assets/images/archer-schematic.webp" width="516" height="600" alt="" loading="lazy" decoding="async"></div>
+                <div class="article-card-content">
+                    <h3>Archer</h3>
+                    <p class="mech-card-meta">70 tons &middot; Inner Sphere &middot; 26 variants</p>
+                    <p>The cockpit sits in the central torso, not the head, and one specific configuration in the record is literally Jaime Wolf&#x27;s own machine. Every variant ranked.</p>
+                    <a href="/archer" class="read-more">Read More &rarr;</a>
+                </div>
+            </div>
+            <div class="article-card">
+                <div class="article-card-image mech-card-image"><img src="assets/images/commando-schematic.webp" width="657" height="568" alt="" loading="lazy" decoding="async"></div>
+                <div class="article-card-content">
+                    <h3>Commando</h3>
+                    <p class="mech-card-meta">25 tons &middot; Inner Sphere &middot; 24 variants</p>
+                    <p>The 25-tonne scout that helped win the first large-scale battle ever fought between BattleMechs, then spent a quarter century drawn with its head on backwards by mistake. Every variant ranked.</p>
+                    <a href="/commando" class="read-more">Read More &rarr;</a>
+                </div>
+            </div>
         </div>
 
-        <div class="coming-soon">
-            <h3>Next up</h3>
-            <ul>
-                <li>BattleMaster</li>
-                <li>Timber Wolf</li>
-                <li>Awesome</li>
-                <li>Catapult</li>
-                <li>Thunderbolt</li>
-                <li>Rifleman</li>
-            </ul>
-            <p>New chassis guides go up regularly. If there is one you want moved to the front of the queue, <a href="mailto:DaveAsp81@gmail.com" style="color:#ff8c00;">let me know</a>.</p>
-        </div>
+
 
     </div>
 

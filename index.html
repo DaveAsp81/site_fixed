@@ -222,7 +222,7 @@
         }
         .affiliate-note {
             font-size: 0.75rem;
-            color:#8b8b8b;
+            color: #8b8b8b;
             margin: 8px 0 0;
         }
 
@@ -269,6 +269,9 @@
             background-position: center;
             min-height: 250px;
         }
+        /* Fill the plate without letting each schematic's own aspect ratio
+           set the card height, so the shuffle never changes the layout. */
+        .mech-feature-img > img { position: absolute; inset: 0; }
         .mech-feature-body { padding: 26px 30px; flex: 1; }
         .mech-feature-tag {
             font-family: 'Rajdhani', sans-serif;
@@ -382,23 +385,16 @@
 
     <div class="container">
 
-        <!-- ── SECTION JUMP ──────────────────────────────────────── -->
-        <nav class="page-jump" aria-label="Jump to a section">
-            <span class="page-jump-label" id="jump-label">Jump to</span>
-            <a href="#tools">Tools</a>
-            <a href="#solo">Playing solo</a>
-            <a href="#getting-started">Getting started</a>
-            <a href="#mechs">Mech guides</a>
-            <a href="#gameplay">Gameplay</a>
-            <a href="#lore">Lore</a>
-            <a href="#painting">Painting</a>
-            <a href="#gear">Gear</a>
-        </nav>
+        <!-- ── ABOUT STRIP ───────────────────────────────────────── -->
+        <div class="about-strip">
+            <p>This site is run by David — host of the <strong>BattleTech Down Under</strong> YouTube channel. I've been playing and painting BattleTech for years and built these tools and guides because the ones I wanted didn't exist. If something's wrong or missing, <a href="mailto:DaveAsp81@gmail.com" style="color:#ff8c00;">let me know</a>.</p>
+            <a href="https://www.youtube.com/@DaveAsp81" target="_blank" class="yt-btn" rel="noopener">▶ Watch on YouTube</a>
+        </div>
 
         <!-- ── LANCE BUILDER ─────────────────────────────────────── -->
         <div class="tool-hero" id="tools">
             <div class="tool-hero-text">
-                <h2>Lance Builder</h2>
+                <h2>Lance Command Console</h2>
                 <p>The lance builder built for the table, not the wiki. Filter by faction and era, track Battle Value and tonnage in real time, preview 'Mech loadouts, and print your roster sheet. Over 600 chassis and 3,700 variants from the full MUL database.</p>
                 <div class="tool-hero-features">
                     <span class="tool-pill">620 Chassis</span>
@@ -411,7 +407,7 @@
                 <a href="lance-builder.html" class="tool-hero-cta">⚙ Open Lance Builder →</a>
             </div>
             <div class="tool-hero-preview" aria-hidden="true">
-                <div class="ph">LANCE BUILDER</div>
+                <div class="ph">LANCE COMMAND CONSOLE</div>
                 <div class="sep"></div>
                 <div class="pv">Faction: <span style="color:#ff8c00">House Davion</span></div>
                 <div class="pv">Era: <span style="color:#ff8c00">Clan Invasion</span></div>
@@ -423,7 +419,7 @@
                 <div class="sep"></div>
                 <div class="pv">Total: <span style="color:#ff8c00">3,841 BV / 195t</span></div>
                 <div class="sep"></div>
-                <div class="pv-dim" style="font-size:0.75rem;">[ PRINT ROSTER ] [ EXPORT ]</div>
+                <div style="color:#8b8b8b; font-size:0.75rem;">[ PRINT ROSTER ] [ EXPORT ]</div>
             </div>
         </div>
 
@@ -460,15 +456,6 @@
             </div>
         </div>
 
-        <!-- ── ABOUT STRIP ───────────────────────────────────────── -->
-        <!-- Moved below the tools: this used to sit between the hero and
-             the Lance Builder, pushing the thing people came for 1,263px
-             down the page on a phone. -->
-        <div class="about-strip">
-            <p>This site is run by David — host of the <strong>BattleTech Down Under</strong> YouTube channel. I've been playing and painting BattleTech for years and built these tools and guides because the ones I wanted didn't exist. If something's wrong or missing, <a href="mailto:DaveAsp81@gmail.com" style="color:#ff8c00;">let me know</a>.</p>
-            <a href="https://www.youtube.com/@DaveAsp81" target="_blank" class="yt-btn" rel="noopener">▶ Watch on YouTube</a>
-        </div>
-
         <!-- ── GETTING STARTED ───────────────────────────────────── -->
         <div class="section-divider" id="getting-started">
             <h2>Getting Started</h2>
@@ -502,13 +489,13 @@
 
         <!-- ── GAMEPLAY ──────────────────────────────────────────── -->
         
-        <p class="section-more"><a href="guides.html#getting-started">All 4 getting started articles &rarr;</a></p><div class="section-divider" id="mechs">
+        <p class="section-more"><a href="guides.html#getting-started">All 4 getting started articles &rarr;</a></p>        <div class="section-divider" id="mechs">
             <h2>Mech Guides</h2>
         </div>
         <p style="color:#bbb; line-height:1.7; max-width:820px; margin:0 0 26px;">Every variant ranked, with the numbers behind each call. Not just what a mech is, but how it actually plays and what it costs you when it goes wrong.</p>
 
         <a class="mech-feature" id="mechFeature" href="marauder.html">
-            <div class="mech-feature-img"><img src="assets/images/marauder-schematic-356.webp" srcset="assets/images/marauder-schematic-356.webp 356w" sizes="(min-width: 700px) 230px, calc(100vw - 60px)" width="356" height="554" id="mechFeatureImg" alt="" loading="lazy" decoding="async"></div>
+            <div class="mech-feature-img" id="mechFeatureImg"><img src="assets/images/marauder-schematic-356.webp" srcset="assets/images/marauder-schematic-356.webp 356w" sizes="(min-width: 700px) 230px, calc(100vw - 60px)" width="356" height="554" alt="" loading="lazy" decoding="async"></div>
             <div class="mech-feature-body">
                 <span class="mech-feature-tag">Featured guide</span>
                 <h3 id="mechFeatureName">Marauder</h3>
@@ -518,19 +505,16 @@
             </div>
         </a>
 
-        <p class="mech-feature-all">More guides: <a href="marauder.html">Marauder</a> &middot; <a href="warhammer.html">Warhammer</a> &middot; <a href="atlas.html">Atlas</a> &middot; <a href="locust.html">Locust</a> &middot; <a href="highlander.html">Highlander</a> &middot; <a href="mechs.html">all mech guides &rarr;</a></p>
+        <p class="mech-feature-all">More guides: <a href="marauder.html">Marauder</a> &middot; <a href="warhammer.html">Warhammer</a> &middot; <a href="atlas.html">Atlas</a> &middot; <a href="locust.html">Locust</a> &middot; <a href="highlander.html">Highlander</a> &middot; <a href="battlemaster.html">BattleMaster</a> &middot; <a href="bushwacker.html">Bushwacker</a> &middot; <a href="axman.html">Axman</a> &middot; <a href="timber-wolf.html">Timber Wolf (Mad Cat)</a> &middot; <a href="ostroc.html">Ostroc</a> &middot; <a href="thunderbolt.html">Thunderbolt</a> &middot; <a href="enforcer.html">Enforcer</a> &middot; <a href="awesome.html">Awesome</a> &middot; <a href="catapult.html">Catapult</a> &middot; <a href="rifleman.html">Rifleman</a> &middot; <a href="centurion.html">Centurion</a> &middot; <a href="shadow-hawk.html">Shadow Hawk</a> &middot; <a href="dire-wolf.html">Dire Wolf (Daishi)</a> &middot; <a href="summoner.html">Summoner (Thor)</a> &middot; <a href="mad-dog.html">Mad Dog (Vulture)</a> &middot; <a href="crusader.html">Crusader</a> &middot; <a href="griffin.html">Griffin</a> &middot; <a href="archer.html">Archer</a> &middot; <a href="commando.html">Commando</a> &middot; <a href="mechs.html">all mech guides &rarr;</a></p>
 
 <script>
 /* Shuffle the featured guide on each load. The card above is already filled
    in server-side, so this only ever swaps one real guide for another: with
    JavaScript off, or before this runs, the page still shows a guide and a
    working link. Every guide also keeps a link in the row underneath, so the
-   shuffle never costs any of them an internal link.
-
-   The schematic used to be a CSS background on the wrapper. It is a real
-   <img> with a srcset now, so the swap has to set src and srcset. */
+   shuffle never costs any of them an internal link. */
 (function () {
-    var guides = [{"href":"marauder.html","chassis":"Marauder","tons":75,"tech":"Inner Sphere","variants":36,"blurb":"The most recognisable heavy in the game, and the one most people play wrong. Every variant ranked, the heat maths behind the 3R, and how to kill one.","src":"assets/images/marauder-schematic-356.webp","srcset":"assets/images/marauder-schematic-356.webp 356w","w":356,"h":554},{"href":"warhammer.html","chassis":"Warhammer","tons":70,"tech":"Inner Sphere","variants":31,"blurb":"Designed in 2515 and still in service in the ilClan era. Every variant ranked, the heat maths, and why nobody ever managed to replace the original.","src":"assets/images/warhammer-card-480.webp","srcset":"assets/images/warhammer-card-480.webp 480w","w":640,"h":540},{"href":"atlas.html","chassis":"Atlas","tons":100,"tech":"Inner Sphere","variants":28,"blurb":"Every Atlas carries the same armour. What changes is what sits underneath, and half the modern fits give away the one quality the design exists for.","src":"assets/images/atlas-schematic-480.webp","srcset":"assets/images/atlas-schematic-480.webp 480w","w":480,"h":765},{"href":"locust.html","chassis":"Locust","tons":20,"tech":"Inner Sphere","variants":24,"blurb":"Nobody wanted to pilot one and everybody fielded one anyway. Every variant ranked, and why the cheapest mech in the game outlasted almost everything.","src":"assets/images/locust-schematic-480.webp","srcset":"assets/images/locust-schematic-480.webp 480w","w":560,"h":674},{"href":"highlander.html","chassis":"Highlander","tons":90,"tech":"Inner Sphere","variants":13,"blurb":"Pilots invented death from above during the trial runs, and the designers went back and reinforced the legs so they could keep doing it. Every variant ranked.","src":"assets/images/highlander-schematic-480.webp","srcset":"assets/images/highlander-schematic-480.webp 480w","w":520,"h":520}];
+    var guides = [{"href":"marauder.html","chassis":"Marauder","tons":75,"tech":"Inner Sphere","variants":36,"image":"assets/images/marauder-schematic.png","blurb":"The most recognisable heavy in the game, and the one most people play wrong. Every variant ranked, the heat maths behind the 3R, and how to kill one."},{"href":"warhammer.html","chassis":"Warhammer","tons":70,"tech":"Inner Sphere","variants":31,"image":"assets/images/warhammer-card.webp","blurb":"Designed in 2515 and still in service in the ilClan era. Every variant ranked, the heat maths, and why nobody ever managed to replace the original."},{"href":"atlas.html","chassis":"Atlas","tons":100,"tech":"Inner Sphere","variants":28,"image":"assets/images/atlas-schematic.webp","blurb":"Every Atlas carries the same armour. What changes is what sits underneath, and half the modern fits give away the one quality the design exists for."},{"href":"locust.html","chassis":"Locust","tons":20,"tech":"Inner Sphere","variants":24,"image":"assets/images/locust-schematic.webp","blurb":"Nobody wanted to pilot one and everybody fielded one anyway. Every variant ranked, and why the cheapest mech in the game outlasted almost everything."},{"href":"highlander.html","chassis":"Highlander","tons":90,"tech":"Inner Sphere","variants":13,"image":"assets/images/highlander-schematic.webp","blurb":"Pilots invented death from above during the trial runs, and the designers went back and reinforced the legs so they could keep doing it. Every variant ranked."},{"href":"battlemaster.html","chassis":"BattleMaster","tons":85,"tech":"Inner Sphere","variants":32,"image":"assets/images/battlemaster-schematic.webp","blurb":"It holds its PPC like a rifle and can throw it away. Every variant ranked, plus the ComStar filing error that armed the Draconis Combine by accident."},{"href":"bushwacker.html","chassis":"Bushwacker","tons":55,"tech":"Inner Sphere","variants":6,"image":"assets/images/bushwacker-schematic.webp","blurb":"A failed design, saved by schematics stolen from Clan Jade Falcon. Every variant ranked, and why the low profile nearly killed it."},{"href":"axman.html","chassis":"Axman","tons":65,"tech":"Inner Sphere","variants":8,"image":"assets/images/axman-schematic.webp","blurb":"Built as a symbol of Federated Commonwealth unity, and the variant list records that union coming apart. Plus five tonnes of hatchet."},{"href":"timber-wolf.html","chassis":"Timber Wolf (Mad Cat)","tons":75,"tech":"Clan OmniMech","variants":20,"image":"assets/images/timber-wolf-schematic.webp","blurb":"Named after a targeting computer that could not decide between a Marauder and a Catapult. Every configuration ranked, and what an OmniMech actually changes."},{"href":"ostroc.html","chassis":"Ostroc","tons":60,"tech":"Inner Sphere","variants":15,"image":"assets/images/ostroc-schematic.webp","blurb":"Rare because the factory was small, rarer once it was destroyed, then passed over for upgrades because it was rare. Every variant ranked."},{"href":"thunderbolt.html","chassis":"Thunderbolt","tons":65,"tech":"Mixed","variants":30,"image":"assets/images/thunderbolt-schematic.webp","blurb":"The oldest mech on the site, built by a nation with no BattleMech experience, and famous for one very specific piece of advice: park it in a lake."},{"href":"enforcer.html","chassis":"Enforcer","tons":50,"tech":"Inner Sphere","variants":5,"image":"assets/images/enforcer-schematic.webp","blurb":"A flaw its own engineers tried to fix and gave up on, left broken on purpose. Every variant ranked, and the unbuilt Star League design it was built from."},{"href":"awesome.html","chassis":"Awesome","tons":80,"tech":"Mixed","variants":16,"image":"assets/images/awesome-schematic.webp","blurb":"Three PPCs, twenty-eight heat sinks, and not one weapon that needs ammunition. Soldiers say the only defence against an Awesome is another Awesome."},{"href":"catapult.html","chassis":"Catapult","tons":65,"tech":"Inner Sphere","variants":19,"image":"assets/images/catapult-schematic.webp","blurb":"The Star League tried it for three years and turned it down. Three centuries later, whole invasions were launched just to capture the ones left."},{"href":"rifleman.html","chassis":"Rifleman","tons":60,"tech":"Mixed","variants":23,"image":"assets/images/rifleman-schematic.webp","blurb":"An anti-aircraft gun everyone kept using as a front-line brawler. The awful heat management made sense for the job it was actually built for."},{"href":"centurion.html","chassis":"Centurion","tons":50,"tech":"Inner Sphere","variants":25,"image":"assets/images/centurion-schematic.webp","blurb":"Its own autocannon is so unreliable the standard fix is tearing the whole gun out. Every variant ranked, plus the story of Yen-Lo-Wang across three generations."},{"href":"shadow-hawk.html","chassis":"Shadow Hawk","tons":55,"tech":"Inner Sphere","variants":26,"image":"assets/images/shadow-hawk-schematic.webp","blurb":"Sarna called it a bad 'Mech and the comments argued for months. Every variant ranked, plus why pilots were trained to cover their own wounds with the mech's hands."},{"href":"dire-wolf.html","chassis":"Dire Wolf (Daishi)","tons":100,"tech":"Clan OmniMech","variants":15,"image":"assets/images/dire-wolf-schematic.webp","blurb":"Clan Wolf designed it. Clan Smoke Jaguar built it first, in a Trial fought before the blueprints were finished. Every configuration ranked, and why only two of the fifteen ever carried a jump jet."},{"href":"summoner.html","chassis":"Summoner (Thor)","tons":70,"tech":"Clan OmniMech","variants":17,"image":"assets/images/summoner-schematic.webp","blurb":"Victor Steiner-Davion named this one himself, after a battle at Trellwan. Every configuration ranked, and why all seventeen of them carry jump five."},{"href":"mad-dog.html","chassis":"Mad Dog (Vulture)","tons":60,"tech":"Clan OmniMech","variants":15,"image":"assets/images/mad-dog-schematic.webp","blurb":"Clan Smoke Jaguar named it as a deliberate insult to Clan Wolf and Clan Coyote, whose designs it borrows from. Every configuration ranked, and why only one of fifteen ever jumps."},{"href":"crusader.html","chassis":"Crusader","tons":65,"tech":"Inner Sphere","variants":28,"image":"assets/images/crusader-schematic.webp","blurb":"The barrel-shaped forearm baffles started as a fix for exhaust damage. Every variant ranked, and how it quietly completes the Warhammer, Marauder and Thunderbolt as Star League's big four."},{"href":"griffin.html","chassis":"Griffin","tons":55,"tech":"Inner Sphere","variants":24,"image":"assets/images/griffin-schematic.webp","blurb":"Built as a heavy, filed as a medium, and still the one to hand a new pilot. Every variant ranked, and why you should not jump and fire the PPC on the same turn."},{"href":"archer.html","chassis":"Archer","tons":70,"tech":"Inner Sphere","variants":26,"image":"assets/images/archer-schematic.webp","blurb":"The cockpit sits in the central torso, not the head, and one specific configuration in the record is literally Jaime Wolf's own machine. Every variant ranked."},{"href":"commando.html","chassis":"Commando","tons":25,"tech":"Inner Sphere","variants":24,"image":"assets/images/commando-schematic.webp","blurb":"The 25-tonne scout that helped win the first large-scale battle ever fought between BattleMechs, then spent a quarter century drawn with its head on backwards by mistake. Every variant ranked."}];
     if (!guides.length) return;
     var g = guides[Math.floor(Math.random() * guides.length)];
     function set(id, fn) {
@@ -539,19 +523,22 @@
     }
     set('mechFeature', function (el) { el.setAttribute('href', g.href); });
     set('mechFeatureImg', function (el) {
-        var img = el.tagName === 'IMG' ? el : el.querySelector('img');
-        if (!img) return;
-        /* Order matters: clearing srcset first stops the browser picking a
-           candidate from the outgoing set against the new src. */
-        img.removeAttribute('srcset');
-        img.src = g.src;
-        if (g.srcset) { img.srcset = g.srcset; }
-        if (g.w) { img.width = g.w; }
-        if (g.h) { img.height = g.h; }
+        // The card holds a real <img> (lazy-loaded, sized). Swap its source
+        // rather than painting a background behind it, which left the
+        // default Marauder drawn on top of the shuffled mech.
+        var img = el.querySelector('img');
+        if (img) {
+            img.removeAttribute('srcset');
+            img.removeAttribute('width');
+            img.removeAttribute('height');
+            img.src = g.image;
+        } else {
+            el.style.backgroundImage = "url('" + g.image + "')";
+        }
     });
     set('mechFeatureName', function (el) { el.textContent = g.chassis; });
     set('mechFeatureMeta', function (el) {
-        el.textContent = g.tons + ' tons · ' + g.tech + ' · '
+        el.textContent = g.tons + ' tons \u00b7 ' + g.tech + ' \u00b7 '
                        + g.variants + ' variants';
     });
     set('mechFeatureBlurb', function (el) { el.textContent = g.blurb; });
@@ -709,7 +696,7 @@
                 <a href="https://amzn.to/49dIa62" target="_blank" class="buy-link" rel="sponsored nofollow noopener">View on Amazon</a>
             </div>
         </div>
-        <p class="affiliate-note">As an Amazon Associate I earn from qualifying purchases. <a href="affiliate-disclosure.html">Full disclosure.</a></p>
+        <p class="affiliate-note">As an Amazon Associate I earn from qualifying purchases. <a href="affiliate-disclosure.html" style="color:#8b8b8b;">Full disclosure.</a></p>
 
     </div><!-- /container -->
 
