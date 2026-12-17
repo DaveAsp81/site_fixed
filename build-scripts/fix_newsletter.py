@@ -46,8 +46,12 @@ def label_for(src, name, label_text, autocomplete, kind):
             tag = tag[:-1].rstrip() + ' autocomplete="%s"' % autocomplete + ">"
         # drop a redundant aria-label now that there is a real <label>
         tag = re.sub(r'\s*aria-label="[^"]*"', "", tag)
-        out.append('<label class="sr-only" for="%s">%s</label>%s'
-                   % (ident, label_text, tag))
+        # already labelled on an earlier run: leave the label alone
+        label = '<label class="sr-only" for="%s">' % ident
+        if ('for="%s"' % ident) in src:
+            out.append(tag)
+        else:
+            out.append('%s%s</label>%s' % (label, label_text, tag))
     out.append(src[pos:])
     return "".join(out), n
 
