@@ -64,20 +64,23 @@ INLINE_NAV_RE = re.compile(
 SITE_HEADER_RE = re.compile(r'<header\b[^>]*>', re.I)
 
 
-def nav_items(page):
+def nav_items(page, is_chassis=False):
     out = []
     for href, label, owners in NAV:
-        cur = ' aria-current="page"' if page in owners else ''
+        # Every chassis guide belongs under Mech Guides, including ones added
+        # after this list was written; they all carry the .mech-hero block.
+        mine = page in owners or (is_chassis and href == "/mechs")
+        cur = ' aria-current="page"' if mine else ''
         out.append('                <li><a href="%s"%s>%s</a></li>' % (href, cur, label))
     return "\n".join(out)
 
 
-def build_header(page, cls=""):
+def build_header(page, cls="", is_chassis=False):
     # opfor-command.html styles its own header via .bt-nav and does not load
     # the site stylesheet, so keep whatever class the page already had.
     return HEADER_TMPL.format(
         cls=' class="%s"' % cls if cls else "",
-        items=nav_items(page),
+        items=nav_items(page, is_chassis),
         search_cur=' aria-current="page"' if page == "search.html" else "")
 
 
@@ -181,7 +184,7 @@ def process(path, dry=False):
 
     span = find_site_header(src)
     if span:
-        new = build_header(page, span[2])
+        new = build_header(page, span[2], 'class="mech-hero"' in src)
         if src[span[0]:span[1]] != new:
             src = src[:span[0]] + new + src[span[1]:]
             notes.append("header")
