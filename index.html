@@ -269,6 +269,9 @@
             background-position: center;
             min-height: 250px;
         }
+        /* Fill the plate without letting each schematic's own aspect ratio
+           set the card height, so the shuffle never changes the layout. */
+        .mech-feature-img > img { position: absolute; inset: 0; }
         .mech-feature-body { padding: 26px 30px; flex: 1; }
         .mech-feature-tag {
             font-family: 'Rajdhani', sans-serif;
@@ -520,7 +523,18 @@
     }
     set('mechFeature', function (el) { el.setAttribute('href', g.href); });
     set('mechFeatureImg', function (el) {
-        el.style.backgroundImage = "url('" + g.image + "')";
+        // The card holds a real <img> (lazy-loaded, sized). Swap its source
+        // rather than painting a background behind it, which left the
+        // default Marauder drawn on top of the shuffled mech.
+        var img = el.querySelector('img');
+        if (img) {
+            img.removeAttribute('srcset');
+            img.removeAttribute('width');
+            img.removeAttribute('height');
+            img.src = g.image;
+        } else {
+            el.style.backgroundImage = "url('" + g.image + "')";
+        }
     });
     set('mechFeatureName', function (el) { el.textContent = g.chassis; });
     set('mechFeatureMeta', function (el) {
