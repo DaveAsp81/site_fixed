@@ -1636,3 +1636,25 @@ footer .bmc-button:hover {
     background: #ffaa33;
     box-shadow: 0 6px 25px rgba(255, 140, 0, 0.55);
 }
+
+/* Rules-update note on mech guides affected by the 2026 Core Rulebook */
+.rules-update {
+    background: rgba(255, 140, 0, 0.07);
+    border: 1px solid rgba(255, 140, 0, 0.35);
+    border-left: 4px solid #ff8c00;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 28px 0 0;
+    max-width: 800px;
+}
+.rules-update p { color: #c8c8c8; line-height: 1.7; margin: 0; }
+.rules-update strong { color: #ff8c00; }
+.rules-update a { color: #ff8c00; }
+
+/* Inline links in article text. Without this they fall back to the
+   browser's default blue, which is unreadable on the dark background.
+   Low specificity on purpose: any classed link (buttons, read-more,
+   related guides) keeps its own colour. */
+article a { color: #ff8c00; text-underline-offset: 2px; }
+article a:hover,
+article a:focus-visible { color: #ffaa33; }
