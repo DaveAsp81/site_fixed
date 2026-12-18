@@ -56,6 +56,22 @@ repo as the masters and are never served.
 
     python build-scripts/build_icons.py           # PWA icon set from the touch icon
 
+## Share cards and sitemap dates
+
+    python build-scripts/build_og_cards.py      # assets/images/og/<mech>.jpg
+    python build-scripts/sitemap_lastmod.py     # <lastmod> from git dates
+
+`build_og_cards.py` makes the 1200x630 image a mech page shows when its link
+is shared (Discord, Reddit, Facebook, X), from the page's `og:title` and its
+`<mech>-schematic.png`. A new mech page needs a card, plus the `og:image` and
+`twitter:*` tags in its head pointing at `/assets/images/og/<mech>.jpg`. Other
+pages use `assets/images/og-default.jpg`. The Rajdhani fonts it draws with
+are in `fonts/` (SIL Open Font License).
+
+`sitemap_lastmod.py` sets each sitemap entry's `<lastmod>` to the date of the
+last commit touching that page. It reads git, so commit page changes first,
+then run it and commit the sitemap.
+
 ## Page chrome
 
     python build-scripts/apply_chrome.py          # one header, nav, <main>, skip link

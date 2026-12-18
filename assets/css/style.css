@@ -1237,6 +1237,9 @@ nav a[aria-current="page"]::after {
     padding: 22px 26px;
     margin: 0 0 40px;
     max-width: var(--measure);
+    /* long unbroken words in headings (e.g. a domain name) would otherwise
+       push the box past a phone screen and scroll the whole page sideways */
+    overflow-wrap: anywhere;
 }
 .guide-toc[hidden] {
     display: none;
