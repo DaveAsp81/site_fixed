@@ -23,6 +23,11 @@
     var statusEl = document.getElementById('cmp-status');
     var shareBtn = document.getElementById('cmp-share');
     var shareMsg = document.getElementById('cmp-share-msg');
+    var toLb = document.getElementById('cmp-to-lb');
+    // base64url, matching the Lance Builder's ?add= and ?force= links
+    function b64u(s) {
+        return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
 
     var byId = {};       // variant id -> {v, c}
     var searchIndex = []; // {key, v, c}
@@ -318,6 +323,11 @@
         var recs = picked.map(function (id) { return id ? byId[id] : null; }).filter(Boolean);
         tableEl.textContent = '';
         shareBtn.hidden = recs.length < 1;
+        if (toLb) {
+            toLb.hidden = recs.length < 1;
+            var ids = picked.filter(function (id) { return id && byId[id]; });
+            toLb.href = '/lance-builder?add=' + b64u(JSON.stringify({ n: 'From Mech Compare', u: ids }));
+        }
         if (recs.length < 2) {
             tableEl.appendChild(el('p', 'cmp-empty', recs.length ?
                 'Pick at least one more mech to compare.' : 'Pick two or three mechs above to compare them.'));

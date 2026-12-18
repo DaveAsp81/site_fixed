@@ -29,12 +29,6 @@
 <style>
   :root { --or:#ff8c00; --ink:#e8e4da; --dim:#8b8578; --line:#242424; --pan:#141414; --bg:#0d0d0d; }
   body { background:var(--bg); color:var(--ink); font-family:'Inter',system-ui,sans-serif; margin:0; }
-  .bt-nav { background:#0d0d0d; border-bottom:1px solid #222; padding:10px 16px; }
-  .bt-nav .header-content { max-width:1200px; margin:0 auto; display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
-  .bt-nav .logo { color:var(--or); font-weight:700; text-decoration:none; font-family:'Rajdhani',sans-serif; letter-spacing:.04em; }
-  .bt-nav nav ul { list-style:none; display:flex; gap:14px; margin:0; padding:0; flex-wrap:wrap; }
-  .bt-nav nav a { color:#999; text-decoration:none; font-size:.8rem; font-family:'Rajdhani',sans-serif; letter-spacing:.04em; text-transform:uppercase; }
-  .bt-nav nav a:hover { color:var(--or); }
   .wrap { max-width:1100px; margin:0 auto; padding:18px 16px 60px; }
   h1 { font-family:'Rajdhani',sans-serif; font-size:1.9rem; margin:14px 0 2px; letter-spacing:.02em; }
   h1 em { color:var(--or); font-style:normal; }
@@ -100,7 +94,7 @@
 <body data-wake-lock>
 <a class="skip-link" href="#main">Skip to main content</a>
 
-<header class="bt-nav">
+<header>
     <div class="header-content">
         <a href="/" class="logo">BattleTech HQ</a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
@@ -1202,6 +1196,20 @@ function sendToTracker() {
     movement:u.move||'', tons:u.tons, pv:u.pv,
     startDamage:{ a:u.dmgA, s:u.dmgS }
   }));
+  /* The Game Tracker plays whatever force is in battletechForce, which is also
+     the Lance Builder's force. Warn before replacing someone else's force or a
+     game in progress, unless it is this campaign's own earlier hand-off. */
+  try {
+    const prevMission = JSON.parse(localStorage.getItem('battletechMission') || 'null');
+    const ours = prevMission && prevMission.campaign === C.name;
+    const prevForce = JSON.parse(localStorage.getItem('battletechForce') || '[]');
+    const inGame = !!localStorage.getItem('battletechGameState');
+    if (!ours && (prevForce.length || inGame)) {
+      if (!confirm('This replaces the force in your Lance Builder and Game Tracker'
+          + (inGame ? ', and ends the game in progress there' : '') + '.\n\n'
+          + 'Save your Lance Builder force first if you want to keep it. Carry on?')) return;
+    }
+  } catch(e) { /* unreadable storage: nothing worth protecting */ }
   try {
     localStorage.setItem('battletechForce', JSON.stringify([{name:`M${m.n}: ${m.type}`, type:'Lance', units}]));
     localStorage.removeItem('battletechGameState');

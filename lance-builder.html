@@ -187,12 +187,9 @@
     </div>
 </header>
 
-<header style="background:#111; padding:25px; text-align:center; border-bottom:4px solid #ff8c00;">
-    <h1>BATTLETECH HUB COMMAND</h1>
-</header>
-
 <main id="main" style="max-width:1200px; margin:30px auto; padding:0 20px;">
-    <a href="index.html" style="color:#ff8c00; text-decoration:underline; margin-bottom:15px; display:inline-block;">← Back to Home</a>
+    <p class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/tools">Tools</a> &rsaquo; Lance Builder</p>
+    <h1 style="font-family:'Rajdhani',sans-serif; color:#ff8c00; letter-spacing:0.04em; margin:6px 0 16px;">Lance Builder</h1>
 
     
     <!-- Data Disclaimer -->
@@ -1340,7 +1337,7 @@ function updateDisplay() {
 
         roster.innerHTML += `
             <li class="roster-item">
-                <img src="${esc(unit.img)}" alt="" style="width:50px;height:50px;object-fit:cover;margin-right:15px;border-radius:4px;" onerror="this.src='https://via.placeholder.com/50'">
+                <img src="${esc(unit.img)}" alt="" style="width:50px;height:50px;object-fit:cover;margin-right:15px;border-radius:4px;" onerror="this.onerror=null;this.src='/assets/images/favicon-32.png'">
                 <div style="flex-grow:1;">
                     <strong>${esc(unit.name)}</strong><br>
                     <small>${unit.tons}t | ${adjustedValue} ${valueLabel} <span style="font-size:0.75em;color:#888;">(${baseValue} base × ${multiplier.toFixed(2)})</span></small>
@@ -1406,6 +1403,17 @@ function syncPreview() {
     const vId = document.getElementById('variant-select').value;
     const v = c ? c.variants.find(x => x.id === vId) : null;
     document.getElementById('preview-label').innerText = v ? `${c.chassis} ${v.name} | ${c.tons}t | ${v.bv} BV` : "AWAITING TARGET DATA";
+}
+
+/* Chassis -> mech guide slug. Mirrors the "g" field build_compare_data.py
+   writes into assets/data/compare.json; add new guides to both. */
+const GUIDE_PAGES = {"Archer":"archer","Atlas":"atlas","Awesome":"awesome","Axman":"axman","BattleMaster":"battlemaster","Black Hawk":"nova","Bushwacker":"bushwacker","Catapult":"catapult","Centurion":"centurion","Commando":"commando","Crusader":"crusader","Daishi":"dire-wolf","Dasher":"grendel","Enforcer":"enforcer","Gladiator":"executioner","Griffin":"griffin","Highlander":"highlander","Jenner":"jenner","Locust":"locust","Mad Cat":"timber-wolf","Marauder":"marauder","Ostroc":"ostroc","Phoenix Hawk":"phoenix-hawk","Puma":"adder","Rifleman":"rifleman","Shadow Hawk":"shadow-hawk","Thor":"summoner","Thunderbolt":"thunderbolt","Vindicator":"vindicator","Vulture":"mad-dog","Warhammer":"warhammer","Wolverine":"wolverine"};
+function modalLinks(chassis, variantId) {
+    const links = [];
+    const g = GUIDE_PAGES[chassis];
+    if (g) links.push(`<a href="/${g}" style="color:#ff8c00;">Read the ${esc(chassis)} guide &rarr;</a>`);
+    if (variantId) links.push(`<a href="/compare?m=${encodeURIComponent(variantId)}" style="color:#ff8c00;">Compare this variant &rarr;</a>`);
+    return links.length ? `<div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font-size:0.9em;">${links.join('')}</div>` : '';
 }
 
 function openModal() {
@@ -1474,6 +1482,8 @@ function openModal() {
                 <div>${factionBadges}</div>
             </div>
         </div>
+
+        ${modalLinks(c.chassis, v.id)}
 
         <!-- Fluff text -->
         ${textBlock('OVERVIEW',      v.overview)}
@@ -2244,7 +2254,41 @@ function shareForce() {
     }
 }
 
+/* ?add=<b64url JSON {n: lance name, u: [variant id or "Chassis Variant", ...]}>
+   Mech Compare and Mech Finder send their picks here. Unlike ?force= it
+   appends a lance instead of replacing the force, so it never asks first. */
+function checkAddedLance() {
+    const p = new URLSearchParams(location.search).get('add');
+    if (!p) return false;
+    let req;
+    try { req = JSON.parse(b64uDecode(p)); } catch(e) { console.error('Bad add link', e); return false; }
+    history.replaceState(null, '', location.pathname);
+    if (!req || !Array.isArray(req.u) || !req.u.length) return true;
+    const byId = {}, byName = {};
+    mechDatabase.forEach(m => m.variants.forEach(v => {
+        byId[v.id] = { m, v };
+        byName[`${m.chassis} ${v.name}`.toLowerCase()] = { m, v };
+    }));
+    const units = req.u.map(key => byId[key] || byName[String(key).toLowerCase()]).filter(Boolean)
+        .slice(0, 6).map(({ m, v }) => ({
+            id: v.id, name: `${m.chassis} ${v.name}`, chassis: m.chassis, tons: m.tons,
+            technology: v.technology || m.technology || 'Inner Sphere',
+            bv: v.bv, pv: v.pv || Math.round(v.bv / 40), role: v.role,
+            movement: v.movement, heatsinks: v.heatsinks, weapons: v.weapons,
+            bf: { armor: v.bf_armor, structure: v.bf_structure, damage: v.bf_damage, overheat: v.bf_overheat, abilities: v.bf_abilities },
+            gunnery: 4, piloting: 5, background: String(req.n || 'Added unit').slice(0, 60), img: m.img
+        }));
+    if (!units.length) return true;
+    currentForce.push({ name: String(req.n || 'New Lance').slice(0, 60), type: units.length >= 5 ? 'Star' : 'Lance', units });
+    saveForceState();
+    renderForce();
+    const panel = document.getElementById('force-panel');
+    if (panel) panel.scrollIntoView({ behavior:'smooth', block:'start' });
+    return true;
+}
+
 function checkSharedForce() {
+    if (checkAddedLance()) return;
     const p = new URLSearchParams(location.search).get('force');
     if (!p) return;
     let compact;

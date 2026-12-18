@@ -173,21 +173,10 @@
 <body data-wake-lock>
 <a class="skip-link" href="#main">Skip to main content</a>
 <style>
-  .bt-nav { background:#0d0d0d; border-bottom:1px solid #222; padding:10px 16px; }
-  .bt-nav .header-content { max-width:1200px; margin:0 auto; display:flex;
-      align-items:center; gap:18px; flex-wrap:wrap; }
-  .bt-nav .logo { color:#ff8c00; font-weight:700; text-decoration:none;
-      font-family:'Rajdhani',sans-serif; letter-spacing:0.04em; font-size:1rem; }
-  .bt-nav nav ul { list-style:none; display:flex; gap:14px; margin:0; padding:0;
-      flex-wrap:wrap; }
-  .bt-nav nav a { color:#999; text-decoration:none; font-size:0.8rem;
-      font-family:'Rajdhani',sans-serif; letter-spacing:0.04em;
-      text-transform:uppercase; }
-  .bt-nav nav a:hover { color:#ff8c00; }
   .bt-back { display:inline-block; margin:14px 0 0 0; color:#ff8c00;
       text-decoration:underline; font-size:0.85rem; }
 </style>
-<header class="bt-nav">
+<header>
     <div class="header-content">
         <a href="/" class="logo">BattleTech HQ</a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
@@ -220,7 +209,7 @@
       <a class="gt-btn" href="lance-builder.html">← Lance Builder</a>
       <a class="gt-btn" href="opfor-command.html" title="Run the enemy force alongside this tracker">🎯 OpFor Command</a>
       <a class="gt-btn" href="/dice-roller" title="To-hit, hit locations, cluster hits and crits">🎲 Dice Roller</a>
-      <button class="gt-btn" id="cool-btn" onclick="newRound()">Cool Inactive (End Phase)</button>
+      <button class="gt-btn" id="cool-btn" onclick="newRound()" title="Units marked HELD FIRE drop to heat 0; shut-down units restart at 0">End Phase: Cool Down</button>
       <button class="gt-btn" id="undo-btn" onclick="undoLast()" disabled
               title="Nothing to undo yet">↩ Undo</button>
       <button class="gt-btn danger" onclick="resetGame()">Reset Game</button>
@@ -281,7 +270,7 @@
    Game state persists separately (battletechGameState) so refreshes are safe.
    AS heat rules (AS:CE + v2.5 errata):
      - scale 0..3 then S(hutdown at 4). Each heat level: +1 attack TN, -2" ground Move (jump unaffected)
-     - no weapon attack this turn -> heat drops to 0 (the "Cool Inactive" button)
+     - no weapon attack this turn -> heat drops to 0 (mark HELD FIRE, then "End Phase: Cool Down")
      - shutdown unit restarts at heat 0
 ======================================================== */
 
@@ -723,7 +712,8 @@ function renderAS() {
                     ${[0,1,2,3].map(h=>`<button class="hstep ${st.h===h?'cur':''}" onclick="setHeat(${i},${h})">${h}</button>`).join('')}
                     <button class="hstep s ${st.h>=4?'cur':''}" onclick="setHeat(${i},4)">S</button>
                 </span></div>
-                <div class="effects ${fx.cls}">${fx.txt}</div>` : `
+                <div class="effects ${fx.cls}">${fx.txt}</div>
+                <div style="margin-top:6px"><button class="chip ${st.held?'on':''}" onclick="toggleHeld(${i})" title="Made no weapon attack this turn: heat drops to 0 at End Phase">HELD FIRE${st.held?' ✓':''}</button></div>` : `
                 <div class="heat-row"><span class="lbl">MOTIVE</span><span class="heat-steps">
                     ${[0,1,2,3].map(h=>`<button class="hstep ${(st.motive||0)===h?'cur':''}" onclick="setMotive(${i},${h})">${h===3?'IM':h}</button>`).join('')}
                 </span></div>
@@ -750,10 +740,12 @@ function tapPip(i, field, idx, total) {
 }
 function setHeat(i, h) { gs[i].h = h; saveState(); render(); }
 function toggleDead(i) { gs[i].dead = !gs[i].dead; saveState(); render(); }
+function toggleHeld(i) { gs[i].held = !gs[i].held; saveState(); render(); }
 function newRound() {
-    if (!confirm("End Phase: drop heat to 0 for units that made no weapon attack?\n(Leaves every other unit's heat as-is — adjust attackers manually.)")) return;
-    // v1 keeps this simple: it zeroes SHUTDOWN units (they restart) and asks per hot unit.
-    gs.forEach((st, i) => { if (st.h >= 4) st.h = 0; });
+    const held = gs.filter(st => st.held && !st.dead && st.h > 0 && st.h < 4).length;
+    const down = gs.filter(st => !st.dead && st.h >= 4).length;
+    if (!confirm("End Phase:\n• " + held + " unit" + (held===1?'':'s') + " marked HELD FIRE drop to heat 0\n• " + down + " shut-down unit" + (down===1?'':'s') + " restart at heat 0\n\nUnits that attacked keep their heat. HELD FIRE marks clear for the next turn.")) return;
+    gs.forEach(st => { if (st.h >= 4 || st.held) st.h = 0; st.held = false; });
     saveState(); render();
 }
 function resetGame() {
