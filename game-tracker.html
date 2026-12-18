@@ -107,6 +107,18 @@
   .weap .wammo.empty { border-color:#ff4c4c; color:#ff4c4c; background:rgba(255,76,76,0.08); }
 
   /* GATOR */
+  .arm-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:6px; }
+  .arm-loc { border:1px solid #262626; border-radius:5px; padding:5px 6px; font-family:'Share Tech Mono',monospace; font-size:0.74rem; color:#bbb; background:#121212; }
+  .arm-loc b { color:#ff8c00; font-family:'Rajdhani',sans-serif; font-size:0.8rem; letter-spacing:.05em; }
+  .arm-loc.hurt { border-color:#7a5a00; }
+  .arm-loc.open { border-color:#8a1b12; background:#1a0f0e; }
+  .arm-loc.gone { opacity:.45; text-decoration:line-through; }
+  .arm-loc input { width:42px; background:#0a0a0a; border:1px solid #333; color:#eee; font:inherit; padding:2px 4px; }
+  .arm-loc.pick { cursor:pointer; }
+  .arm-loc.sel { outline:2px solid #ffc107; }
+  .arm-msg { font-size:0.74rem; color:#e0b060; margin-top:6px; line-height:1.4; }
+  .crit-row { display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:6px; font-size:0.72rem; color:#8b8b8b; letter-spacing:.06em; }
+  .crit-row .chip { padding:3px 8px; }
   .gator { margin:8px 0 2px; border:1px solid #262626; border-radius:6px; background:#0e0e0e; }
   .gator-head { width:100%; background:none; border:none; color:#888; text-align:left; padding:8px 12px;
                 cursor:pointer; font-family:'Share Tech Mono'; font-size:0.7rem; letter-spacing:0.1em; }
@@ -199,7 +211,7 @@
   <div class="gt-head">
     <div>
       <h1>⚔ GAME TRACKER</h1>
-      <div class="sub" id="mode-sub">ALPHA STRIKE MODE · tap armor/structure · heat auto-applies penalties</div>
+      <div class="sub" id="mode-sub">ALPHA STRIKE MODE · tap armor/structure · heat and crits auto-apply</div>
     </div>
     <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
       <div class="mode-toggle">
@@ -671,8 +683,8 @@ function setMode(m) {
     document.getElementById('mode-cl').classList.toggle('on', m === 'classic');
     document.getElementById('cool-btn').style.display = m === 'as' ? '' : 'none';
     document.getElementById('mode-sub').textContent = m === 'as'
-        ? 'ALPHA STRIKE MODE · tap armor/structure · heat auto-applies penalties'
-        : 'CLASSIC MODE · tick fired weapons + movement · Apply End Phase computes net heat on the 0–30 scale';
+        ? 'ALPHA STRIKE MODE · tap armor/structure · heat and crits auto-apply'
+        : 'CLASSIC MODE · tick fired weapons + movement · track armour by location, Apply End Phase computes net heat';
     render();
 }
 
@@ -702,17 +714,28 @@ function renderAS() {
             const dead = st.dead || (bf.structure && st.s >= bf.structure);
             if (dead && !st.dead) { st.dead = true; }
             const fx = heatEffects(u, st);
+            const cr = st.crit || {};
+            const wHit = u.isVehicle ? 0 : (cr.wpn || 0);
+            const dv = v => (v == null ? '—' : /^\d+$/.test(String(v)) ? Math.max(0, +v - wHit) + (wHit && +v ? '<small style="color:#e0b060">*</small>' : '') : esc(v));
+            const mvG = mv.ground != null ? critMove(Math.max(0, mv.ground - (u.isVehicle ? (st.motive||0)*2 : 0)), u.isVehicle ? 0 : (cr.mp||0)) : null;
+            const mvJ = mv.jump ? critMove(mv.jump, u.isVehicle ? 0 : (cr.mp||0)) : 0;
+            const critTxt = u.isVehicle ? [] : [
+                cr.eng ? (cr.eng >= 2 ? 'ENGINE DESTROYED' : 'Engine hit: +1 heat whenever it attacks') : '',
+                cr.fc ? `Fire control: +${cr.fc*2} to attack TN` : '',
+                cr.mp ? `MP hit${cr.mp>1?' x'+cr.mp:''}: Move halved` : '',
+                cr.wpn ? `Weapon hit${cr.wpn>1?' x'+cr.wpn:''}: −${cr.wpn} damage` : ''
+            ].filter(Boolean);
             const pip = (type, total, lost, idx) =>
                 `<button class="pip ${type} ${idx < (total-lost) ? 'on' : 'off'}" onclick="tapPip(${i},'${type==='armor'?'a':'s'}',${idx},${total})" title="${type} ${idx+1}"></button>`;
             html += `<div class="card ${st.dead?'dead':''} ${st.h>=4?'shut':''}">
                 <h3>${esc(u.name)}</h3>
-                <div class="meta">MV <b>${mv.ground!=null? Math.max(0, mv.ground - (u.isVehicle ? (st.motive||0)*2 : 0))+'"' : '?'}${mv.jump? '/'+mv.jump+'"j':''}</b>${u.isVehicle ? ` \u00b7 <b>${esc(u.motive||'Vehicle')}</b>` : ` \u00b7 OV <b>${bf.overheat ?? '\u2014'}</b>`} \u00b7 ${u.tons}t · PV <b>${u.pv != null ? asSkillPV(u.pv, u.gunnery) : '—'}</b> <span style="color:#8b8b8b;">(Skill ${u.gunnery ?? 4})</span></div>
+                <div class="meta">MV <b>${mvG!=null? mvG+'"' : '?'}${mv.jump? '/'+mvJ+'"j':''}</b>${u.isVehicle ? ` \u00b7 <b>${esc(u.motive||'Vehicle')}</b>` : ` \u00b7 OV <b>${bf.overheat ?? '\u2014'}</b>`} \u00b7 ${u.tons}t · PV <b>${u.pv != null ? asSkillPV(u.pv, u.gunnery) : '—'}</b> <span style="color:#8b8b8b;">(Skill ${u.gunnery ?? 4})</span></div>
                 <div style="font-size:0.62rem; color:#8b8b8b; letter-spacing:0.14em; text-transform:uppercase; margin-top:2px;">Damage dealt at range</div>
                 <div class="dmg-table">
-                    <div class="dmg-cell"><div class="v">${dmg.short ?? '—'}</div><div class="l">SHORT 0–6"</div></div>
-                    <div class="dmg-cell"><div class="v">${dmg.medium ?? '—'}</div><div class="l">MED ≤24"</div></div>
-                    <div class="dmg-cell"><div class="v">${dmg.long ?? '—'}</div><div class="l">LONG ≤42"</div></div>
-                    <div class="dmg-cell"><div class="v">${dmg.extreme ?? '—'}</div><div class="l">EXTR ≤60"</div></div>
+                    <div class="dmg-cell"><div class="v">${dv(dmg.short)}</div><div class="l">SHORT 0–6"</div></div>
+                    <div class="dmg-cell"><div class="v">${dv(dmg.medium)}</div><div class="l">MED ≤24"</div></div>
+                    <div class="dmg-cell"><div class="v">${dv(dmg.long)}</div><div class="l">LONG ≤42"</div></div>
+                    <div class="dmg-cell"><div class="v">${dv(dmg.extreme)}</div><div class="l">EXTR ≤60"</div></div>
                 </div>
                 <div class="pip-row"><span class="lbl">ARMOR</span><span class="pips">${bf.armor ? Array.from({length:bf.armor},(_,x)=>pip('armor',bf.armor,st.a,x)).join('') : '<span style="color:#8b8b8b;font-size:0.75rem;">no card data</span>'}</span></div>
                 <div class="pip-row"><span class="lbl">STRUCT</span><span class="pips">${bf.structure ? Array.from({length:bf.structure},(_,x)=>pip('struct',bf.structure,st.s,x)).join('') : ''}</span></div>
@@ -722,7 +745,11 @@ function renderAS() {
                     <button class="hstep s ${st.h>=4?'cur':''}" onclick="setHeat(${i},4)">S</button>
                 </span></div>
                 <div class="effects ${fx.cls}">${fx.txt}</div>
-                <div style="margin-top:6px"><button class="chip ${st.held?'on':''}" onclick="toggleHeld(${i})" title="Made no weapon attack this turn: heat drops to 0 at End Phase">HELD FIRE${st.held?' ✓':''}</button></div>` : `
+                <div style="margin-top:6px"><button class="chip ${st.held?'on':''}" onclick="toggleHeld(${i})" title="Made no weapon attack this turn: heat drops to 0 at End Phase">HELD FIRE${st.held?' ✓':''}</button></div>
+                <div class="crit-row">CRITS
+                    ${[['eng','ENGINE'],['fc','FIRE CTRL'],['mp','MP'],['wpn','WEAPON']].map(([k,l]) => `<button class="chip ${cr[k]?'on':''}" onclick="critStep(${i},'${k}')" title="Tap to add a hit; tap past the maximum to clear">${l}${cr[k]?' '+cr[k]:''}</button>`).join('')}
+                </div>
+                ${critTxt.length ? `<div class="effects ${cr.eng>=2?'down':'hot'}">${critTxt.join(' · ')}</div>` : ''}` : `
                 <div class="heat-row"><span class="lbl">MOTIVE</span><span class="heat-steps">
                     ${[0,1,2,3].map(h=>`<button class="hstep ${(st.motive||0)===h?'cur':''}" onclick="setMotive(${i},${h})">${h===3?'IM':h}</button>`).join('')}
                 </span></div>
@@ -762,6 +789,7 @@ function resetGame() {
     gs = gs.map(old => {
         const b = BLANK();
         b.pwing = old.pwing;                                  // physical equipment persists
+        if (old.arm && old.arm.max) b.arm = { max: old.arm.max, a:{}, s:{}, open: old.arm.open, edit:false, loc:'CT', amt:5, msg:'' };
         b.ammoMax = old.ammoMax || {};
         b.ammo = JSON.parse(JSON.stringify(b.ammoMax));       // refill to set maximums
         return b;
@@ -1015,6 +1043,7 @@ function renderClassic() {
                     <button class="chip ${st.pwing?'on':''}" onclick="togglePwing(${i})" title="Partial Wing — sinks 3 extra heat on turns this unit jumps. LAMs count as having one.">PARTIAL WING${(u.weapons||[]).some(w=>/partial wing/i.test(w))?' ●':''}</button>
                     <button class="chip ${st.rhs?'on':''}" onclick="toggleRhs(${i})" title="Radical Heat Sink System — +50% dissipation while active. Roll your own failure check per IntOps each turn it runs.">RHS${(u.weapons||[]).some(w=>/radical heat/i.test(w))?' ●':''}</button>
                 </div>`}
+                ${u.isVehicle ? '' : armourHTML(u, i, st)}
                 ${(() => {
                     const gt = gatorTN(u, st);
                     const pct = hitChance(gt.tn);
@@ -1109,6 +1138,150 @@ function applyTurn(i){
     gs[i].pod = false;   // coolant pods are one-use — expended this turn
     saveState(); render();
 }
+/* ============ CLASSIC ARMOUR AND STRUCTURE ============
+   The unit data carries no per-location armour, so the player types it in once
+   from the record sheet (or starts from the legal maximum, twice the internal
+   structure, head 9). Internal structure comes from the standard Internal
+   Structure Table by tonnage. Damage overflows armour into structure, then
+   transfers inward: arm or leg to its side torso, side torso to the centre
+   torso. Rear hits strip rear armour, then the shared torso structure. */
+const ARM_LOCS = ['LA','HD','RA','LT','CT','RT','LTR','CTR','RTR','LL','','RL'];
+const LOC_NAME = { HD:'Head', CT:'Centre torso', LT:'Left torso', RT:'Right torso', LA:'Left arm', RA:'Right arm',
+                   LL:'Left leg', RL:'Right leg', CTR:'CT rear', LTR:'LT rear', RTR:'RT rear' };
+const REAR_OF = { CTR:'CT', LTR:'LT', RTR:'RT' };
+const TRANSFER = { LA:'LT', RA:'RT', LL:'LT', RL:'RT', LT:'CT', RT:'CT' };
+// tons -> [head, centre torso, side torso, arm, leg]
+const IS_TABLE = { 10:[3,4,3,1,2], 15:[3,5,4,2,3], 20:[3,6,5,3,4], 25:[3,8,6,4,6], 30:[3,10,7,5,7],
+  35:[3,11,8,6,8], 40:[3,12,10,6,10], 45:[3,14,11,7,11], 50:[3,16,12,8,12], 55:[3,18,13,9,13],
+  60:[3,20,14,10,14], 65:[3,21,15,10,15], 70:[3,22,15,11,15], 75:[3,23,16,12,16], 80:[3,25,17,13,17],
+  85:[3,27,18,14,18], 90:[3,29,19,15,19], 95:[3,30,20,16,20], 100:[3,31,21,17,21] };
+function internals(u) {
+    const t = Math.max(10, Math.min(100, Math.round((u.tons || 50) / 5) * 5));
+    const r = IS_TABLE[t] || IS_TABLE[50];
+    return { HD:r[0], CT:r[1], LT:r[2], RT:r[2], LA:r[3], RA:r[3], LL:r[4], RL:r[4] };
+}
+function armState(st) {
+    if (!st.arm) st.arm = { max:null, a:{}, s:{}, open:false, edit:false, loc:'CT', amt:5, msg:'' };
+    return st.arm;
+}
+function maxArmour(u) {
+    const is = internals(u), m = {};
+    Object.keys(is).forEach(k => { m[k] = k === 'HD' ? 9 : is[k] * 2; });
+    // split torso maximums 3:1 front to rear, a common record-sheet layout
+    ['CT','LT','RT'].forEach(k => { const tot = m[k]; m[k] = Math.ceil(tot * 0.75); m[k+'R'] = tot - m[k]; });
+    return m;
+}
+function toggleArm(i) { const A = armState(gs[i]); A.open = !A.open; if (A.open && !A.max) A.edit = true; saveState(); render(); }
+function armEdit(i, on) { const A = armState(gs[i]); A.edit = on; if (on && !A.max) A.max = maxArmour(idxToUnit(i)); saveState(); render(); }
+function armFillMax(i) { const A = armState(gs[i]); A.max = maxArmour(idxToUnit(i)); saveState(); render(); }
+function armSetMax(i, loc, v) { const A = armState(gs[i]); A.max = A.max || {}; A.max[loc] = Math.max(0, parseInt(v, 10) || 0); saveState(); }
+function armPick(i, loc) { const A = armState(gs[i]); A.loc = loc; saveState(); render(); }
+function armAmt(i, d) { const A = armState(gs[i]); A.amt = Math.max(1, Math.min(60, (A.amt || 1) + d)); saveState(); render(); }
+function armRepair(i) {
+    if (!confirm('Clear all armour and structure damage on this unit?')) return;
+    const A = armState(gs[i]); A.a = {}; A.s = {}; A.msg = ''; saveState(); render();
+}
+function locGone(u, A, k) { return (A.s[k] || 0) >= internals(u)[k]; }
+function applyHit(i) {
+    const u = idxToUnit(i), st = gs[i], A = armState(st), is = internals(u);
+    if (!A.max) return;
+    let loc = A.loc, dmg = A.amt | 0;
+    const notes = [];
+    // rear armour first, then the torso's own structure
+    if (REAR_OF[loc]) {
+        const left = (A.max[loc] || 0) - (A.a[loc] || 0);
+        const take = Math.min(left, dmg);
+        A.a[loc] = (A.a[loc] || 0) + take; dmg -= take;
+        loc = REAR_OF[loc];
+        if (dmg > 0) dmg = structureHit(u, A, loc, dmg, notes);
+    } else {
+        while (dmg > 0 && loc) {
+            if (locGone(u, A, loc)) { loc = TRANSFER[loc]; continue; }
+            const left = (A.max[loc] || 0) - (A.a[loc] || 0);
+            const take = Math.min(left, dmg);
+            A.a[loc] = (A.a[loc] || 0) + take; dmg -= take;
+            if (dmg > 0) dmg = structureHit(u, A, loc, dmg, notes);
+            if (dmg > 0) { const nx = TRANSFER[loc]; if (nx) notes.push(`${dmg} transfers to the ${LOC_NAME[nx].toLowerCase()}.`); loc = nx; }
+        }
+    }
+    // a destroyed side torso takes its arm with it
+    [['LT','LA'],['RT','RA']].forEach(([t,a]) => {
+        if (locGone(u, A, t) && !locGone(u, A, a)) { A.s[a] = is[a]; A.a[a] = A.max[a] || 0; notes.push(`${LOC_NAME[a]} lost with the ${LOC_NAME[t].toLowerCase()}.`); }
+    });
+    if (locGone(u, A, 'CT') || locGone(u, A, 'HD')) { st.dead = true; notes.push('DESTROYED.'); }
+    if (locGone(u, A, 'LL') && locGone(u, A, 'RL')) notes.push('Both legs gone: the unit cannot move.');
+    A.msg = `${A.amt} damage to ${LOC_NAME[A.loc].toLowerCase()}. ` + notes.join(' ');
+    saveState(); render();
+}
+function structureHit(u, A, loc, dmg, notes) {
+    const cap = internals(u)[loc] - (A.s[loc] || 0);
+    const take = Math.min(cap, dmg);
+    if (take > 0) {
+        A.s[loc] = (A.s[loc] || 0) + take;
+        notes.push(`Structure hit on the ${LOC_NAME[loc].toLowerCase()}: roll for critical hits.`);
+        if (locGone({ tons: u.tons }, A, loc)) notes.push(`${LOC_NAME[loc]} destroyed.`);
+    }
+    return dmg - take;
+}
+function armourHTML(u, i, st) {
+    const A = armState(st), is = internals(u);
+    const head = `<button class="gator-head" onclick="toggleArm(${i})">🛡 ARMOUR & STRUCTURE ${A.open?'▾':'▸'}${!A.open && A.max ? ` <span class="tn-mini">${armTotals(u, A)}</span>` : ''}</button>`;
+    if (!A.open) return `<div class="gator">${head}</div>`;
+    let body;
+    if (A.edit || !A.max) {
+        body = `<div class="ghint" style="margin-top:6px">Type the armour from your record sheet once. Structure is set from tonnage (${u.tons}t).</div>
+          <div class="arm-grid">${ARM_LOCS.map(k => k ? `<div class="arm-loc"><b>${k}</b><br>
+            <input type="number" min="0" value="${(A.max||{})[k] ?? ''}" aria-label="${LOC_NAME[k]} armour" onchange="armSetMax(${i},'${k}',this.value)">
+            ${is[k] ? `<br>S ${is[k]}` : '<br>rear'}</div>` : '<div></div>').join('')}</div>
+          <div class="grow"><button class="chip" onclick="armFillMax(${i})" title="Legal maximum: twice the structure (head 9), torsos split 3:1 front to rear">FILL MAXIMUM</button>
+          <button class="chip on" onclick="armEdit(${i},false)">DONE</button></div>`;
+    } else {
+        body = `<div class="arm-grid">${ARM_LOCS.map(k => {
+            if (!k) return '<div></div>';
+            const am = A.max[k] || 0, al = am - (A.a[k] || 0);
+            const base = REAR_OF[k] || k;
+            const gone = locGone(u, A, base);
+            const sl = REAR_OF[k] ? null : is[k] - (A.s[k] || 0);
+            const cls = gone ? 'gone' : (sl != null && sl < is[k]) ? 'open' : al < am ? 'hurt' : '';
+            return `<div class="arm-loc pick ${cls} ${A.loc===k?'sel':''}" onclick="armPick(${i},'${k}')" title="${LOC_NAME[k]}: tap to aim the next hit here">
+              <b>${k}</b><br>A ${al}/${am}${sl != null ? `<br>S ${sl}/${is[k]}` : ''}</div>`;
+        }).join('')}</div>
+        <div class="grow"><span class="ghint">hit ${A.loc}:</span>
+          <button class="step" onclick="armAmt(${i},-1)">−</button><span class="fired">${A.amt}</span><button class="step" onclick="armAmt(${i},1)">+</button>
+          <button class="chip on" onclick="applyHit(${i})">APPLY DAMAGE</button>
+          <button class="chip" onclick="armEdit(${i},true)">EDIT</button>
+          <button class="chip" onclick="armRepair(${i})">REPAIR</button></div>
+        ${A.msg ? `<div class="arm-msg">${esc(A.msg)}</div>` : ''}`;
+    }
+    return `<div class="gator open">${head}<div class="gator-body">${body}</div></div>`;
+}
+function armTotals(u, A) {
+    const is = internals(u);
+    const a = Object.keys(A.max).reduce((n,k)=>n + (A.max[k]||0) - (A.a[k]||0), 0);
+    const s = Object.keys(is).reduce((n,k)=>n + is[k] - (A.s[k]||0), 0);
+    return `A${a} S${s}`;
+}
+
+/* ============ ALPHA STRIKE CRITICAL HITS ============
+   AS: Commander's Edition critical hit effects for 'Mechs:
+   Engine: +1 heat whenever the unit attacks; a second Engine hit destroys it.
+   Fire Control: +2 to attack target numbers per hit.
+   MP: Move (and jump) halved per hit, rounding normally, losing at least 2".
+   Weapon: -1 damage at every range per hit, to a minimum of 0. */
+const CRIT_MAX = { eng:2, fc:4, mp:4, wpn:4 };
+function critStep(i, k) {
+    const st = gs[i]; st.crit = st.crit || {};
+    const n = ((st.crit[k] || 0) + 1) % (CRIT_MAX[k] + 1);
+    st.crit[k] = n;
+    if (k === 'eng' && n >= 2) st.dead = true;
+    saveState(); render();
+}
+function critMove(inches, hits) {
+    let m = inches;
+    for (let h = 0; h < hits; h++) m = Math.max(0, Math.min(m - 2, Math.round(m / 2)));
+    return m;
+}
+
 function idxToUnit(i){ let n=0; for (const L of force) for (const u of L.units) { if (n===i) return u; n++; } return null; }
 
 (async function init(){
