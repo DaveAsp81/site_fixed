@@ -821,6 +821,19 @@ function dissipation(u, st) {
     return total;
 }
 const MOVE_HEAT = { none:0, walk:1, run:2, jump:3 };
+/* Jumping costs 1 heat per hex jumped, minimum 3. Default the hexes to the
+   unit's full Jump MP; the card has a stepper for shorter jumps. */
+function jumpMP(u) { const j = /Jump (\d+)/.exec(u.movement || ''); return j ? parseInt(j[1]) : 0; }
+function jumpHexes(u, st) { return st.jumpHexes != null ? st.jumpHexes : jumpMP(u); }
+function moveHeat(u, st) {
+    const mv = st.move || 'none';
+    return mv === 'jump' ? Math.max(3, jumpHexes(u, st)) : MOVE_HEAT[mv];
+}
+function jumpStep(i, d) {
+    const u = idxToUnit(i), st = gs[i];
+    st.jumpHexes = Math.max(1, Math.min(Math.max(jumpMP(u), 1), jumpHexes(u, st) + d));
+    saveState(); render();
+}
 
 function classicEffects(h) {
     const parts = [];
@@ -923,7 +936,7 @@ function gatorTN(u, st) {
     const g = st.gator.g != null ? st.gator.g : (u.gunnery ?? 4);
     const A = ATT_MOVE_MOD[st.move || 'none'];
     const T = st.gator.imm ? -4 : (st.gator.tmm + (st.gator.tjump ? 1 : 0));
-    const O = heatToHit(st.ch) + (st.gator.other || 0);
+    const O = (u.isVehicle ? 0 : heatToHit(st.ch)) + (st.gator.sec ? 1 : 0) + (st.gator.other || 0);
     const R = RANGE_MOD[st.gator.range || 's'];
     return { g, A, T, O, R, tn: g + A + T + O + R };
 }
@@ -943,7 +956,7 @@ function pendingHeat(u, st) {
         const heat = st.wheat && st.wheat[wi] != null ? st.wheat[wi] : w.heat;
         gen += fired * heat;
     });
-    gen += MOVE_HEAT[st.move || 'none'] + (st.extra || 0);
+    gen += moveHeat(u, st) + (st.extra || 0);
     return { gen, sink: dissipation(u, st), net: gen - dissipation(u, st) };
 }
 
@@ -962,13 +975,13 @@ function renderClassic() {
             const pilotTN = ['—','3+','5+','7+','10+','11+','DEAD'][st.pilot] || '—';
             html += `<div class="card ${st.dead?'dead':''} ${st.ch>=30?'shut':''}">
                 <h3>${esc(u.name)}</h3>
-                <div class="meta"><b>${esc(u.movement || '?')}</b> · Sinks <b>${esc(u.heatsinks || '?')} (−${p.sink})</b> · ${u.tons}t · BV <b>${u.bv != null ? Math.round(u.bv * getPilotMultiplier(u.gunnery, u.piloting)) : '—'}</b> <span style="color:#8b8b8b;">(${u.gunnery ?? 4}/${u.piloting ?? 5})</span></div>
-                <div class="heatbox">
+                <div class="meta"><b>${esc(u.movement || '?')}</b> ${u.isVehicle ? '' : `· Sinks <b>${esc(u.heatsinks || '?')} (−${p.sink})</b>`} · ${u.tons}t · BV <b>${u.bv != null ? Math.round(u.bv * getPilotMultiplier(u.gunnery, u.piloting)) : '—'}</b> <span style="color:#8b8b8b;">(${u.gunnery ?? 4}/${u.piloting ?? 5})</span></div>
+                ${u.isVehicle ? `<div class="effects ok" style="margin-top:6px;">Vehicles don't track heat in Classic. Use the weapon counters for ammo.</div>` : `<div class="heatbox">
                     <button class="step" onclick="adjHeat(${i},-1)">−</button>
                     <div class="heatnum ${hcls}">${st.ch}</div>
                     <button class="step" onclick="adjHeat(${i},1)">+</button>
                     <div class="effects ${st.ch>=30?'down':fx.length?'hot':'ok'}" style="margin-top:0; flex:1;">${st.ch>=30?'SHUT DOWN':(fx.length?fx.join(' · '):'Running cool')}</div>
-                </div>
+                </div>`}
                 <div style="font-size:0.68rem; color:#8b8b8b; letter-spacing:0.12em; text-transform:uppercase; margin-top:6px;">Weapons fired this turn</div>
                 ${weps.map((w,wi)=>{
                     const heat = st.wheat && st.wheat[wi] != null ? st.wheat[wi] : w.heat;
@@ -983,15 +996,16 @@ function renderClassic() {
                         <input class="wheat ${w.known?'':'unknown'}" type="number" min="0" value="${heat}" title="heat per shot${w.known?'':' — unknown weapon, set manually'}" onchange="setWHeat(${i},${wi},this.value)">
                     </div>`;}).join('')}
                 <div class="movesel">
-                    ${['none','walk','run','jump'].map(mv=>`<button class="${st.move===mv?'on':''}" onclick="setMoveHeat(${i},'${mv}')">${mv.toUpperCase()}${MOVE_HEAT[mv]?' +'+MOVE_HEAT[mv]:''}</button>`).join('')}
+                    ${['none','walk','run','jump'].filter(mv=>mv!=='jump'||jumpMP(u)).map(mv=>{const h = u.isVehicle ? 0 : mv==='jump' ? Math.max(3, jumpHexes(u, st)) : MOVE_HEAT[mv]; return `<button class="${st.move===mv?'on':''}" onclick="setMoveHeat(${i},'${mv}')">${mv.toUpperCase()}${h?' +'+h:''}</button>`;}).join('')}
+                    ${st.move==='jump' && !u.isVehicle ? `<span class="extra-group"><span style="color:#8b8b8b; font-size:0.72rem;">hexes jumped:</span><button class="step" onclick="jumpStep(${i},-1)">−</button><span class="fired">${jumpHexes(u, st)}</span><button class="step" onclick="jumpStep(${i},1)">+</button></span>` : ''}
                     <span class="extra-group"><span style="color:#8b8b8b; font-size:0.72rem;">extra:</span><button class="step" onclick="extraStep(${i},-1)">−</button><span class="fired">${st.extra||0}</span><button class="step" onclick="extraStep(${i},1)">+</button></span>
                 </div>
-                <div class="equip-row">
+                ${u.isVehicle ? '' : `<div class="equip-row">
                     <span class="equip-lbl">EQUIPMENT</span>
                     <button class="chip ${st.pod?'on':''}" onclick="togglePod(${i})" title="Coolant Pod — one turn: singles sink 2 each, doubles 3 each. Consumed on use.">COOLANT POD${(u.weapons||[]).some(w=>/coolant pod/i.test(w))?' ●':''}</button>
                     <button class="chip ${st.pwing?'on':''}" onclick="togglePwing(${i})" title="Partial Wing — sinks 3 extra heat on turns this unit jumps. LAMs count as having one.">PARTIAL WING${(u.weapons||[]).some(w=>/partial wing/i.test(w))?' ●':''}</button>
                     <button class="chip ${st.rhs?'on':''}" onclick="toggleRhs(${i})" title="Radical Heat Sink System — +50% dissipation while active. Roll your own failure check per IntOps each turn it runs.">RHS${(u.weapons||[]).some(w=>/radical heat/i.test(w))?' ●':''}</button>
-                </div>
+                </div>`}
                 ${(() => {
                     const gt = gatorTN(u, st);
                     const pct = hitChance(gt.tn);
@@ -1008,9 +1022,10 @@ function renderClassic() {
                             <span class="gbtns">${TMM_HEX.map((hx,t)=>`<button class="${!st.gator.imm && st.gator.tmm===t?'on':''}" title="${hx}" onclick="setGator(${i},'imm',false)||setGator(${i},'tmm',${t})">+${t}</button>`).join('')}</span></div>
                         <div class="grow"><span class="glbl"></span>
                             <button class="chip ${st.gator.tjump?'on':''}" onclick="setGator(${i},'tjump',!gs[${i}].gator.tjump)" title="Target jumped: +1">JUMPED +1</button>
-                            <button class="chip ${st.gator.imm?'on':''}" onclick="setGator(${i},'imm',!gs[${i}].gator.imm)" title="Immobile target: −4 (replaces TMM)">IMMOBILE −4</button></div>
+                            <button class="chip ${st.gator.imm?'on':''}" onclick="setGator(${i},'imm',!gs[${i}].gator.imm)" title="Immobile target: −4 (replaces TMM)">IMMOBILE −4</button>
+                            <button class="chip ${st.gator.sec?'on':''}" onclick="setGator(${i},'sec',!gs[${i}].gator.sec)" title="Not your first target this turn: +1 (2026 Core Rulebook)">SECONDARY +1</button></div>
                         <div class="grow"><span class="glbl" title="Heat to-hit penalty (auto) plus manual terrain / cover / minimum range">O</span>
-                            <span class="gauto">+${heatToHit(st.ch)}</span><span class="ghint">heat (auto)</span>
+                            <span class="gauto">+${u.isVehicle ? 0 : heatToHit(st.ch)}</span><span class="ghint">heat (auto)</span>
                             <span class="extra-group"><span class="ghint">terrain/other:</span><button class="step" onclick="setGator(${i},'other',Math.max(-4,(gs[${i}].gator.other||0)-1))">−</button><span class="fired">${st.gator.other||0}</span><button class="step" onclick="setGator(${i},'other',(gs[${i}].gator.other||0)+1)">+</button></span></div>
                         <div class="grow"><span class="glbl" title="Range bracket">R</span>
                             <span class="gbtns">${[['s','SHORT +0'],['m','MED +2'],['l','LONG +4']].map(([k,l])=>`<button class="${st.gator.range===k?'on':''}" onclick="setGator(${i},'range','${k}')">${l}</button>`).join('')}</span></div>
@@ -1020,8 +1035,8 @@ function renderClassic() {
                     </div>` : ''}
                     </div>`;
                 })()}
-                <button class="apply-btn" onclick="applyTurn(${i})">APPLY END PHASE → ${p.net>=0?'+':''}${p.net} heat</button>
-                <div class="net">generates ${p.gen} − sinks ${p.sink} · jump is min 3, use extra for longer jumps</div>
+                ${u.isVehicle ? '' : `<button class="apply-btn" onclick="applyTurn(${i})">APPLY END PHASE → ${p.net>=0?'+':''}${p.net} heat</button>
+                <div class="net">generates ${p.gen} − sinks ${p.sink} · jumping is 1 heat per hex, minimum 3</div>`}
                 <div class="pilot-row">PILOT HITS
                     <button class="step" onclick="pilotStep(${i},-1)">−</button>
                     <span class="fired">${st.pilot}</span>

@@ -1,6 +1,10 @@
 /* BattleTech HQ dice and hit location roller.
  *
- * Classic BattleTech tables (Total Warfare / BattleMech Manual):
+ * Classic BattleTech tables, updated for the 2026 BattleTech Core Rulebook
+ * (Catalyst master changelog v2, June 2026): punch and kick -1, punch table
+ * reversed to match the standard table, UACs no longer jam, MRM -1 and MG
+ * array +2 on the Cluster Hits roll, aimed shots 4+ on 1d6, +1 per extra target.
+ * Earlier tables (Total Warfare / BattleMech Manual):
  * to-hit modifiers, BattleMech hit location (weapon, punch, kick),
  * Cluster Hits Table, Determining Critical Hits and critical slot rolls.
  * Everything runs locally; the only thing stored is the recent-roll log.
@@ -42,10 +46,12 @@
         right: ['RT', 'RL', 'RA', 'RA', 'RL', 'RT', 'CT', 'LT', 'LA', 'LL', 'HD']
     };
     HIT.rear = HIT.front;
-    // Punch Location Table, 1d6. Index 0 = roll of 1.
+    // Punch Location Table, 1d6. Index 0 = roll of 1. The Core Rulebook
+    // reversed the front column so low rolls land on the right, as on the
+    // standard table; the side columns already followed that pattern.
     var PUNCH = {
         left:  ['LT', 'LT', 'CT', 'LA', 'LA', 'HD'],
-        front: ['LA', 'LT', 'CT', 'RT', 'RA', 'HD'],
+        front: ['RA', 'RT', 'CT', 'LT', 'LA', 'HD'],
         right: ['RT', 'RT', 'CT', 'RA', 'RA', 'HD']
     };
     PUNCH.rear = PUNCH.front;
@@ -105,10 +111,15 @@
         { id: 'ss2',   label: 'Streak 2', size: 2, dmg: 2, group: 0, streak: true, mods: [] },
         { id: 'ss4',   label: 'Streak 4', size: 4, dmg: 2, group: 0, streak: true, mods: [] },
         { id: 'ss6',   label: 'Streak 6', size: 6, dmg: 2, group: 0, streak: true, mods: [] },
-        { id: 'mrm10', label: 'MRM 10', size: 10, dmg: 1, group: 5, mods: ['ams'] },
-        { id: 'mrm20', label: 'MRM 20', size: 20, dmg: 1, group: 5, mods: ['ams'] },
-        { id: 'mrm30', label: 'MRM 30', size: 30, dmg: 1, group: 5, mods: ['ams'] },
-        { id: 'mrm40', label: 'MRM 40', size: 40, dmg: 1, group: 5, mods: ['ams'] },
+        // MRMs: no to-hit penalty any more, -1 on the Cluster Hits roll instead.
+        { id: 'mrm10', label: 'MRM 10', size: 10, dmg: 1, group: 5, fixed: -1, mods: ['ams'] },
+        { id: 'mrm20', label: 'MRM 20', size: 20, dmg: 1, group: 5, fixed: -1, mods: ['ams'] },
+        { id: 'mrm30', label: 'MRM 30', size: 30, dmg: 1, group: 5, fixed: -1, mods: ['ams'] },
+        { id: 'mrm40', label: 'MRM 40', size: 40, dmg: 1, group: 5, fixed: -1, mods: ['ams'] },
+        // Machine gun arrays: column = MGs linked, +2 on the Cluster Hits roll.
+        { id: 'mga2', label: 'MG Array (2)', size: 2, dmg: 2, group: 0, fixed: 2, mods: [] },
+        { id: 'mga3', label: 'MG Array (3)', size: 3, dmg: 2, group: 0, fixed: 2, mods: [] },
+        { id: 'mga4', label: 'MG Array (4)', size: 4, dmg: 2, group: 0, fixed: 2, mods: [] },
         { id: 'lb2',   label: 'LB 2-X cluster',  size: 2,  dmg: 1, group: 0, mods: [] },
         { id: 'lb5',   label: 'LB 5-X cluster',  size: 5,  dmg: 1, group: 0, mods: [] },
         { id: 'lb10',  label: 'LB 10-X cluster', size: 10, dmg: 1, group: 0, mods: [] },
@@ -134,6 +145,7 @@
 
     // ── state ──────────────────────────────────────────────────────────
     var S = {
+        attack: 'wpn', extra: '0', aim: 'CT', piloting: 5,
         gunnery: 4, thexes: 0, amove: '0', tstate: 'none', range: '0', minr: 0, dist: 1,
         lwoods: 0, hwoods: 0, heat: '0', cover: '0', other: 0,
         side: 'front', table: 'std', weapon: 'lrm10', racshots: 6,
@@ -283,8 +295,12 @@
     }
 
     // ── to-hit ─────────────────────────────────────────────────────────
+    var PHYS = { punch: ['Punch', -1], kick: ['Kick', -1] };
     function toHit() {
-        var parts = [['Gunnery', S.gunnery]];
+        var phys = PHYS[S.attack];
+        var parts = phys ? [['Piloting', S.piloting]] : [['Gunnery', S.gunnery]];
+        if (phys) { parts.push(phys); }
+        if (S.extra === '1') { parts.push(['Secondary target', 1]); }
         var am = +S.amove;
         if (am) { parts.push([['', 'Walked', 'Ran', 'Jumped'][am], am]); }
         var t = tmm(S.thexes);
@@ -293,9 +309,9 @@
         if (S.tstate === 'prone') { parts.push(['Target prone', 1]); }
         if (S.tstate === 'proneadj') { parts.push(['Target prone, adjacent', -2]); }
         if (S.tstate === 'immobile') { parts.push(['Target immobile', -4]); }
-        var r = +S.range;
+        var r = phys ? 0 : +S.range;
         if (r) { parts.push([r === 2 ? 'Medium range' : 'Long range', r]); }
-        if (S.minr > 0 && S.dist <= S.minr) { parts.push(['Minimum range', S.minr - S.dist + 1]); }
+        if (!phys && S.minr > 0 && S.dist <= S.minr) { parts.push(['Minimum range', S.minr - S.dist + 1]); }
         if (S.lwoods) { parts.push(['Light woods', S.lwoods]); }
         if (S.hwoods) { parts.push(['Heavy woods', S.hwoods * 2]); }
         var ht = +S.heat;
@@ -307,6 +323,9 @@
     }
     function renderToHit() {
         var r = toHit();
+        var phys = !!PHYS[S.attack];
+        Array.prototype.forEach.call(document.querySelectorAll('[data-phys-only]'), function (el) { el.hidden = !phys; });
+        Array.prototype.forEach.call(document.querySelectorAll('[data-wpn-only]'), function (el) { el.hidden = phys; });
         $('tn-num').textContent = r.tn > 12 ? r.tn + ' \u2014 no shot' : (r.tn <= 2 ? r.tn + ' \u2014 auto hit' : r.tn);
         $('tn-odds').textContent = r.tn > 12 ? 'Cannot hit: target number above 12' :
             r.tn <= 2 ? 'Hits automatically' : chanceAtLeast(r.tn) + '% to hit';
@@ -323,9 +342,6 @@
         var html = '<div class="dr-out ' + (hit ? 'hit' : 'miss') + '">' + diceHtml(x.dice) +
             '<span class="headline ' + (hit ? 'hit' : 'miss') + '">' + (hit ? 'HIT' : 'MISS') + '</span>' +
             '<p>Rolled ' + x.total + ' against ' + r.tn + '.</p>';
-        if (x.total === 2) {
-            html += '<span class="dr-flag warn">Natural 2</span><p>An Ultra AC firing double jams on a natural 2.</p>';
-        }
         if (hit) {
             html += '<button type="button" class="dr-go alt" id="th-to-loc">Roll hit location \u2192</button>' +
                 '<button type="button" class="dr-go alt" id="th-to-cl">Roll cluster hits \u2192</button>';
@@ -333,7 +349,10 @@
         html += '</div>';
         $('tohit-out').innerHTML = html;
         if (hit) {
-            $('th-to-loc').addEventListener('click', function () { showTab('loc'); doLoc(); });
+            $('th-to-loc').addEventListener('click', function () {
+                if (PHYS[S.attack]) { S.table = S.attack; changed(); }
+                showTab('loc'); doLoc();
+            });
             $('th-to-cl').addEventListener('click', function () { showTab('cluster'); doCluster(); });
         }
         log('To-hit ' + r.tn + ': rolled ' + x.total + ', ' + (hit ? 'hit' : 'miss'));
@@ -342,7 +361,7 @@
 
     // ── hit location ───────────────────────────────────────────────────
     var SIDE_NAMES = { front: 'Front', left: 'Left side', right: 'Right side', rear: 'Rear' };
-    var TABLE_NAMES = { std: 'weapon', punch: 'punch', kick: 'kick' };
+    var TABLE_NAMES = { std: 'weapon', punch: 'punch', kick: 'kick', aimed: 'aimed shot' };
     function rollLocation(side, table) {
         // Returns {roll, dice, loc, rear, tac}
         var rear = side === 'rear';
@@ -362,7 +381,29 @@
         if (h.loc === 'HD') { s += '<span class="dr-flag warn">Head hit: pilot takes 1 damage</span>'; }
         return s;
     }
+    function doAimed() {
+        var d = d6();
+        if (d >= 4) {
+            var h = { roll: d, dice: [d], loc: S.aim, rear: S.side === 'rear' && /T$/.test(S.aim), tac: false };
+            $('loc-out').innerHTML = '<div class="dr-out hit">' + diceHtml(h.dice) +
+                '<span class="headline hit">' + esc(locLabel(h)) + '</span>' +
+                '<p>Aimed shot: rolled ' + d + ' on 1d6, 4+ hits the location you chose.</p>' + locNotes(h) + '</div>';
+            log('Aimed shot at ' + NAMES[S.aim] + ': ' + d + ', on target');
+            buzz();
+            return;
+        }
+        var miss = rollLocation(S.side, 'std');
+        var html = '<div class="dr-out">' + diceHtml([d], true) + diceHtml(miss.dice) +
+            '<span class="headline">' + esc(locLabel(miss)) + '</span>' +
+            '<p>Aimed shot: rolled ' + d + ' on 1d6, so it lands on the normal table instead (rolled ' + miss.roll + ').</p>' +
+            locNotes(miss) + '</div>';
+        $('loc-out').innerHTML = html;
+        renderLocTable(miss.roll);
+        log('Aimed shot at ' + NAMES[S.aim] + ': ' + d + ', off target, ' + miss.roll + ' \u2192 ' + locLabel(miss));
+        buzz();
+    }
     function doLoc() {
+        if (S.table === 'aimed') { doAimed(); return; }
         var h = rollLocation(S.side, S.table);
         var html = '<div class="dr-out">' + diceHtml(h.dice) +
             '<span class="headline">' + esc(locLabel(h)) + '</span>' +
@@ -387,8 +428,9 @@
         var cols = ['left', 'front', 'right'];
         var colOn = S.side === 'rear' ? 'front' : S.side;
         var tbl, rows = [], caption;
-        if (S.table === 'std') {
-            caption = 'BattleMech hit location (2d6)';
+        $('aim-field').hidden = S.table !== 'aimed';
+        if (S.table === 'std' || S.table === 'aimed') {
+            caption = 'BattleMech hit location (2d6)' + (S.table === 'aimed' ? ', used when an aimed shot rolls 1 to 3' : '');
             for (var r = 2; r <= 12; r++) { rows.push([r, cols.map(function (c) { return HIT[c][r - 2] + (r === 2 ? '*' : ''); })]); }
         } else {
             tbl = S.table === 'punch' ? PUNCH : KICK;
@@ -404,7 +446,7 @@
                 }).join('') + '</tr>';
         });
         html += '</tbody></table>';
-        if (S.table === 'std') { html += '<p class="dr-hint" style="margin-top:6px">* A roll of 2 is a through-armour critical chance. Torso hits from the rear land on rear armour.</p>'; }
+        if (S.table === 'std' || S.table === 'aimed') { html += '<p class="dr-hint" style="margin-top:6px">* A roll of 2 is a through-armour critical chance. Torso hits from the rear land on rear armour.</p>'; }
         $('loc-table').innerHTML = html;
     }
 
@@ -414,6 +456,9 @@
         return w.mods.filter(function (m) { return S.mods[m]; });
     }
     var MOD_VAL = { artemis: 2, narc: 2, ams: -4 };
+    function clusterMod(w) {
+        return (w.fixed || 0) + activeMods(w).reduce(function (a, m) { return a + MOD_VAL[m]; }, 0);
+    }
     var MOD_NAME = { artemis: 'Artemis IV', narc: 'Narc', ams: 'AMS' };
     function renderCluster() {
         var w = weapon();
@@ -437,7 +482,7 @@
                 (w.id.indexOf('lb') === 0 ? '1 damage per pellet, each rolls its own location' :
                  (w.id.indexOf('srm') === 0 ? '2 damage per missile, each rolls its own location' :
                   w.dmg + ' damage per shot, each rolls its own location'));
-            var mods = activeMods(w).reduce(function (a, m) { return a + MOD_VAL[m]; }, 0);
+            var mods = clusterMod(w);
             desc = 'Cluster column ' + size + (mods ? ', roll ' + signed(mods) : '') + '. ' + per + '.';
         }
         $('cl-desc').textContent = desc;
@@ -457,7 +502,7 @@
             hits = size;
         } else {
             x = roll2();
-            mod = activeMods(w).reduce(function (a, m) { return a + MOD_VAL[m]; }, 0);
+            mod = clusterMod(w);
             used = Math.max(2, Math.min(12, x.total + mod));
             hits = CLUSTER[size][used - 2];
         }
@@ -466,7 +511,7 @@
         var total = groups.reduce(function (a, b) { return a + b; }, 0);
         var tally = {};
         locs.forEach(function (l) { var k = locLabel(l.h); tally[k] = (tally[k] || 0) + l.dmg; });
-        var unit = w.id.indexOf('lb') === 0 ? 'pellets' : (w.id.indexOf('ac') > 0 ? 'shots' : 'missiles');
+        var unit = w.id.indexOf('lb') === 0 ? 'pellets' : (w.id.indexOf('ac') > 0 || w.id.indexOf('mga') === 0 ? 'shots' : 'missiles');
         var html = '<div class="dr-out hit">' + (x ? diceHtml(x.dice) : '') +
             '<span class="headline hit">' + hits + ' of ' + size + ' ' + unit + ' hit</span>' +
             '<p>' + (x ? 'Rolled ' + x.total + (mod ? ' ' + signed(mod) + ' = ' + used : '') + ' on the ' + size + ' column. ' : 'Streak: no cluster roll. ') +
