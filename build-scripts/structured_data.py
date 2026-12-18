@@ -11,6 +11,7 @@ What each kind of page gets:
   index.html        WebSite (with the site search) and Organization
   articles/*.html   Article + BreadcrumbList (Home > Guides > article)
   mech guides       Article + BreadcrumbList (Home > Mechs > mech)
+  vehicle guides    the same, with Home > Vehicles > vehicle
   mechs, guides,    CollectionPage + ItemList of what the page links to
   tools
   the tools         WebApplication (free, runs in the browser)
@@ -82,7 +83,9 @@ TOOL_NAMES = {
     "mech-finder": "Mech Finder",
 }
 TOOLS = set(TOOL_NAMES)
-COLLECTIONS = {"mechs", "guides", "tools"}
+COLLECTIONS = {"mechs", "guides", "tools", "units"}
+# Famous Units: articles that sit under /units in the breadcrumb
+UNITS = {"wolfs-dragoons", "kell-hounds", "northwind-highlanders", "eridani-light-horse"}
 SKIP = {"404", "offline"}
 MONTHS = ["january", "february", "march", "april", "may", "june", "july",
           "august", "september", "october", "november", "december"]
@@ -153,13 +156,17 @@ def git_dates(path):
     commits = list(zip(log[0::2], log[1::2]))
     if not commits:
         return None, None
-    published = commits[-1][1]
-    modified, prev = published, None
+    # --follow can latch onto a similar older page as a "copy" source (a new
+    # guide built from an existing one's shell), so the page counts as
+    # published at the first commit that holds it under its own name.
+    published = modified = prev = None
     for sha, date in reversed(commits):
         src = subprocess.run(["git", "show", "%s:%s" % (sha, path)],
                              capture_output=True, text=True).stdout
         if not src:
             continue
+        if published is None:
+            published = modified = date
         t = guide_text(src)
         if t != prev:
             modified = date
@@ -208,7 +215,7 @@ def page_links(src, prefix):
     seen, out = set(), []
     for href, inner in re.findall(r'<a\b[^>]*href="(%s[^"#?]*)"[^>]*>(.*?)</a>' % re.escape(prefix), body, re.S):
         href = re.sub(r"\.html$", "", href)
-        if href in seen or href.rstrip("/") in ("", "/guides", "/mechs", "/tools"):
+        if href in seen or href.rstrip("/") in ("", "/guides", "/mechs", "/tools", "/units"):
             continue
         target = href.lstrip("/") + ".html"
         if not os.path.exists(target):
@@ -233,12 +240,18 @@ def article_graph(path, src, kind):
         if not pub:
             old = next((json.loads(b) for b in LD_RE.findall(src) if '"Article"' in b), {})
             pub, mod = old.get("datePublished"), old.get("dateModified")
-        trail = [("Home", BASE + "/"), ("Guides", BASE + "/guides"), (h1_of(src), url)]
+        if os.path.basename(path)[:-5] in UNITS:
+            trail = [("Home", BASE + "/"), ("Famous Units", BASE + "/units"), (h1_of(src), url)]
+        else:
+            trail = [("Home", BASE + "/"), ("Guides", BASE + "/guides"), (h1_of(src), url)]
         section = None
     else:
         pub, mod = git_dates(path)
         trail = [("Home", BASE + "/"), ("Mechs", BASE + "/mechs"), (h1_of(src), url)]
         section = "Mech Guides"
+        if "vehicle-hero" in src:
+            trail[1] = ("Vehicles", BASE + "/mechs#vehicles")
+            section = "Vehicle Guides"
     art = {
         "@type": "Article",
         "@id": url + "#article",
@@ -263,13 +276,15 @@ def article_graph(path, src, kind):
 def collection_graph(path, src):
     url = url_of(path)
     slug = path[:-5]
-    prefix = {"guides": "/articles/", "tools": "/"}.get(slug, "/")
+    prefix = {"guides": "/articles/", "tools": "/", "units": "/articles/"}.get(slug, "/")
     links = page_links(src, prefix)
     if slug == "mechs":
         links = [(u, n) for u, n in links
                  if os.path.exists("assets/images/og/%s.jpg" % u[len(BASE) + 1:])]
     if slug == "tools":
         links = [(u, n) for u, n in links if u[len(BASE) + 1:] in TOOLS]
+    if slug == "units":
+        links = [(u, n) for u, n in links if u.rsplit("/", 1)[-1] in UNITS]
     page = {
         "@type": "CollectionPage",
         "@id": url + "#webpage",
