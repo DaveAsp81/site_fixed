@@ -15,12 +15,13 @@ import sys
 
 # ── the one nav ──────────────────────────────────────────────────────
 # Five destinations plus search. Game Tracker, Campaign Tracker, OpFor and
-# Paint Tool live behind /tools rather than a JS dropdown, so they are
+# Paint Tool and Mech Compare live behind /tools rather than a JS dropdown, so they are
 # linkable, indexable and work without JavaScript.
 NAV = [
     ("/lance-builder", "Lance Builder", {"lance-builder.html"}),
     ("/tools", "Tools", {"tools.html", "game-tracker.html", "opfor-command.html",
-                         "campaign.html", "paint-tool.html", "dice-roller.html"}),
+                         "campaign.html", "paint-tool.html",
+                         "compare.html", "dice-roller.html"}),
     ("/mechs", "Mech Guides", {"mechs.html", "locust.html", "atlas.html",
                                "marauder.html", "warhammer.html",
                                "highlander.html", "rating-scale.html"}),

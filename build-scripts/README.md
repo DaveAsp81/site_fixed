@@ -147,3 +147,15 @@ renaming means returning visitors keep the old copy for up to a year, so:
 
 Nothing else in `assets/js/` is versioned; the rest gets a one-hour cache and
 can be edited in place.
+
+## Mech Compare data
+
+    python build-scripts/build_compare_data.py
+
+`/compare` loads `assets/data/compare.json` (about 160 KB gzipped) rather than
+the 13 MB `mechs.json`. The script writes it from `mechs.json`, adds each
+variant's guide verdict by reading the variant table on every chassis guide,
+and works out the heat each variant builds if every weapon fires. Re-run it
+after changing `mechs.json` or any guide's verdicts, and bump `DATA_V` in
+`assets/js/compare.js` so browsers fetch the new copy. It prints any weapons
+missing from its heat table; those variants show a `+` on their heat figure.
