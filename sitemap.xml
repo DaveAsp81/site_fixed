@@ -248,6 +248,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://battletechhq.com/articles/core-rulebook-changes</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://battletechhq.com/mechs</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
