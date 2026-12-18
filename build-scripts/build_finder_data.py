@@ -66,6 +66,8 @@ GUIDES = {
     "thunderbolt": "Thunderbolt", "timber-wolf": "Mad Cat",
     "warhammer": "Warhammer", "wolverine": "Wolverine",
     "vindicator": "Vindicator", "nova": "Black Hawk",
+    "phoenix-hawk": "Phoenix Hawk", "jenner": "Jenner",
+    "executioner": "Gladiator", "adder": "Puma", "grendel": "Grendel",
 }
 
 # What /articles/best-beginner-mechs says about each, keyed by DB chassis.
