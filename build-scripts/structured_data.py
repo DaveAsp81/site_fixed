@@ -152,13 +152,17 @@ def git_dates(path):
     commits = list(zip(log[0::2], log[1::2]))
     if not commits:
         return None, None
-    published = commits[-1][1]
-    modified, prev = published, None
+    # --follow can latch onto a similar older page as a "copy" source (a new
+    # guide built from an existing one's shell), so the page counts as
+    # published at the first commit that holds it under its own name.
+    published = modified = prev = None
     for sha, date in reversed(commits):
         src = subprocess.run(["git", "show", "%s:%s" % (sha, path)],
                              capture_output=True, text=True).stdout
         if not src:
             continue
+        if published is None:
+            published = modified = date
         t = guide_text(src)
         if t != prev:
             modified = date

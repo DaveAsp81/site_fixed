@@ -9,7 +9,7 @@
 (function () {
     'use strict';
 
-    var DATA_V = '2026-12-18';
+    var DATA_V = '2026-12-18.3';
     var MAX = 3;
     var DEFAULT = ['marauder-mad-3r', 'warhammer-whm-6r', 'archer-arc-2r'];
     var TIERS = {
