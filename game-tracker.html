@@ -614,6 +614,15 @@ async function hydrateMissing() {
    heat scale on a tank is not a cosmetic issue, it invites a player to apply
    penalties that do not exist. */
 function hasHeat(u) { return !u.isVehicle; }
+/* Alpha Strike skill PV adjustment (AS: Commander's Edition), same function as
+   the Lance Builder and Campaign tracker. Units carry base PV plus gunnery,
+   which stands in for the single Alpha Strike Skill. */
+function asSkillPV(pv, skill) {
+    pv = pv | 0; skill = skill == null ? 4 : skill;
+    if (skill < 4) return pv + (4 - skill) * Math.max(1, Math.floor((pv + 2) / 5));
+    if (skill > 4) return Math.max(1, pv - (skill - 4) * Math.max(1, Math.floor((pv + 5) / 10)));
+    return pv;
+}
 
 /* Motive Hit results, Alpha Strike. Vehicles take these where a 'Mech would
    take a critical, and they degrade movement rather than systems. */
@@ -697,7 +706,7 @@ function renderAS() {
                 `<button class="pip ${type} ${idx < (total-lost) ? 'on' : 'off'}" onclick="tapPip(${i},'${type==='armor'?'a':'s'}',${idx},${total})" title="${type} ${idx+1}"></button>`;
             html += `<div class="card ${st.dead?'dead':''} ${st.h>=4?'shut':''}">
                 <h3>${esc(u.name)}</h3>
-                <div class="meta">MV <b>${mv.ground!=null? Math.max(0, mv.ground - (u.isVehicle ? (st.motive||0)*2 : 0))+'"' : '?'}${mv.jump? '/'+mv.jump+'"j':''}</b>${u.isVehicle ? ` \u00b7 <b>${esc(u.motive||'Vehicle')}</b>` : ` \u00b7 OV <b>${bf.overheat ?? '\u2014'}</b>`} \u00b7 ${u.tons}t · PV <b>${u.pv ?? '—'}</b></div>
+                <div class="meta">MV <b>${mv.ground!=null? Math.max(0, mv.ground - (u.isVehicle ? (st.motive||0)*2 : 0))+'"' : '?'}${mv.jump? '/'+mv.jump+'"j':''}</b>${u.isVehicle ? ` \u00b7 <b>${esc(u.motive||'Vehicle')}</b>` : ` \u00b7 OV <b>${bf.overheat ?? '\u2014'}</b>`} \u00b7 ${u.tons}t · PV <b>${u.pv != null ? asSkillPV(u.pv, u.gunnery) : '—'}</b> <span style="color:#8b8b8b;">(Skill ${u.gunnery ?? 4})</span></div>
                 <div style="font-size:0.62rem; color:#8b8b8b; letter-spacing:0.14em; text-transform:uppercase; margin-top:2px;">Damage dealt at range</div>
                 <div class="dmg-table">
                     <div class="dmg-cell"><div class="v">${dmg.short ?? '—'}</div><div class="l">SHORT 0–6"</div></div>

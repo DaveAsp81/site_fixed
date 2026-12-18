@@ -605,9 +605,22 @@ function getPilotMultiplier(gunnery, piloting) {
     return Math.max(0.2, 1 + 0.2 * (4 - g)) * Math.max(0.3, 1 + 0.1 * (5 - p));
 }
 
+/* Alpha Strike skill PV adjustment (AS: Commander's Edition). In Alpha Strike
+   the pilot has one Skill, held here as gunnery. Better than 4 adds 1 PV per
+   level for every 5 PV of base value (0-7: +1, 8-12: +2, 13-17: +3 ...); worse
+   than 4 takes 1 per level for every 10 PV (0-14: -1, 15-24: -2 ...). The
+   Campaign tracker uses the same function. */
+function asSkillPV(pv, skill) {
+    pv = pv | 0; skill = skill == null ? 4 : skill;
+    if (skill < 4) return pv + (4 - skill) * Math.max(1, Math.floor((pv + 2) / 5));
+    if (skill > 4) return Math.max(1, pv - (skill - 4) * Math.max(1, Math.floor((pv + 5) / 10)));
+    return pv;
+}
+function basePV(u) { return u.pv || Math.round(u.bv / 40); }
+
 function adjustedUnitValue(u) {
     if (currentMode === 'classic') return Math.round(u.bv * getPilotMultiplier(u.gunnery, u.piloting));
-    return u.pv || Math.round(u.bv / 40);   // AS PV: skill adjustment is a different system, not the BV table
+    return asSkillPV(basePV(u), u.gunnery);
 }
 
 // ==================== SMART LANCE FEEDBACK ====================
@@ -953,7 +966,7 @@ function printTextSheet() {
     text += `====================================\n\n`;
 
     currentLance.forEach((unit, i) => {
-        const value = currentMode === 'classic' ? unit.bv : (unit.pv || Math.round(unit.bv / 40));
+        const value = adjustedUnitValue(unit);
         const bgDesc = pilotBackgrounds()[unit.background] || unit.customBackground || '—';
 
         text += `${i+1}. ${unit.name}\n`;
@@ -963,11 +976,11 @@ function printTextSheet() {
         text += `    Movement:    ${unit.movement || '—'}\n`;
         text += `    Heat Sinks:  ${unit.heatsinks || '—'}\n`;
         text += `    Weapons:     ${Array.isArray(unit.weapons) ? unit.weapons.join(', ') : (unit.weapons || '—')}\n`;
-        text += `    Pilot:       Gunnery ${unit.gunnery} / Piloting ${unit.piloting}\n`;
+        text += currentMode === 'classic' ? `    Pilot:       Gunnery ${unit.gunnery} / Piloting ${unit.piloting}\n` : `    Pilot:       Skill ${unit.gunnery}\n`;
         text += `    Background:  ${unit.background} — ${bgDesc}\n\n`;
     });
 
-    const totalValue = currentLance.reduce((sum, u) => sum + (currentMode === 'classic' ? u.bv : (u.pv || Math.round(u.bv / 40))), 0);
+    const totalValue = currentLance.reduce((sum, u) => sum + adjustedUnitValue(u), 0);
 
     text += `====================================\n`;
     text += `TOTAL TONNAGE: ${currentLance.reduce((sum, u) => sum + u.tons, 0)}t\n`;
@@ -1340,7 +1353,7 @@ function updateDisplay() {
                 <img src="${esc(unit.img)}" alt="" style="width:50px;height:50px;object-fit:cover;margin-right:15px;border-radius:4px;" onerror="this.onerror=null;this.src='/assets/images/favicon-32.png'">
                 <div style="flex-grow:1;">
                     <strong>${esc(unit.name)}</strong><br>
-                    <small>${unit.tons}t | ${adjustedValue} ${valueLabel} <span style="font-size:0.75em;color:#888;">(${baseValue} base × ${multiplier.toFixed(2)})</span></small>
+                    <small>${unit.tons}t | ${adjustedValue} ${valueLabel} <span style="font-size:0.75em;color:#888;">${currentMode === 'classic' ? `(${baseValue} base × ${multiplier.toFixed(2)})` : `(${baseValue} base at Skill 4)`}</span></small>
                     
                     <div class="pilot-edit">
                         <div style="display:flex; align-items:center; gap:6px; margin-bottom:6px;">
@@ -1356,9 +1369,10 @@ function updateDisplay() {
                             </button>
                         </div>
                         Pilot: 
-                        Gunnery <input type="number" value="${unit.gunnery}" min="0" max="8" style="width:40px" onchange="updatePilot(${i}, 'gunnery', this.value)">
+                        ${currentMode === 'classic' ? `Gunnery <input type="number" value="${unit.gunnery}" min="0" max="8" style="width:40px" onchange="updatePilot(${i}, 'gunnery', this.value)">
                         / 
-                        Piloting <input type="number" value="${unit.piloting}" min="0" max="8" style="width:40px" onchange="updatePilot(${i}, 'piloting', this.value)">
+                        Piloting <input type="number" value="${unit.piloting}" min="0" max="8" style="width:40px" onchange="updatePilot(${i}, 'piloting', this.value)">`
+                        : `Skill <input type="number" value="${unit.gunnery}" min="0" max="7" style="width:40px" title="Alpha Strike Skill: lower is better, and better pilots cost more PV" onchange="updatePilot(${i}, 'gunnery', this.value)">`}
                         <br>
                         ${isClanFaction() ? 'Service Record' : 'Background'}: 
                         <select onchange="updatePilot(${i}, 'background', this.value)" style="width:auto">
@@ -1639,8 +1653,10 @@ function copyLanceToClipboard() {
         const adj = adjustedUnitValue(unit);
 
         text += `${i+1}. **${unit.name}** (${unit.tons}t)\n`;
-        text += `   ${currentMode.toUpperCase()}: ${adj} (${base} base × ${mult.toFixed(2)})\n`;
-        text += `   Pilot: ${unit.pilotName ? unit.pilotName + ' | ' : ''}Gunnery ${unit.gunnery} / Piloting ${unit.piloting}\n`;
+        text += currentMode === 'classic'
+            ? `   BV: ${adj} (${base} base × ${mult.toFixed(2)})\n`
+            : `   PV: ${adj} (${base} base, Skill ${unit.gunnery})\n`;
+        text += `   Pilot: ${unit.pilotName ? unit.pilotName + ' | ' : ''}` + (currentMode === 'classic' ? `Gunnery ${unit.gunnery} / Piloting ${unit.piloting}` : `Skill ${unit.gunnery}`) + `\n`;
         text += `   Background: ${unit.background}\n`;
         text += `   Role: ${unit.role || '—'}\n\n`;
     });

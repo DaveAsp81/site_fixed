@@ -1288,7 +1288,7 @@ function sendToTracker() {
     campaignUid:u.uid,
     bf:{ armor:u.armor, structure:u.structure, damage:u.damage||{},
          overheat:u.overheat|0, abilities:u.abilities||'' },
-    movement:u.move||'', tons:u.tons, pv:fieldPV(u),
+    movement:u.move||'', tons:u.tons, pv:u.pv,   // base PV: the tracker adjusts for gunnery (Skill)
     startDamage:{ a:u.dmgA, s:u.dmgS }
   }));
   /* The Game Tracker plays whatever force is in battletechForce, which is also
