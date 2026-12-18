@@ -76,6 +76,7 @@ TOOL_NAMES = {
     "opfor-command": "OpFor Command",
     "campaign": "Campaign Tracker",
     "paint-tool": "Paint Scheme Planner",
+    "dice-roller": "Dice and Hit Location Roller",
     "compare": "Mech Compare",
 }
 TOOLS = set(TOOL_NAMES)
