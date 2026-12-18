@@ -1650,3 +1650,11 @@ footer .bmc-button:hover {
 .rules-update p { color: #c8c8c8; line-height: 1.7; margin: 0; }
 .rules-update strong { color: #ff8c00; }
 .rules-update a { color: #ff8c00; }
+
+/* Inline links in article text. Without this they fall back to the
+   browser's default blue, which is unreadable on the dark background.
+   Low specificity on purpose: any classed link (buttons, read-more,
+   related guides) keeps its own colour. */
+article a { color: #ff8c00; text-underline-offset: 2px; }
+article a:hover,
+article a:focus-visible { color: #ffaa33; }
