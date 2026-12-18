@@ -20,7 +20,8 @@ import sys
 NAV = [
     ("/lance-builder", "Lance Builder", {"lance-builder.html"}),
     ("/tools", "Tools", {"tools.html", "game-tracker.html", "opfor-command.html",
-                         "campaign.html", "paint-tool.html"}),
+                         "campaign.html", "paint-tool.html",
+                         "mech-finder.html"}),
     ("/mechs", "Mech Guides", {"mechs.html", "locust.html", "atlas.html",
                                "marauder.html", "warhammer.html",
                                "highlander.html", "rating-scale.html"}),
