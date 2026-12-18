@@ -88,12 +88,17 @@ def meta_block(src):
         data = json.loads(m.group(1))
     except Exception:
         return None
+    if isinstance(data, dict) and "@graph" in data:
+        data = data["@graph"]
     if isinstance(data, list):
-        data = next((d for d in data if isinstance(d, dict)), {})
+        data = next((d for d in data if isinstance(d, dict) and d.get("@type") == "Article"),
+                    next((d for d in data if isinstance(d, dict)), {}))
     pub = pretty_date(data.get("datePublished"))
     mod = pretty_date(data.get("dateModified"))
     author = (data.get("author") or {}).get("name") if isinstance(
         data.get("author"), dict) else None
+    if not author and isinstance(data.get("author"), dict) and "#david-white" in data["author"].get("@id", ""):
+        author = "David White"
 
     bits = []
     if author:
