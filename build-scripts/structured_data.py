@@ -75,6 +75,7 @@ TOOL_NAMES = {
     "game-tracker": "Game Tracker",
     "opfor-command": "OpFor Command",
     "campaign": "Campaign Tracker",
+    "scenario-generator": "Scenario Generator",
     "paint-tool": "Paint Scheme Planner",
 }
 TOOLS = set(TOOL_NAMES)
