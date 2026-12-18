@@ -171,3 +171,15 @@ and works out the heat each variant builds if every weapon fires. Re-run it
 after changing `mechs.json` or any guide's verdicts, and bump `DATA_V` in
 `assets/js/compare.js` so browsers fetch the new copy. It prints any weapons
 missing from its heat table; those variants show a `+` on their heat figure.
+
+## Famous Units artwork
+
+    python build-scripts/build_unit_art.py      # assets/images/units/*, assets/images/og/units/*
+
+The Famous Units pages (`units.html` and `articles/<unit>.html`) use a
+"colour plate" for each unit: the unit's Paint Tool colours as angled
+stripes with one of its signature 'Mechs' schematics over the top. No unit
+insignia is drawn. Colours come from `assets/data/paint-schemes.json`, so
+re-run this after changing a unit's scheme or adding a unit (add it to
+`UNITS` in the script, and to `UNITS` in `structured_data.py` for the
+breadcrumb).

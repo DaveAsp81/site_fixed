@@ -242,6 +242,23 @@
       ]
     },
     {
+      "id": "eridani-light-horse",
+      "unit": "Eridani Light Horse",
+      "faction": "Mercenary",
+      "factionId": "mercenary",
+      "era": "Succession Wars",
+      "kind": "field",
+      "sourced": false,
+      "source": "Interpretation of the unit's published description (Star League olive drab, brown horse insignia, black mourning band), not checked against a plate",
+      "notes": "The Light Horse never gave up the old Star League olive drab. Keep it matt and a little dusty, put the brown horse on the chest, and paint the black mourning band on an arm or shoulder.",
+      "colours": [
+        { "role": "primary", "label": "SLDF olive drab", "hex": "#5b5b36" },
+        { "role": "secondary", "label": "Horse brown", "hex": "#6b4423" },
+        { "role": "accent", "label": "Mourning black", "hex": "#141414" },
+        { "role": "cockpit", "label": "Canopy", "hex": "#00cc44" }
+      ]
+    },
+    {
       "id": "generic-urban",
       "unit": "Urban camouflage",
       "faction": "Any",

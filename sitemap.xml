@@ -500,39 +500,33 @@
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://battletechhq.com/demolisher</loc>
+    <loc>https://battletechhq.com/units</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://battletechhq.com/manticore</loc>
+    <loc>https://battletechhq.com/articles/wolfs-dragoons</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://battletechhq.com/schrek</loc>
+    <loc>https://battletechhq.com/articles/kell-hounds</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://battletechhq.com/bulldog</loc>
+    <loc>https://battletechhq.com/articles/northwind-highlanders</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://battletechhq.com/pegasus</loc>
+    <loc>https://battletechhq.com/articles/eridani-light-horse</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://battletechhq.com/articles/combined-arms-guide</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
 </urlset>
