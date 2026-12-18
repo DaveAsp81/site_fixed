@@ -317,6 +317,12 @@
             var shown = ranked.slice(0, SHOW);
             els.summary.textContent = summaryText(a, shown.length);
             shown.forEach(function (r, i) { els.cards.appendChild(card(r, i)); });
+            var toLb = document.getElementById('mf-to-lb');
+            if (toLb) {
+                var names = shown.slice(0, 4).map(function (r) { return r.m.n + ' ' + r.v.v; });
+                toLb.href = '/lance-builder?add=' + btoa(unescape(encodeURIComponent(
+                    JSON.stringify({ n: 'From Mech Finder', u: names })))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+            }
             nextPack(ranked, a);
         }
 
