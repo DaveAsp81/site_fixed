@@ -13,7 +13,7 @@ What each kind of page gets:
   mech guides       Article + BreadcrumbList (Home > Mechs > mech)
   mechs, guides,    CollectionPage + ItemList of what the page links to
   tools
-  the five tools    WebApplication (free, runs in the browser)
+  the tools         WebApplication (free, runs in the browser)
   about / contact   AboutPage (with the author) / ContactPage
   everything else   WebPage
 
@@ -77,6 +77,9 @@ TOOL_NAMES = {
     "campaign": "Campaign Tracker",
     "scenario-generator": "Scenario Generator",
     "paint-tool": "Paint Scheme Planner",
+    "dice-roller": "Dice and Hit Location Roller",
+    "compare": "Mech Compare",
+    "mech-finder": "Mech Finder",
 }
 TOOLS = set(TOOL_NAMES)
 COLLECTIONS = {"mechs", "guides", "tools"}
