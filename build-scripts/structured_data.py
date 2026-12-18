@@ -11,6 +11,7 @@ What each kind of page gets:
   index.html        WebSite (with the site search) and Organization
   articles/*.html   Article + BreadcrumbList (Home > Guides > article)
   mech guides       Article + BreadcrumbList (Home > Mechs > mech)
+  vehicle guides    the same, with Home > Vehicles > vehicle
   mechs, guides,    CollectionPage + ItemList of what the page links to
   tools
   the tools         WebApplication (free, runs in the browser)
@@ -247,6 +248,9 @@ def article_graph(path, src, kind):
         pub, mod = git_dates(path)
         trail = [("Home", BASE + "/"), ("Mechs", BASE + "/mechs"), (h1_of(src), url)]
         section = "Mech Guides"
+        if "vehicle-hero" in src:
+            trail[1] = ("Vehicles", BASE + "/mechs#vehicles")
+            section = "Vehicle Guides"
     art = {
         "@type": "Article",
         "@id": url + "#article",
