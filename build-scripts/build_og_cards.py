@@ -54,7 +54,7 @@ def wrap(draw, text, font, max_w):
     return lines
 
 
-def card(slug, title):
+def card(slug, title, label="MECH GUIDE"):
     name, _, sub = title.partition(":")
     alias = re.search(r"\(([^)]+)\)", name)
     name = re.sub(r"\s*\([^)]*\)", "", name).strip()
@@ -82,7 +82,7 @@ def card(slug, title):
     d = ImageDraw.Draw(im)
     d.rectangle((64, 150, 72, 480), fill=ORANGE)
     left, max_w = 104, 600
-    d.text((left, 150), "MECH GUIDE", font=ImageFont.truetype(SEMI, 30), fill=ORANGE)
+    d.text((left, 150), label, font=ImageFont.truetype(SEMI, 30), fill=ORANGE)
     nf = fit(d, name.upper(), BOLD, max_w, 128, 64)
     d.text((left, 182), name.upper(), font=nf, fill=TEXT)
     y = 182 + nf.size + 6
@@ -117,7 +117,8 @@ def main():
         m = re.search(r'<meta property="og:title" content="([^"]*)"', s)
         if not m:
             continue
-        dst = card(slug, html.unescape(m.group(1)))
+        dst = card(slug, html.unescape(m.group(1)),
+                   "VEHICLE GUIDE" if "vehicle-hero" in s else "MECH GUIDE")
         print("  %-36s %4.0f KB" % (dst, os.path.getsize(dst) / 1024))
         n += 1
     print("\n%d cards written" % n)
