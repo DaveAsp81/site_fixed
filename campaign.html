@@ -171,12 +171,14 @@
     <div class="panel" id="brief-panel">
       <div class="lbl">Next mission</div>
       <div id="brief"></div>
+      <div id="battlefield"></div>
       <div class="lbl" style="margin-top:16px">Pick your lance</div>
       <div class="hint" style="margin-bottom:8px" id="lance-hint"></div>
       <div class="grid" id="roster-pick"></div>
       <div class="row" style="margin-top:12px">
         <button class="btn pri" id="btn-launch">Launch into OpFor Command</button>
         <button class="btn" id="btn-tracker">Send lance to Game Tracker</button>
+        <button class="btn" id="btn-map">Roll map and deployment</button>
       </div>
       <p class="hint">
         Both open in a new tab so this page stays put. Play the mission in the Game
@@ -926,6 +928,8 @@ function render() {
       </p>
       <div class="lbl" style="margin-top:12px">Opposition · ${esc(factionName(m.enemyFaction))} · ${m.enemy.reduce((a,e)=>a+e.pv,0)} PV</div>
       <div class="meta">${m.enemy.map(e=>`${esc(e.name)} <span style="color:#8b8b8b">(${e.tons}t, ${e.pv} PV)</span>`).join('<br>')}</div>`;
+    $('battlefield').innerHTML = battlefieldHTML(m);
+    $('btn-map').textContent = m.map ? 'Re-roll map and deployment' : 'Roll map and deployment';
     /* Salvaged and bought machines arrive without a crew, so an unpiloted
        'Mech is a normal state now rather than an edge case. It cannot deploy:
        show it greyed with the reason rather than hiding it, so the player can
@@ -1403,10 +1407,65 @@ $('btn-buy').onclick = () => {
   alert(`${u.name} bought for ${u.pv} SP. It needs a pilot.`);
 };
 
+/* --- battlefield from the Scenario Generator ------------------------------ */
+/* The generator writes 'battletechScenario' and this page picks it up on load
+   or, when it is already open in another tab, on the storage event. The map
+   itself is not stored: the generator is seeded, so the link rebuilds it. */
+function battlefieldHTML(m) {
+  const b = m.map;
+  if (!b) return '';
+  const list = a => (Array.isArray(a) ? a : []).map(x => `${esc(x)}<br>`).join('');
+  const link = /^#[\w.=&%+-]*$/.test(b.link || '') ? `scenario-generator.html${b.link}` : '';
+  return `<div class="lbl" style="margin-top:12px">Battlefield · ${esc(b.layout)}</div>
+    <div class="meta">${list(b.sheets)}</div>
+    <div class="lbl" style="margin-top:10px">Objectives</div>
+    <div class="meta">${list(b.objectives)}${b.win ? esc(b.win) : ''}</div>
+    <div class="lbl" style="margin-top:10px">Deployment</div>
+    <div class="meta">${list(b.deploy)}</div>
+    ${link ? `<p class="hint" style="margin:6px 0 0"><a href="${esc(link)}" target="_blank" rel="noopener" style="color:var(--or)">Open the map</a></p>` : ''}`;
+}
+
+function takeScenario() {
+  let s;
+  try { s = JSON.parse(localStorage.getItem('battletechScenario') || 'null'); } catch(e) { s = null; }
+  if (!s || s.v !== 1 || !C) return false;
+  const m = C.missions[C.mission-1];
+  // only for this campaign's current, unplayed mission, and only if recent
+  if (!m || m.result || s.mission !== m.n || s.campaign !== C.name
+      || !(Date.now() - (+s.at || 0) < 86400000)) return false;
+  localStorage.removeItem('battletechScenario');
+  const str = (x, n) => String(x ?? '').slice(0, n);
+  const arr = (a, n) => (Array.isArray(a) ? a : []).slice(0, 12).map(x => str(x, n));
+  if (s.replace) {
+    const objs = ['destroy','vip','hold','recon'];
+    m.type = str(s.type, 40) || m.type;
+    m.objective = objs.includes(s.objective) ? s.objective : objectiveForType(m.type);
+    m.target = str(s.target, 80) || m.target;
+    m.brief = str(s.brief, 300) || m.brief;
+    if (s.complication) m.complication = str(s.complication, 200);
+  }
+  const b = s.map || {};
+  m.map = { layout: str(b.layout, 60), sheets: arr(b.sheets, 80), objectives: arr(b.objectives, 200),
+            deploy: arr(b.deploy, 300), win: str(b.win, 400), turns: +b.turns || 0, link: str(b.link, 300) };
+  save(); render();
+  return true;
+}
+window.addEventListener('storage', e => { if (e.key === 'battletechScenario') takeScenario(); });
+
+function openMapGen() {
+  const m = C && C.missions[C.mission-1];
+  if (!m) return;
+  const n = picked.size;
+  const f = n && n <= 2 ? 'skirmish' : n > 10 ? 'company' : n > 5 ? 'double' : 'lance';
+  const p = new URLSearchParams({ from:'campaign', cm:String(m.n), cn:C.name, type:m.type, tgt:m.target, f });
+  openAside(`scenario-generator.html#${p.toString()}`);
+}
+
 $('btn-new').onclick = newCampaign;
 $('btn-save').onclick = saveFile;
 $('btn-launch').onclick = launchOpFor;
 $('btn-tracker').onclick = sendToTracker;
+$('btn-map').onclick = openMapGen;
 $('btn-result').onclick = manualResult;
 $('btn-load').onclick = () => $('file-in').click();
 $('btn-abandon').onclick = () => {
@@ -1432,6 +1491,7 @@ load();
 render();
 loadCatalogue();
 if (C) checkReturn();
+if (C) takeScenario();
 </script>
 
 <style>
@@ -1487,6 +1547,7 @@ if (C) checkReturn();
                 <li><a href="/dice-roller">Dice Roller</a></li>
                 <li><a href="/opfor-command">OpFor Command</a></li>
                 <li><a href="/campaign">Campaign Tracker</a></li>
+                <li><a href="/scenario-generator">Scenario Generator</a></li>
                 <li><a href="/paint-tool">Paint Tool</a></li>
                 <li><a href="/compare">Mech Compare</a></li>
                 <li><a href="/mech-finder">Mech Finder</a></li>
