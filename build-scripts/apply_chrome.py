@@ -23,7 +23,7 @@ NAV = [
                          "campaign.html", "paint-tool.html",
                          "compare.html", "dice-roller.html",
                          "mech-finder.html",
-                         "cheat-sheets.html"}),
+                         "cheat-sheets.html", "scenario-generator.html"}),
     ("/mechs", "Mech Guides", {"mechs.html", "locust.html", "atlas.html",
                                "marauder.html", "warhammer.html",
                                "highlander.html", "rating-scale.html"}),
