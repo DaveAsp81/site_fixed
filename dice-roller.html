@@ -165,12 +165,26 @@
     <!-- ── TO-HIT ─────────────────────────────────────────── -->
     <section class="dr-panel" id="p-tohit" role="tabpanel" aria-labelledby="tab-tohit">
         <h2>To-hit number</h2>
-        <p class="dr-hint">Set the modifiers, then roll 2d6. You need the target number or higher.</p>
+        <p class="dr-hint">Set the modifiers, then roll 2d6. You need the target number or higher.
+        Updated for the 2026 Core Rulebook.</p>
+
+        <div class="dr-field">
+            <span class="dr-label">Attack</span>
+            <div class="dr-seg" data-seg="attack">
+                <button type="button" data-v="wpn" aria-pressed="true">Weapon</button>
+                <button type="button" data-v="punch" aria-pressed="false">Punch<small>&minus;1</small></button>
+                <button type="button" data-v="kick" aria-pressed="false">Kick<small>&minus;1</small></button>
+            </div>
+        </div>
 
         <div class="dr-row">
-            <div class="dr-field">
+            <div class="dr-field" data-wpn-only>
                 <span class="dr-label" id="l-gun">Gunnery skill</span>
                 <div class="dr-step" data-step="gunnery" data-min="0" data-max="8" data-val="4" aria-labelledby="l-gun"></div>
+            </div>
+            <div class="dr-field" data-phys-only hidden>
+                <span class="dr-label" id="l-pil">Piloting skill</span>
+                <div class="dr-step" data-step="piloting" data-min="0" data-max="8" data-val="5" aria-labelledby="l-pil"></div>
             </div>
             <div class="dr-field">
                 <span class="dr-label" id="l-tmove">Target moved (hexes)</span>
@@ -199,7 +213,7 @@
             </div>
         </div>
 
-        <div class="dr-field">
+        <div class="dr-field" data-wpn-only>
             <span class="dr-label">Range</span>
             <div class="dr-seg" data-seg="range">
                 <button type="button" data-v="0" aria-pressed="true">Short<small>+0</small></button>
@@ -208,7 +222,7 @@
             </div>
         </div>
 
-        <div class="dr-row">
+        <div class="dr-row" data-wpn-only>
             <div class="dr-field">
                 <span class="dr-label" id="l-min">Weapon minimum range</span>
                 <div class="dr-step" data-step="minr" data-min="0" data-max="6" data-val="0" aria-labelledby="l-min"></div>
@@ -238,6 +252,14 @@
                 <button type="button" data-v="2" aria-pressed="false">13&ndash;16<small>+2</small></button>
                 <button type="button" data-v="3" aria-pressed="false">17&ndash;23<small>+3</small></button>
                 <button type="button" data-v="4" aria-pressed="false">24+<small>+4</small></button>
+            </div>
+        </div>
+
+        <div class="dr-field">
+            <span class="dr-label">Secondary target</span>
+            <div class="dr-seg" data-seg="extra">
+                <button type="button" data-v="0" aria-pressed="true">No, first target</button>
+                <button type="button" data-v="1" aria-pressed="false">Yes<small>+1</small></button>
             </div>
         </div>
 
@@ -284,7 +306,22 @@
                 <button type="button" data-v="std" aria-pressed="true">Weapon<small>2d6</small></button>
                 <button type="button" data-v="punch" aria-pressed="false">Punch<small>1d6</small></button>
                 <button type="button" data-v="kick" aria-pressed="false">Kick<small>1d6</small></button>
+                <button type="button" data-v="aimed" aria-pressed="false">Aimed shot<small>4+ on 1d6</small></button>
             </div>
+        </div>
+        <div class="dr-field" id="aim-field" hidden>
+            <span class="dr-label">Aiming at</span>
+            <div class="dr-seg" data-seg="aim">
+                <button type="button" data-v="HD" aria-pressed="false">Head</button>
+                <button type="button" data-v="CT" aria-pressed="true">CT</button>
+                <button type="button" data-v="LT" aria-pressed="false">LT</button>
+                <button type="button" data-v="RT" aria-pressed="false">RT</button>
+                <button type="button" data-v="LA" aria-pressed="false">LA</button>
+                <button type="button" data-v="RA" aria-pressed="false">RA</button>
+                <button type="button" data-v="LL" aria-pressed="false">LL</button>
+                <button type="button" data-v="RL" aria-pressed="false">RL</button>
+            </div>
+            <p class="dr-hint">Aimed shots need an immobile target or a targeting computer (no head shots with a targeting computer).</p>
         </div>
         <button type="button" class="dr-go" id="loc-roll">Roll location</button>
         <div class="dr-result" id="loc-out" aria-live="polite"></div>
@@ -312,6 +349,8 @@
                 <button type="button" class="dr-chip" data-mod="ams" aria-pressed="false">Target AMS<small>&minus;4</small></button>
             </div>
         </div>
+        <p class="dr-hint">MRMs take &minus;1 and machine gun arrays +2 on the roll automatically.
+        Under the Core Rulebook AMS can fire twice a turn and can stop a whole flight; the &minus;4 here is the standard reduction.</p>
         <p class="dr-break" id="cl-desc"></p>
         <button type="button" class="dr-go" id="cl-roll">Roll cluster hits</button>
         <div class="dr-result" id="cl-out" aria-live="polite"></div>
@@ -376,15 +415,18 @@
 
     <details class="dr-rules">
         <summary>Which rules this uses</summary>
-        <p>The tables are the BattleMech tables from <em>Total Warfare</em> and the <em>BattleMech
-        Manual</em>: the to-hit modifiers for movement, range, terrain and heat, the three
-        BattleMech hit location tables plus the punch and kick tables, the Cluster Hits Table up to
-        40, and the Determining Critical Hits table. Torso hits from the rear land on rear armour.</p>
+        <p>The tables follow the 2026 <a href="/articles/core-rulebook-changes"><em>BattleTech Core Rulebook</em></a>,
+        which replaced <em>Total Warfare</em> and the <em>BattleMech Manual</em>: the to-hit modifiers for
+        movement, range, terrain, heat and secondary targets (a flat +1), punches and kicks at &minus;1 off
+        your Piloting skill, the three BattleMech hit location tables, the punch table (front column now
+        reads the same way round as the standard table) and kick table, aimed shots (4+ on 1d6), the
+        Cluster Hits Table up to 40, and the Determining Critical Hits table. Torso hits from the rear land
+        on rear armour. Ultra autocannons no longer jam.</p>
         <p>Cluster modifiers are added to the 2d6 roll and the total is held between 2 and 12. LRMs
         and MRMs hit in groups of five, SRMs and Streaks do 2 points a missile and roll a location for
-        each, LB-X cluster pellets do 1 point each, and every Ultra or Rotary AC shot that hits rolls
-        its own location. Streak launchers skip the cluster roll: if the attack hits, they all hit.</p>
-        <p>Not covered yet: vehicles, ProtoMechs, battle armour, aimed shots and optional rules such as
+        each, LB-X cluster pellets do 1 point each, and every Ultra or Rotary AC and machine gun array shot that hits rolls
+        its own location. MRMs take &minus;1 on the cluster roll and machine gun arrays +2. Streak launchers skip the cluster roll: if the attack hits, they all hit.</p>
+        <p>Not covered yet: vehicles, ProtoMechs, battle armour, charges, death from above and optional rules such as
         floating criticals. Something wrong? <a href="/contact">Tell me</a>.</p>
     </details>
 

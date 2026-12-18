@@ -193,6 +193,15 @@
       </div>
     </div>
 
+    <div class="panel hide" id="aar-panel">
+      <div class="lbl">After action</div>
+      <div class="hint" style="margin-bottom:8px">
+        Who got the kills last mission? Each kill is worth 1 XP. Spend XP on a pilot's card in the
+        company roster to improve their Skill.
+      </div>
+      <div class="hint" id="aar-body"></div>
+    </div>
+
     <div class="panel hide" id="salvage-panel">
       <div class="lbl">Battlefield salvage</div>
       <div class="hint" style="margin-bottom:8px">
@@ -282,6 +291,30 @@ const WITHDRAW_MULT = 0.5;  // pulling out still pays, at half
    that a campaign is not constantly rebuilding its roster. Alpha Strike has
    no ejection rules, so this is invented and wants table testing. */
 const EJECT_TN = 5;
+
+/* Pilot advancement. Invented for this tracker, like the salvage numbers:
+   Alpha Strike has no official XP track. A pilot earns 1 XP for each mission
+   they come home from, 1 more when the mission is won, and 1 per kill you
+   credit them in the after-action panel. XP is spent to lower Skill (the Alpha
+   Strike skill, held as gunnery). An average pilot reaches Skill 3 in roughly
+   three to four good missions; Skill 1 is a whole campaign's work. */
+const TRAIN_COST = { 3: 8, 2: 14, 1: 22 };   // XP to reach that Skill from one worse
+const BEST_SKILL = 1;
+
+/* Alpha Strike skill PV adjustment (AS: Commander's Edition). Better than
+   Skill 4 adds 1 PV per level for every 5 PV of base value (0-7: +1, 8-12: +2,
+   13-17: +3 ...). Worse than 4 takes 1 per level for every 10 PV (0-14: -1,
+   15-24: -2 ...). Same function as the Lance Builder's. */
+function asSkillPV(pv, skill) {
+  pv = pv | 0; skill = skill == null ? 4 : skill;
+  if (skill < 4) return pv + (4 - skill) * Math.max(1, Math.floor((pv + 2) / 5));
+  if (skill > 4) return Math.max(1, pv - (skill - 4) * Math.max(1, Math.floor((pv + 5) / 10)));
+  return pv;
+}
+/* What a unit costs to field: its base PV adjusted for whoever is crewing it. */
+function fieldPV(u) {
+  return u.pilot && u.pilot.status === 'active' ? asSkillPV(u.pv, u.pilot.gunnery) : u.pv;
+}
 
 const ERAS = ['Star League','Early Succession War','Late Succession War - LosTech',
   'Late Succession War - Renaissance','Clan Invasion','Civil War','Jihad',
@@ -875,13 +908,14 @@ function unitCard(u, selectable, m) {
   return `<div class="${cls}" ${selectable&&canField?`data-pick="${esc(u.uid)}" style="cursor:pointer"`:''}>
     <h4>${esc(u.name)}</h4>
     <div class="meta">
-      ${u.tons}t · ${esc(u.role)} · PV ${u.pv} ${tag}${sal}<br>
+      ${u.tons}t · ${esc(u.role)} · PV ${fieldPV(u)}${fieldPV(u)!==u.pv?` <span style="color:#8b8b8b">(base ${u.pv})</span>`:''} ${tag}${sal}<br>
       A ${u.armor-u.dmgA}/${u.armor} · S ${u.structure-u.dmgS}/${u.structure}
       ${dmg?` · repair ${dmg*REPAIR_PER_PT} SP`:''}<br>
       ${wontFit ? '<span class="warn">Will not fit the deployment limit.</span>'
         : !crewed ? '<span class="warn">No crew. Assign a pilot before this can deploy.</span>'
-        : `${esc(p.name)} "${esc(p.callsign)}" · G${p.gunnery}/P${p.piloting} · ${p.missions} missions, ${p.kills} kills`}
+        : `${esc(p.name)} "${esc(p.callsign)}" · Skill ${p.gunnery} · ${p.missions} missions, ${p.kills} kills · ${p.xp|0} XP`}
     </div>
+    ${!selectable && !dead && crewed ? trainButton(u) : ''}
     ${dmg && !dead ? `<button class="btn" style="margin-top:8px;font-size:.7rem;padding:5px 9px" data-repair="${esc(u.uid)}">Repair ${dmg*REPAIR_PER_PT} SP</button>`:''}
   </div>`;
 }
@@ -948,6 +982,25 @@ function render() {
   }
   $('roster').innerHTML = C.company.map(u=>unitCard(u,false)).join('');
 
+  // after action: credit kills for the most recent finished mission
+  const last = C.missions[C.mission-2];
+  const aar = $('aar-panel');
+  if (last && last.crew && last.crew.length) {
+    aar.classList.remove('hide');
+    const total = Object.values(last.kills||{}).reduce((a,b)=>a+b,0);
+    const cap = (last.enemy||[]).length;
+    $('aar-body').innerHTML = `<div style="margin-bottom:6px">Mission ${last.n} · ${esc(last.type)} · ${total} of ${cap} enemy units credited</div>`
+      + last.crew.map(c => {
+        const k = (last.kills||{})[c.uid] | 0;
+        return `<div style="margin:5px 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span style="min-width:180px">${esc(c.name)} "${esc(c.callsign)}"</span>
+          <button class="btn" style="font-size:.8rem;padding:4px 10px" data-kill="${esc(c.uid)}" data-d="-1" ${k?'':'disabled'} aria-label="One fewer kill">−</button>
+          <b>${k}</b>
+          <button class="btn" style="font-size:.8rem;padding:4px 10px" data-kill="${esc(c.uid)}" data-d="1" ${total>=cap?'disabled':''} aria-label="One more kill">+</button>
+          <span style="color:#8b8b8b">kill${k===1?'':'s'}</span></div>`;
+      }).join('');
+  } else aar.classList.add('hide');
+
   // unclaimed wrecks from any won mission stay available
   const wrecks = [];
   C.missions.forEach(m => {
@@ -978,8 +1031,8 @@ function render() {
   let rb = '';
   if (res.length) {
     rb += res.map((p,i)=>`<div style="margin-bottom:6px">
-      ${esc(p.name)} "${esc(p.callsign)}" · G${p.gunnery}/P${p.piloting} ·
-      ${p.missions} missions, ${p.kills} kills
+      ${esc(p.name)} "${esc(p.callsign)}" · Skill ${p.gunnery} ·
+      ${p.missions} missions, ${p.kills} kills, ${p.xp|0} XP
       ${needy.length?`<select data-assign="${i}" style="margin-left:6px">
         <option value="">assign to…</option>
         ${needy.map(u=>`<option value="${esc(u.uid)}">${esc(u.name)}</option>`).join('')}
@@ -998,7 +1051,7 @@ function render() {
            <button class="btn" style="font-size:.7rem;padding:4px 8px;margin-left:6px"
              data-hire="${esc(u.uid)}">Hire a green pilot</button>
          </div>`).join('')
-       + `<div style="margin-top:4px;color:#8b8b8b">Green pilots come in at gunnery 4, piloting 5, and improve nothing until they survive a few missions. Veterans only come from the field.</div></div>`;
+       + `<div style="margin-top:4px;color:#8b8b8b">Green pilots come in at Skill 4 and earn XP by coming home: 1 per mission, 1 more for a win, 1 per kill. Spend it on their card to improve their Skill.</div></div>`;
   }
   if (fallen.length)
     rb += `<div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--line)">
@@ -1009,8 +1062,47 @@ function render() {
   bind();
 }
 
+/* A pilot record can move between machines (ejections go to the reserve), so
+   find them by who they are rather than where they sit. */
+function findPilot(c) {
+  const u = C.company.find(x => x.uid === c.uid && x.pilot.name === c.name && x.pilot.callsign === c.callsign);
+  if (u) return u.pilot;
+  for (const x of C.company) if (x.pilot.name === c.name && x.pilot.callsign === c.callsign && x.pilot.status !== 'dead') return x.pilot;
+  return (C.reserve || []).find(p => p.name === c.name && p.callsign === c.callsign) || null;
+}
+function creditKill(uid, d) {
+  const last = C.missions[C.mission-2];
+  if (!last || !last.crew) return;
+  const c = last.crew.find(x => x.uid === uid); if (!c) return;
+  last.kills = last.kills || {};
+  const now = last.kills[uid] | 0;
+  const total = Object.values(last.kills).reduce((a,b)=>a+b,0);
+  if (d > 0 && total >= (last.enemy||[]).length) return;
+  if (d < 0 && !now) return;
+  const p = findPilot(c);
+  last.kills[uid] = now + d;
+  if (p) { p.kills = Math.max(0, (p.kills|0) + d); p.xp = Math.max(0, (p.xp|0) + d); }
+  save(); render();
+}
+function trainButton(u) {
+  const p = u.pilot, next = p.gunnery - 1;
+  if (next < BEST_SKILL) return '<div class="meta" style="color:#7fbf7f">Top of their game.</div>';
+  const cost = TRAIN_COST[next];
+  const ok = (p.xp|0) >= cost;
+  return `<button class="btn" style="margin-top:8px;font-size:.7rem;padding:5px 9px" data-train="${esc(u.uid)}" ${ok?'':'disabled'}
+    title="Skill ${next} raises this unit's PV to ${asSkillPV(u.pv, next)}">Train to Skill ${next} · ${cost} XP</button>`;
+}
+function train(uid) {
+  const u = C.company.find(x => x.uid === uid); if (!u) return;
+  const p = u.pilot, next = p.gunnery - 1, cost = TRAIN_COST[next];
+  if (!cost || (p.xp|0) < cost) return;
+  p.xp -= cost; p.gunnery = next;
+  if (p.piloting > next + 1) p.piloting = next + 1;   // Classic hand-off keeps the usual one-step gap
+  save(); render();
+}
+
 function lancePV() {
-  return C ? C.company.filter(u=>picked.has(u.uid)).reduce((a,u)=>a+u.pv,0) : 0;
+  return C ? C.company.filter(u=>picked.has(u.uid)).reduce((a,u)=>a+fieldPV(u),0) : 0;
 }
 /* You own a company, you field a lance. Without a cap you could walk the whole
    twelve onto the table against four, which makes every mission trivial and
@@ -1022,7 +1114,8 @@ function pvBudget(m) {
   return Math.round(enemy * 1.1);
 }
 function overBudget(m, extraUid) {
-  const extra = extraUid ? (C.company.find(u=>u.uid===extraUid)||{}).pv||0 : 0;
+  const eu = extraUid ? C.company.find(u=>u.uid===extraUid) : null;
+  const extra = eu ? fieldPV(eu) : 0;
   return lancePV() + extra > pvBudget(m);
 }
 
@@ -1040,6 +1133,8 @@ function bind() {
                 gunnery:4, piloting:5, kills:0, missions:0, status:'active' };
     save(); render();
   });
+  document.querySelectorAll('[data-kill]').forEach(el => el.onclick = () => creditKill(el.dataset.kill, +el.dataset.d));
+  document.querySelectorAll('[data-train]').forEach(el => el.onclick = e => { e.stopPropagation(); train(el.dataset.train); });
   document.querySelectorAll('[data-claim]').forEach(el => el.onclick = () => {
     const [mn,i] = el.dataset.claim.split(':').map(Number);
     claimWreck(mn, i, 'claim');
@@ -1193,7 +1288,7 @@ function sendToTracker() {
     campaignUid:u.uid,
     bf:{ armor:u.armor, structure:u.structure, damage:u.damage||{},
          overheat:u.overheat|0, abilities:u.abilities||'' },
-    movement:u.move||'', tons:u.tons, pv:u.pv,
+    movement:u.move||'', tons:u.tons, pv:u.pv,   // base PV: the tracker adjusts for gunnery (Skill)
     startDamage:{ a:u.dmgA, s:u.dmgS }
   }));
   /* The Game Tracker plays whatever force is in battletechForce, which is also
@@ -1237,6 +1332,7 @@ function applyResult(res) {
     if (r) { u.dmgA = Math.min(u.armor, r.a|0); u.dmgS = Math.min(u.structure, r.s|0); }
     const destroyed = r ? !!r.dead : false;
     u.pilot.missions++;
+    u.pilot.xp = (u.pilot.xp|0) + 1 + (res.outcome === 'won' ? 1 : 0);
     if (destroyed) {
       u.status = 'destroyed';
       const roll = d6()+d6();
@@ -1251,6 +1347,7 @@ function applyResult(res) {
         u.pilot = { name:'', callsign:'', gunnery:4, piloting:5, kills:0, missions:0, status:'none' };
       } else {
         log.push(`${u.pilot.name} "${u.pilot.callsign}" did not get out of the ${u.chassis} (${roll} on 2d6).`);
+        u.pilot.xp = Math.max(0, (u.pilot.xp|0) - 1 - (res.outcome === 'won' ? 1 : 0));
         u.pilot.status = 'dead';
         C.fallen = C.fallen || [];
         C.fallen.push({ name:u.pilot.name, callsign:u.pilot.callsign,
@@ -1280,6 +1377,15 @@ function applyResult(res) {
     m.fieldHeld = true;
     log.push('You held the field. Claim what you destroyed from the salvage panel.');
   }
+
+  /* Kills are credited afterwards in the after-action panel: the tracker knows
+     what died, not who killed it. Everyone who flew and is still alive can be
+     credited, including pilots who ejected. */
+  m.crew = lance.map(u => u.pilot.status === 'dead' ? null : { uid:u.uid, name:u.pilot.name, callsign:u.pilot.callsign })
+                .filter(Boolean);
+  (C.reserve || []).forEach(p => { const c = m.crew.find(x => x.name === p.name && x.callsign === p.callsign); if (c) c.reserve = true; });
+  m.kills = {};
+  if (m.crew.length) log.push('Credit kills to your pilots in the After action panel.');
 
   C.mission++;
   picked = new Set();
@@ -1349,7 +1455,7 @@ function newCampaign() {
   C.primaryEnemy = pickPrimaryEnemy(faction, era);
   C.missions = rollMissions(n, era, faction, C.primaryEnemy);
   // a nominal lance is four units; scale opposition against that
-  const nominal = C.company.slice(0,4).reduce((a,u)=>a+u.pv,0) || 120;
+  const nominal = C.company.slice(0,4).reduce((a,u)=>a+fieldPV(u),0) || 120;   // skill-adjusted, as fielded
   // the opposition is gated by its OWN faction, not ours
   C.missions.forEach(m => {
     m.enemy = rollEnemyLance(era, Math.round(nominal*m.scale), m.enemyFaction);
