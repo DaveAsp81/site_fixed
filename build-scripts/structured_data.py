@@ -78,6 +78,7 @@ TOOL_NAMES = {
     "paint-tool": "Paint Scheme Planner",
     "dice-roller": "Dice and Hit Location Roller",
     "compare": "Mech Compare",
+    "mech-finder": "Mech Finder",
 }
 TOOLS = set(TOOL_NAMES)
 COLLECTIONS = {"mechs", "guides", "tools"}

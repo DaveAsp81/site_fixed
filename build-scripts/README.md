@@ -72,7 +72,19 @@ are in `fonts/` (SIL Open Font License).
 last commit touching that page. It reads git, so commit page changes first,
 then run it and commit the sitemap.
 
-## Structured data
+## Mech Finder data
+
+    python build-scripts/build_finder_data.py   # assets/data/mech-finder.json
+
+The Mech Finder (`mech-finder.html`, `assets/js/mech-finder.js`) loads a
+small catalogue instead of the 13 MB `mechs.json`. This script builds it from
+`mechs.json` and `force-packs.json`, plus three hand-kept lists at the top of
+the script: the boxed sets and their 'Mechs (`BOXES`), the mech guides
+(`GUIDES`), and the verdicts from the Best 'Mechs for Beginners article
+(`BEGINNER_ADVICE`). Re-run it after changing any of those, after adding a
+mech guide, or after filling in an `amazon` link in `force-packs.json`.
+
+
 
     python build-scripts/structured_data.py
 
@@ -130,7 +142,7 @@ Edited by hand, no build step:
 | --- | --- |
 | `assets/data/paint-schemes.json` | The paint schemes, each with a `sourced` flag and a citation |
 | `assets/data/paints.json` | Citadel, Vallejo Model Color and Army Painter, with approximate swatch hexes |
-| `mechs.json`, `vehicles.json` | The unit catalogue the tools load |
+| `mechs.json`, `vehicles.json` | The unit catalogue the tools load (re-run `build_finder_data.py` after editing `mechs.json`) |
 | `sitemap.xml` | Add a row when you add a page |
 | `_headers` | Cache and security headers, applied by Netlify |
 

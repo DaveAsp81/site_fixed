@@ -34,6 +34,7 @@ FOOTER = """<footer>
                 <li><a href="/campaign">Campaign Tracker</a></li>
                 <li><a href="/paint-tool">Paint Tool</a></li>
                 <li><a href="/compare">Mech Compare</a></li>
+                <li><a href="/mech-finder">Mech Finder</a></li>
                 <li><a href="/tools">All tools &rarr;</a></li>
             </ul>
         </div>
