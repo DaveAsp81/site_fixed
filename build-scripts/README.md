@@ -72,6 +72,22 @@ are in `fonts/` (SIL Open Font License).
 last commit touching that page. It reads git, so commit page changes first,
 then run it and commit the sitemap.
 
+## Structured data
+
+    python build-scripts/structured_data.py
+
+Writes one schema.org JSON-LD block (`data-sd="site"`) into every page and
+rewrites it on each run: WebSite and Organization on the homepage, Article
+and breadcrumbs on articles and mech guides, CollectionPage lists on mechs,
+guides and tools, WebApplication on the five tools. The FAQPage blocks on
+the mech guides are hand-written and left alone.
+
+Article dates come from each article's visible byline, so edit "Updated ..."
+there and re-run. Mech guides have no visible date, so they take theirs from
+git (first commit, and last commit that changed the guide's own text), which
+means committing first. Run it after adding any page, and after
+`build_og_cards.py` for a new mech guide, since that is how it recognises one.
+
 ## Page chrome
 
     python build-scripts/apply_chrome.py          # one header, nav, <main>, skip link
