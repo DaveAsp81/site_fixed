@@ -88,6 +88,36 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://battletechhq.com/articles/clans-explained</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://battletechhq.com/articles/comstar</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://battletechhq.com/articles/the-periphery</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://battletechhq.com/articles/how-battlemechs-work</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://battletechhq.com/articles/mercenaries-explained</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://battletechhq.com/articles/ilclan</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
