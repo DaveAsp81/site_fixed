@@ -1724,3 +1724,18 @@ article a:focus-visible { color: #ffaa33; }
 .unit-note { color: #999; font-size: 0.9rem; }
 .unit-card-swatches { display: flex; gap: 4px; margin: 0 0 12px; }
 .unit-card-swatches span { width: 26px; height: 10px; border-radius: 2px; border: 1px solid #555; }
+
+/* /stockists: shop cards, written by build-scripts/build_stockists.py */
+.stockists-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; margin-top: 24px; }
+.stockist-card { background: var(--dark-card); border: 1px solid rgba(255, 255, 255, 0.1); border-left: 3px solid #ff8c00; border-radius: 12px; padding: 24px; }
+.stockist-card h3 { font-family: 'Rajdhani', sans-serif; color: var(--text-light); font-size: 1.5rem; font-weight: 700; margin: 0 0 6px; }
+.stockist-card p { color: var(--text-muted); margin: 0 0 12px; }
+.stockist-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.9rem; }
+.stockist-meta span:first-child { color: #ff8c00; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+.stockist-ships strong { color: var(--text-light); }
+.stockist-join { background: var(--dark-card); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 24px; margin-top: 24px; color: var(--text-muted); }
+.stockist-join ul { margin: 0 0 14px 20px; }
+.stockist-join p { margin: 0 0 12px; }
+.stockist-join p:last-child { margin: 0; }
+@media (max-width: 420px) { .stockists-grid { grid-template-columns: 1fr; } }
+.stockists-intro { color: #c8c8c8; line-height: 1.8; max-width: 820px; }

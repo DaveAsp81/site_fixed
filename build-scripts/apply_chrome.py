@@ -27,7 +27,7 @@ NAV = [
     ("/mechs", "Mech Guides", {"mechs.html", "locust.html", "atlas.html",
                                "marauder.html", "warhammer.html",
                                "highlander.html", "rating-scale.html"}),
-    ("/guides", "Articles", {"guides.html", "units.html"}),
+    ("/guides", "Articles", {"guides.html", "units.html", "stockists.html"}),
     ("/about", "About", {"about.html", "contact.html"}),
 ]
 
