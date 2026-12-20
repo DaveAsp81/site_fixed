@@ -139,7 +139,7 @@
   </url>
   <url>
     <loc>https://battletechhq.com/articles/where-to-buy-battletech</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -241,6 +241,12 @@
   </url>
 
   <!-- Site Pages -->
+  <url>
+    <loc>https://battletechhq.com/stockists</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
   <url>
     <loc>https://battletechhq.com/about</loc>
     <lastmod>2026-12-18</lastmod>
