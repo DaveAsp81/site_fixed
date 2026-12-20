@@ -629,7 +629,61 @@ function save() {
   catch(e) { $('setup-status').innerHTML = '<span class="warn">Could not save to this browser. Use Save campaign file.</span>'; }
 }
 function load() {
-  try { const raw = localStorage.getItem(KEY); if (raw) C = migrate(JSON.parse(raw)); } catch(e) { C = null; }
+  try { const raw = localStorage.getItem(KEY); if (raw) C = migrate(cleanCampaign(JSON.parse(raw))); } catch(e) { C = null; }
+}
+/* A campaign file is loaded from disk and could hold anything, and plenty of
+   the templates below interpolate its fields directly. Clean it once on the
+   way in: strip the characters that open a tag from every string (keeping the
+   <i> pairs rank names use), and make the fields that are maths, or that land
+   in attributes, real numbers. */
+function scrubData(v, depth) {
+  depth = depth || 0;
+  if (depth > 14) return null;
+  if (typeof v === 'string') return v.replace(/<(\/?)i>/g, '\u0001$1\u0002').replace(/[<>`]/g, '')
+    .replace(/\u0001(\/?)\u0002/g, '<$1i>').slice(0, 5000);
+  if (typeof v === 'number') return Number.isFinite(v) ? Math.max(-1e7, Math.min(1e7, v)) : 0;
+  if (v === null || typeof v === 'boolean') return v;
+  if (Array.isArray(v)) return v.slice(0, 5000).map(x => scrubData(x, depth + 1));
+  if (typeof v === 'object') {
+    const o = {};
+    Object.keys(v).forEach(k => {
+      if (k === '__proto__' || k === 'constructor' || k === 'prototype') return;
+      o[k] = scrubData(v[k], depth + 1);
+    });
+    return o;
+  }
+  return null;
+}
+function cleanCampaign(d) {
+  if (!d || typeof d !== 'object') return d;
+  const c = scrubData(d);
+  const num = (o, k, def, lo, hi) => {
+    if (!o || o[k] == null) return;
+    const n = Number(o[k]);
+    o[k] = Number.isFinite(n) ? Math.max(lo, Math.min(hi, n)) : def;
+  };
+  num(c, 'sp', 0, -1e6, 1e6); num(c, 'mission', 1, 1, 1000);
+  if (typeof c.name !== 'string') c.name = String(c.name || 'Campaign');
+  if (!Array.isArray(c.company)) c.company = [];
+  if (!Array.isArray(c.missions)) c.missions = [];
+  c.company = c.company.filter(u => u && typeof u === 'object');
+  c.missions = c.missions.filter(m => m && typeof m === 'object');
+  const unit = u => {
+    ['pv','tons','armor','structure','dmgA','dmgS'].forEach(k => num(u, k, 0, 0, 100000));
+    if (u.pilot && typeof u.pilot === 'object') {
+      num(u.pilot, 'gunnery', 4, 0, 8); num(u.pilot, 'piloting', 5, 0, 8);
+      ['kills','missions','xp'].forEach(k => num(u.pilot, k, 0, 0, 100000));
+    }
+  };
+  c.company.forEach(unit);
+  c.missions.forEach(m => {
+    num(m, 'n', 1, 0, 1000); num(m, 'spGained', 0, -1e6, 1e6); num(m, 'scale', 1, 0, 10);
+    if (m.result != null && !['won','lost','withdrew'].includes(m.result)) m.result = null;
+    if (Array.isArray(m.enemy)) m.enemy = m.enemy.filter(e => e && typeof e === 'object');
+    (m.enemy || []).forEach(unit);
+    if (Array.isArray(m.lance)) m.lance = m.lance.filter(e => e != null);
+  });
+  return c;
 }
 
 /* --- roster --------------------------------------------------------------- */
@@ -1585,7 +1639,7 @@ $('file-in').onchange = ev => {
     try {
       const d = JSON.parse(String(rd.result));
       if (!d || !d.company || !d.missions) throw new Error('not a campaign file');
-      C = migrate(d); picked = new Set(); save(); render();
+      C = migrate(cleanCampaign(d)); picked = new Set(); save(); render();
     } catch(e) { $('setup-status').innerHTML = '<span class="warn">That is not a campaign file.</span>'; }
     ev.target.value = '';
   };

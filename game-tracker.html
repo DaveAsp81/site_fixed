@@ -385,7 +385,7 @@ function importForceText(text, label){
   if(!units.length){ say('imp-warn','Could not read that. Try a .mul file, JSON, or one unit per line.'); return; }
   /* Replaces the roster rather than appending: importing a force is starting a
      new game, and silently merging with a half-played one loses the state. */
-  force=[{ name:'Imported force', type:'Lance', units }];
+  force=cleanForce([{ name:'Imported force', type:'Lance', units }]);
   safeSave('battletechForce', force);
   localStorage.removeItem('battletechGameState');
   localStorage.removeItem('battletechGameStateFp');
@@ -480,8 +480,54 @@ function wireImport(){
 }
 
 function loadForce() {
-    try { force = JSON.parse(localStorage.getItem('battletechForce') || '[]'); }
+    try { force = cleanForce(JSON.parse(localStorage.getItem('battletechForce') || '[]')); }
     catch(e) { force = []; }
+}
+/* The roster arrives from the Lance Builder (which takes share links), the
+   Campaign Tracker or an imported file, so none of it is trusted. Strip the
+   characters that open a tag from every string, and make sure the fields that
+   land in value="..." attributes or size the pip rows really are numbers. */
+function scrubData(v, depth) {
+    depth = depth || 0;
+    if (depth > 12) return null;
+    if (typeof v === 'string') return v.replace(/[<>`]/g, '').slice(0, 5000);
+    if (typeof v === 'number') return Number.isFinite(v) ? Math.max(-1e7, Math.min(1e7, v)) : 0;
+    if (v === null || typeof v === 'boolean') return v;
+    if (Array.isArray(v)) return v.slice(0, 5000).map(x => scrubData(x, depth + 1));
+    if (typeof v === 'object') {
+        const o = {};
+        Object.keys(v).forEach(k => {
+            if (k === '__proto__' || k === 'constructor' || k === 'prototype') return;
+            o[k] = scrubData(v[k], depth + 1);
+        });
+        return o;
+    }
+    return null;
+}
+function numOr(v, d, lo, hi) {
+    if (v == null || v === '') return d;
+    const n = Number(v);
+    return Number.isFinite(n) ? Math.max(lo, Math.min(hi, n)) : d;
+}
+function cleanForce(f) {
+    if (!Array.isArray(f)) return [];
+    return f.filter(L => L && typeof L === 'object').map(L => {
+        const c = scrubData(L);
+        c.units = (Array.isArray(c.units) ? c.units : []).filter(u => u && typeof u === 'object' && !Array.isArray(u)).map(u => {
+            u.gunnery = numOr(u.gunnery, 4, 0, 8);
+            u.piloting = numOr(u.piloting, 5, 0, 8);
+            if (u.tons != null) u.tons = numOr(u.tons, 0, 0, 200);
+            if (u.bv != null) u.bv = numOr(u.bv, 0, 0, 100000);
+            if (u.pv != null) u.pv = numOr(u.pv, 0, 0, 1000);
+            if (u.bf && typeof u.bf === 'object') {
+                u.bf.armor = numOr(u.bf.armor, 0, 0, 40);
+                u.bf.structure = numOr(u.bf.structure, 0, 0, 40);
+                if (u.bf.overheat != null) u.bf.overheat = numOr(u.bf.overheat, 0, 0, 10);
+            }
+            return u;
+        });
+        return c;
+    });
 }
 function unitKeyCount() { return force.reduce((n,L)=>n+L.units.length, 0); }
 function forceFingerprint() {

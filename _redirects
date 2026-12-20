@@ -1,0 +1,11 @@
+# Netlify redirects. The repo root is the publish directory, so anything
+# committed here is served unless it is blocked below. The build scripts and
+# the Python helpers are tooling, not pages: nothing secret in them today, but
+# there is no reason for them to be downloadable, and a credential committed
+# into one by mistake would be public the moment it merged.
+/build-scripts/*      /404.html  404!
+/build_mech_index.py  /404.html  404!
+/mech_page.py         /404.html  404!
+/.gitignore           /404.html  404!
+/.git/*               /404.html  404!
+/.claude/*            /404.html  404!

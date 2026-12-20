@@ -8,7 +8,7 @@
  * THE FILENAME CARRIES A VERSION ON PURPOSE. _headers caches this path for a
  * year as immutable, which is only safe because a change ships as a new name.
  * To edit it:
- *   1. rename to opfor-command.v2.js
+ *   1. rename to opfor-command.v3.js (v2: security hardening, Dec 2026)
  *   2. update the <script src> in opfor-command.html
  *   3. update the path in _headers
  * Editing in place without renaming means returning visitors keep the old
@@ -1519,7 +1519,7 @@ function ingest(list,meta,source){
     if(Number.isFinite(e.heat)) u.heat=Math.max(0,Math.min(HEATMAX(),e.heat));
     if(Number.isFinite(e.armour)) u.arm=Math.max(0,Math.min(v.a,e.armour));
     if(Number.isFinite(e.structure)) u.str=Math.max(0,Math.min(v.s,e.structure));
-    if(e.condition){
+    if(e.condition==='fresh'||e.condition==='hurt'||e.condition==='crippled'){
       u.manualCond=e.condition;
       // Alpha Strike reads condition off the pips, so mirror it there too
       if(e.condition==='crippled') u.forceCrip=true;
@@ -1624,8 +1624,8 @@ function readHandoff(){
           continue;
         }
         const p=mkPlayer(hit[0],hit[1],e.pilot||'');
-        if(e.gun!=null) p.gun=e.gun;
-        if(e.pil!=null) p.pil=e.pil;
+        if(Number.isFinite(+e.gun)&&e.gun!==''&&e.gun!=null) p.gun=Math.max(0,Math.min(8,+e.gun));
+        if(Number.isFinite(+e.pil)&&e.pil!==''&&e.pil!=null) p.pil=Math.max(0,Math.min(8,+e.pil));
         players.push(p);
         added++;
       }

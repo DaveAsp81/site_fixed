@@ -448,8 +448,60 @@ function safeSave(key, value) {
     }
 }
 function safeParse(key, fallback) {
-    try { return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback)); }
+    try { return scrubData(JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback))); }
     catch(e) { console.error('Corrupted localStorage key, resetting:', key, e); return fallback; }
+}
+// Data from outside this page (a ?force= share link, or storage written by an
+// older version) can hold anything. Several templates below interpolate unit
+// fields without esc(), so clean the data on the way in: strip the characters
+// that open a tag, force the numeric fields to be numbers (they land inside
+// value="..." attributes), and only keep image paths that look like paths.
+function scrubData(v, depth) {
+    depth = depth || 0;
+    if (depth > 12) return null;
+    if (typeof v === 'string') return v.replace(/[<>`]/g, '').slice(0, 5000);
+    if (typeof v === 'number') return Number.isFinite(v) ? Math.max(-1e7, Math.min(1e7, v)) : 0;
+    if (v === null || typeof v === 'boolean') return v;
+    if (Array.isArray(v)) return v.slice(0, 5000).map(x => scrubData(x, depth + 1));
+    if (typeof v === 'object') {
+        const o = {};
+        Object.keys(v).forEach(k => {
+            if (k === '__proto__' || k === 'constructor' || k === 'prototype') return;
+            o[k] = scrubData(v[k], depth + 1);
+        });
+        return o;
+    }
+    return null;
+}
+function numOr(v, d, lo, hi) {
+    const n = Number(v);
+    if (!Number.isFinite(n)) return d;
+    return Math.max(lo, Math.min(hi, n));
+}
+function cleanUnit(u) {
+    if (!u || typeof u !== 'object' || Array.isArray(u)) return null;
+    const c = scrubData(u);
+    c.name = String(c.name || 'Unnamed').replace(/"/g, '\u201D').slice(0, 80);
+    if (c.chassis != null) c.chassis = String(c.chassis).slice(0, 80);
+    c.tons = numOr(c.tons, 0, 0, 200);
+    c.bv = numOr(c.bv, 0, 0, 100000);
+    c.pv = numOr(c.pv, 0, 0, 1000);
+    c.gunnery = numOr(c.gunnery, 4, 0, 8);
+    c.piloting = numOr(c.piloting, 5, 0, 8);
+    if (!Array.isArray(c.weapons)) c.weapons = c.weapons ? [String(c.weapons)] : [];
+    c.weapons = c.weapons.slice(0, 60).map(String);
+    c.img = /^(https:\/\/|\/|assets\/)[^\s"'<>()\\]*$/.test(String(c.img || '')) ? c.img : '';
+    if (c.bf && typeof c.bf === 'object') {
+        const d = c.bf.damage && typeof c.bf.damage === 'object' ? c.bf.damage : {};
+        c.bf = {
+            armor: numOr(c.bf.armor, 0, 0, 40), structure: numOr(c.bf.structure, 0, 0, 40),
+            overheat: numOr(c.bf.overheat, 0, 0, 10),
+            damage: { short: numOr(d.short, 0, 0, 30), medium: numOr(d.medium, 0, 0, 30),
+                      long: numOr(d.long, 0, 0, 30), extreme: numOr(d.extreme, 0, 0, 30) },
+            abilities: String(c.bf.abilities || '')
+        };
+    } else c.bf = null;
+    return c;
 }
 
 // ==================== SETTINGS ====================
@@ -1629,8 +1681,8 @@ function refreshSavedList() {
     Object.keys(saved).sort().forEach(name => {
         html += `
             <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px solid #333;">
-                <span onclick="loadLance('${name}')" style="cursor:pointer; flex-grow:1;">📋 ${name} (${saved[name].length} mechs)</span>
-                <button onclick="deleteSavedLance('${name}'); event.stopImmediatePropagation();" style="background:none; border:none; color:#ff4c4c; font-size:1.1em; cursor:pointer;">×</button>
+                <span onclick="loadLance(${esc(JSON.stringify(name))})" style="cursor:pointer; flex-grow:1;">📋 ${esc(name)} (${(saved[name] || []).length} mechs)</span>
+                <button onclick="deleteSavedLance(${esc(JSON.stringify(name))}); event.stopImmediatePropagation();" style="background:none; border:none; color:#ff4c4c; font-size:1.1em; cursor:pointer;">×</button>
             </div>`;
     });
 
@@ -1913,7 +1965,15 @@ document.addEventListener('DOMContentLoaded', function() {
 const AMAZON_TAG = "battletechhq-20";   // Amazon Associates tag
 const AMAZON_DOMAIN = "www.amazon.com";
 
-let currentForce = safeParse('battletechForce', []);
+let currentForce = (function () {
+    const f = safeParse('battletechForce', []);
+    if (!Array.isArray(f)) return [];
+    return f.filter(L => L && typeof L === 'object').map(L => ({
+        name: String(L.name || 'Lance').slice(0, 60),
+        type: L.type === 'Star' ? 'Star' : 'Lance',
+        units: (Array.isArray(L.units) ? L.units : []).map(cleanUnit).filter(Boolean)
+    }));
+})();
 
 // Verified Force Pack contents (Catalyst ForcePacks + Mercenary line).
 // Add `amazon` product URL to turn a search link into a direct Buy button.
@@ -2196,7 +2256,10 @@ function addCustomMech(saveToLibrary) {
 }
 
 function getCustomLibrary() {
-    try { return JSON.parse(localStorage.getItem('battletechCustomMechs') || '[]'); }
+    try {
+        const lib = JSON.parse(localStorage.getItem('battletechCustomMechs') || '[]');
+        return Array.isArray(lib) ? lib.map(cleanUnit).filter(Boolean) : [];
+    }
     catch(e) { return []; }
 }
 
@@ -2310,6 +2373,7 @@ function checkSharedForce() {
     let compact;
     try { compact = JSON.parse(b64uDecode(p)); } catch(e) { console.error('Bad share link', e); return; }
     if (!Array.isArray(compact) || !compact.length) return;
+    compact = compact.slice(0, 12).filter(L => L && typeof L === 'object');
 
     // id -> {chassis data, variant} lookup
     const byId = {};
@@ -2317,12 +2381,16 @@ function checkSharedForce() {
 
     let mechCount = 0, missing = 0;
     const loaded = compact.map(L => ({
-        name: L.n || 'Shared Lance',
+        name: String(L.n || 'Shared Lance').replace(/[<>`]/g, '').slice(0, 60),
         type: L.t === 'Star' ? 'Star' : 'Lance',
-        units: (L.u || []).map(entry => {
+        units: (Array.isArray(L.u) ? L.u.slice(0, 12) : []).map(entry => {
             let g = 4, p = 5;
-            if (Array.isArray(entry)) { g = entry[1] ?? 4; p = entry[2] ?? 5; entry = entry[0]; }
-            else if (typeof entry === 'object' && entry) { mechCount++; return entry; }   // inlined custom
+            if (Array.isArray(entry)) { g = numOr(entry[1], 4, 0, 8); p = numOr(entry[2], 5, 0, 8); entry = entry[0]; }
+            else if (typeof entry === 'object' && entry) {   // inlined custom: untrusted, clean it
+                const c = cleanUnit(entry);
+                if (!c) { missing++; return null; }
+                mechCount++; return c;
+            }
             const hit = byId[entry];
             if (!hit) { missing++; return null; }
             mechCount++;

@@ -10,7 +10,17 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
-  Permissions-Policy: geolocation=(), microphone=(), camera=()
+  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.list-manage.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn-images.mailchimp.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; worker-src 'self'; manifest-src 'self'; form-action 'self' https://*.list-manage.com; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; upgrade-insecure-requests
+
+# Content-Security-Policy, Dec 2026 security pass. The pages still use inline
+# <script> blocks and onclick="" handlers, so 'unsafe-inline' has to stay for
+# now; what the policy does do is refuse scripts from any host not listed
+# (Google Analytics, and Mailchimp's JSONP signup endpoint), stop plugins,
+# stop <base> hijacks, and stop forms posting anywhere but here and Mailchimp.
+# Adding a third-party embed or script means adding its host here first, or
+# the browser will block it (the console says which directive).
 
 # ── Immutable static assets ──────────────────────────────────────────
 # The responsive derivatives carry their width in the filename, so a new
@@ -33,7 +43,7 @@
 # The exception: this filename carries its version, so a change ships as a new
 # URL and a hard cache is safe. See the header comment in the file itself
 # before editing it.
-/assets/js/opfor-command.v1.js
+/assets/js/opfor-command.v2.js
   Cache-Control: public, max-age=31536000, immutable
 
 # Hand-edited reference data, same reasoning as CSS and JS above: long
