@@ -116,8 +116,8 @@ def guide_tiers():
     out = {}
     for path in sorted(glob.glob(os.path.join(ROOT, "*.html"))):
         src = open(path, encoding="utf-8").read()
-        if 'class="vtable"' not in src:
-            continue
+        if 'class="vtable"' not in src or "vehicle-hero" in src:
+            continue  # not a guide, or a vehicle guide (vehicles are not in mechs.json)
         tiers = {}
         for row in ROW_RE.findall(src):
             m = TIER_RE.search("<tr>" + row)
@@ -127,18 +127,27 @@ def guide_tiers():
     return out
 
 
+def guide_rows(slug):
+    """{(BV, year)} from one guide's variant table."""
+    src = open(os.path.join(ROOT, slug + ".html"), encoding="utf-8").read()
+    return {(bv, y) for y, bv in re.findall(
+        r'<td class="vname">.*?</td><td>(\w+)</td><td[^>]*>(\d+)</td>', src)}
+
+
 def main():
     mechs = json.load(open(os.path.join(ROOT, "mechs.json"), encoding="utf-8"))
     guides = guide_tiers()
 
-    # Match each guide to the chassis whose variant names overlap it most, so
-    # renamed chassis (Mad Dog is "Vulture" in the data) still line up.
+    # Match each guide to the chassis whose variants (BV and year) overlap
+    # it most, so renamed chassis (Mad Dog is "Vulture" in the data) still line
+    # up. Names are no use here: every OmniMech has a Prime, A, B and C.
     slug_for = {}
     for slug, tiers in guides.items():
-        names = set(tiers)
-        best = max(mechs, key=lambda m: len(names & {v["name"] for v in m["variants"]}))
-        overlap = len(names & {v["name"] for v in best["variants"]})
-        if overlap < max(3, len(names) // 2):
+        rows = guide_rows(slug)
+        def overlap(m):
+            return len(rows & {(str(v["bv"]), str(v["date_introduced"])) for v in m["variants"]})
+        best = max(mechs, key=overlap)
+        if overlap(best) < max(3, len(tiers) // 2):
             raise SystemExit("could not match guide %s to a chassis" % slug)
         slug_for[best["chassis"]] = slug
 

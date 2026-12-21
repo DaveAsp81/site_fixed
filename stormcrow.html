@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-T2794K8B9W"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-T2794K8B9W');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Every Stormcrow (Ryoken) configuration ranked. The fast 55-ton Clan OmniMech with 23 tons of pod space, which pods to field, and how to fight one.">
+    <meta name="keywords" content="Stormcrow BattleTech, Ryoken BattleTech, best Stormcrow configuration, Stormcrow Prime, Clan Smoke Jaguar, OmniMech, Clan medium mech">
+    <title>Stormcrow (Ryoken): Every Configuration Ranked | BattleTech HQ</title>
+    <link rel="canonical" href="https://battletechhq.com/stormcrow">
+    <meta property="og:title" content="Stormcrow (Ryoken): Every Configuration Ranked">
+    <meta property="og:description" content="All 18 Stormcrow (Ryoken) configurations ranked, from the Prime to the T, and why the best medium OmniMech of the invasion is so hard to beat.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://battletechhq.com/stormcrow">
+    <meta property="og:image" content="https://battletechhq.com/assets/images/og/stormcrow.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:site_name" content="BattleTech HQ">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Stormcrow (Ryoken): Every Configuration Ranked">
+    <meta name="twitter:description" content="All 18 Stormcrow (Ryoken) configurations ranked, from the Prime to the T, and why the best medium OmniMech of the invasion is so hard to beat.">
+    <meta name="twitter:image" content="https://battletechhq.com/assets/images/og/stormcrow.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+    <meta name="theme-color" content="#ff8c00">
+    <style>
+        .mech-hero {
+            background: linear-gradient(135deg, rgba(255,140,0,0.12), rgba(20,20,20,0.98));
+            border: 2px solid #ff8c00;
+            border-radius: 12px;
+            padding: 36px;
+            margin: 40px 0 30px;
+        }
+        .mech-hero h1 { color: #ff8c00; font-size: 2.2rem; margin: 0 0 6px; }
+        .mech-hero-grid {
+            display: flex;
+            gap: 34px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+        .mech-hero-grid .verdict-box { flex: 1; min-width: 300px; }
+        .mech-schematic {
+            flex: 0 0 240px;
+            margin: 0;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid #2a2a2a;
+            border-radius: 8px;
+            padding: 18px 18px 14px;
+        }
+        .mech-schematic img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+        }
+        .mech-schematic figcaption {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.74rem;
+            line-height: 1.5;
+            letter-spacing: 0.02em;
+            color: #777;
+            margin-top: 14px;
+            border-top: 1px solid #262626;
+            padding-top: 10px;
+        }
+        @media (max-width: 640px) {
+            .mech-schematic { flex: 0 0 100%; max-width: 260px; margin: 0 auto; }
+        }
+        .mech-hero .sub {
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #888;
+            font-size: 0.8rem;
+            margin-bottom: 22px;
+        }
+        .verdict-box {
+            background: rgba(0,0,0,0.35);
+            border-left: 3px solid #ff8c00;
+            padding: 20px 24px;
+            border-radius: 0 8px 8px 0;
+        }
+        .verdict-box p { color: #ddd; line-height: 1.75; margin: 0 0 12px; }
+        .verdict-box p:last-child { margin-bottom: 0; }
+
+        .breadcrumb {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #777;
+            margin: 24px 0 0;
+        }
+        .breadcrumb a { color: #ff8c00; text-decoration: none; }
+
+        .mech-body h2 {
+            color: #ff8c00;
+            font-size: 1.5rem;
+            margin: 48px 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #2a2a2a;
+        }
+        .mech-body h3 { color: #e8e8e8; font-size: 1.12rem; margin: 0; }
+        .mech-body p { color: #c8c8c8; line-height: 1.8; margin: 0 0 18px; max-width: 800px; }
+        .mech-body ul { color: #c8c8c8; line-height: 1.8; max-width: 800px; }
+        .mech-body li { margin-bottom: 8px; }
+
+        .heat-callout {
+            background: rgba(176,58,36,0.10);
+            border: 1px solid rgba(176,58,36,0.45);
+            border-radius: 10px;
+            padding: 24px 28px;
+            margin: 26px 0;
+        }
+        .heat-callout h3 { color: #e07a5f; margin-bottom: 14px; }
+        .heat-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.92rem; }
+        .heat-table th {
+            text-align: left;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            color: #999;
+            padding: 8px 10px;
+            border-bottom: 1px solid #333;
+        }
+        .heat-table td { padding: 8px 10px; border-bottom: 1px solid #222; color: #ccc; }
+        .heat-table td.bad { color: #e07a5f; font-weight: 600; }
+
+        .vcard {
+            background: rgba(20,20,20,0.98);
+            border: 1px solid #2a2a2a;
+            border-left: 3px solid #ff8c00;
+            border-radius: 8px;
+            padding: 22px 24px;
+            margin-bottom: 18px;
+        }
+        .vcard-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 8px; }
+        .vstats {
+            font-family: 'Courier New', monospace;
+            font-size: 0.82rem;
+            color: #8a8a8a;
+            line-height: 1.7;
+            margin: 0 0 12px;
+        }
+        .vcard p:last-child { margin-bottom: 0; }
+
+        .tier {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 3px 11px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+        .tier-pick { background: rgba(90,160,90,0.18); border: 1px solid rgba(90,160,90,0.5); color: #7fbf7f; }
+        .tier-solid { background: rgba(255,140,0,0.15); border: 1px solid rgba(255,140,0,0.45); color: #ff8c00; }
+        .tier-situational { background: rgba(140,140,140,0.15); border: 1px solid rgba(140,140,140,0.4); color: #aaa; }
+        .tier-trap { background: rgba(176,58,36,0.18); border: 1px solid rgba(176,58,36,0.5); color: #e07a5f; }
+
+        .rubric {
+            background: rgba(20,20,20,0.98);
+            border: 1px solid #2a2a2a;
+            border-radius: 8px;
+            padding: 8px 24px;
+            margin: 20px 0 14px;
+        }
+        .rubric-row {
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+            padding: 16px 0;
+            border-bottom: 1px solid #1e1e1e;
+        }
+        .rubric-row:last-child { border-bottom: none; }
+        .rubric-row .tier { flex: 0 0 96px; text-align: center; margin-top: 3px; }
+        .rubric-row p { margin: 0; color: #bbb; font-size: 0.94rem; line-height: 1.65; }
+        .rubric-note {
+            font-size: 0.87rem !important;
+            color: #888 !important;
+            line-height: 1.7 !important;
+            border-left: 2px solid #333;
+            padding-left: 16px;
+        }
+
+        .table-wrap { overflow-x: auto; margin: 22px 0 10px; }        .vtable { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 900px; }
+        .vtable th {
+            text-align: left;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            font-size: 0.72rem;
+            color: #999;
+            padding: 10px;
+            border-bottom: 1px solid #333;
+            position: sticky;
+            top: 0;
+            background: #0e0e0e;
+        }
+        .vtable td { padding: 9px 10px; border-bottom: 1px solid #1e1e1e; color: #bbb; vertical-align: top; }
+        .vtable tr.era-row th {
+            color: #ff8c00;
+            background: rgba(255,140,0,0.07);
+            font-size: 0.75rem;
+            position: static;
+        }
+        .vtable td.vname { color: #e8e8e8; font-weight: 600; white-space: nowrap; }
+        .vtable td.wpn { color: #999; font-size: 0.82rem; }
+        .vtable td.num { font-family: 'Courier New', monospace; white-space: nowrap; }
+        .beaten {
+            display: block;
+            margin-top: 6px;
+            font-size: 0.72rem;
+            color: #8a6a5f;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 0.03em;
+            white-space: nowrap;
+        }
+
+        .fam {
+            background: rgba(20,20,20,0.98);
+            border: 1px solid #2a2a2a;
+            border-top: 3px solid #3d7ea6;
+            border-radius: 8px;
+            padding: 20px 22px;
+        }
+        .fam-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin: 22px 0; }
+
+        .tool-cta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin: 30px 0 10px;
+        }
+        .tool-cta a {
+            display: block;
+            background: rgba(20,20,20,0.98);
+            border: 1px solid #2a2a2a;
+            border-left: 3px solid #ff8c00;
+            border-radius: 8px;
+            padding: 22px 24px;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .tool-cta a:hover { border-color: #ff8c00; background: rgba(255,140,0,0.06); }
+        .tool-cta strong { color: #ff8c00; display: block; margin-bottom: 6px; font-size: 1.05rem; }
+        .tool-cta span { color: #999; font-size: 0.9rem; line-height: 1.6; }
+
+        .faq h3 { color: #ff8c00; font-size: 1.05rem; margin: 26px 0 8px; }
+
+        .srcnote {
+            font-size: 0.82rem;
+            color: #777;
+            border-top: 1px solid #2a2a2a;
+            padding-top: 18px;
+            margin-top: 44px;
+            line-height: 1.7;
+            max-width: 800px;
+        }
+        .mech-plate {
+            margin: 28px 0;
+            padding: 0;
+            background: #0d0d0d;
+            border: 1px solid #2a2a2a;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .mech-plate img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+        }
+        .mech-plate figcaption {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.76rem;
+            line-height: 1.6;
+            color: #777;
+            padding: 12px 18px 14px;
+            border-top: 1px solid #262626;
+        }
+        .voice-note {
+            background: rgba(61,126,166,0.08);
+            border-left: 3px solid #3d7ea6;
+            border-radius: 0 8px 8px 0;
+            padding: 14px 20px;
+            margin: 26px 0 0;
+            color: #9db4c4;
+            font-size: 0.92rem;
+            line-height: 1.7;
+            max-width: 820px;
+        }
+        .voice-note strong { color: #bcd4e4; }
+    </style>
+    <link rel="manifest" href="/site.webmanifest">
+    <script defer src="/assets/js/site.js"></script>
+    <script type="application/ld+json" data-sd="site">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://battletechhq.com/stormcrow#article","headline":"Stormcrow (Ryoken): Every Configuration Ranked","description":"Every Stormcrow (Ryoken) configuration ranked. The fast 55-ton Clan OmniMech with 23 tons of pod space, which pods to field, and how to fight one.","image":"https://battletechhq.com/assets/images/og/stormcrow.jpg","url":"https://battletechhq.com/stormcrow","mainEntityOfPage":"https://battletechhq.com/stormcrow","author":{"@id":"https://battletechhq.com/about#david-white"},"publisher":{"@id":"https://battletechhq.com/#organization"},"isPartOf":{"@id":"https://battletechhq.com/#website"},"inLanguage":"en","datePublished":"2026-12-21","dateModified":"2026-12-21","breadcrumb":{"@id":"https://battletechhq.com/stormcrow#breadcrumb"},"articleSection":"Mech Guides"},{"@type":"BreadcrumbList","@id":"https://battletechhq.com/stormcrow#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://battletechhq.com/"},{"@type":"ListItem","position":2,"name":"Mechs","item":"https://battletechhq.com/mechs"},{"@type":"ListItem","position":3,"name":"Stormcrow (Ryoken)","item":"https://battletechhq.com/stormcrow"}]},{"@type":"Person","@id":"https://battletechhq.com/about#david-white","name":"David White","url":"https://battletechhq.com/about","sameAs":["https://www.youtube.com/@DaveAsp81","https://www.reddit.com/user/daveasp1981"]},{"@type":"Organization","@id":"https://battletechhq.com/#organization","name":"BattleTech HQ","url":"https://battletechhq.com/","logo":{"@type":"ImageObject","url":"https://battletechhq.com/assets/images/icon-512.png","width":512,"height":512},"sameAs":["https://www.youtube.com/@DaveAsp81"]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+    <header>
+    <div class="header-content">
+        <a href="/" class="logo">BattleTech HQ</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+            <span aria-hidden="true">&#9776;</span> Menu
+        </button>
+        <nav id="site-nav" aria-label="Main">
+            <ul>
+                <li><a href="/lance-builder">Lance Builder</a></li>
+                <li><a href="/tools">Tools</a></li>
+                <li><a href="/mechs" aria-current="page">Mech Guides</a></li>
+                <li><a href="/guides">Articles</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a class="nav-search" href="/search"><span aria-hidden="true">&#9906;</span> Search</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+<main id="main">
+
+    <div class="container">
+
+        <p class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/mechs">Mechs</a> &rsaquo; Stormcrow</p>
+
+        <div class="mech-hero">
+            <h1>Stormcrow (Ryoken)</h1>
+            <p class="sub">55 tons &middot; Clan OmniMech &middot; 18 configurations &middot; 2930 to 3142</p>
+            <div class="mech-hero-grid">
+            <figure class="mech-schematic">
+                <picture>
+                    <source srcset="assets/images/stormcrow-schematic.webp" type="image/webp">
+                    <img src="assets/images/stormcrow-schematic.png"
+                         alt="Illustration of a Stormcrow (Ryoken) OmniMech standing on bird-like legs with weapon pods for arms"
+                         width="309" height="418" loading="eager" decoding="async">
+                </picture>
+                <figcaption>Fifty-five tons, twenty-three of them empty until we decide what goes in.</figcaption>
+            </figure>
+            <div class="verdict-box">
+                <p>Fifty-five tons that move at ninety-seven kilometres per hour with twenty-three tons of weapons.</p>
+                <p>Read that line again. Their Wolverine weighs the same, runs one hex slower and carries an autocannon/5, a missile rack and a single medium laser. The Stormcrow Prime carries two ER large lasers and three ER medium lasers, and it can fire all of them every turn while running without gaining a single point of heat.</p>
+                <p><strong>That is what a good OmniMech is.</strong> Endo steel, ferro-fibrous armour and a 330 extralight engine leave almost half of the machine empty, and we fill that space the night before the battle.</p>
+                <p>It came from a loss. Clan Hell's Horses built an earlier machine, the Omni-Corvis, and first fielded it at the Battle of Tokasha in 2921. Clan Ghost Bear won that battle, and the design was scattered across Clan space. Scientists of Clan Snow Raven improved it, and the Stormcrow entered service in 2930.</p>
+                <p>Every Clan fields it. The Smoke Jaguars used it more than most during the invasion, and it was warriors of the Draconis Combine who gave it the name their side uses. They called it Ryoken, after a hunting dog. They misspelled it, but it is a fair name.</p>
+                <p><strong>What it is.</strong> Fifty-five tons. Walk six, run nine, with ten double heat sinks in the frame and room for more. All 18 configurations below share the same armour and the same structure. What changes is in the pods.</p>
+            </div>
+            </div>
+        </div>
+
+        <p class="voice-note"><strong>A note on this one.</strong> Clan machines on this site are written from the perspective of a Clan technician rather than the Inner Sphere MechTech who narrates the rest. Same research, same data, different chair.</p>
+
+        <aside class="rules-update" aria-label="Rules update">
+            <p><strong>2026 Core Rulebook:</strong> Ultra autocannons no longer jam, so the B can double-tap its Ultra AC/20 every turn that its heat allows. Our Trap test uses the Alpha Strike card, which does not reflect that change. LB-X autocannons on the C and Attwater now survive their first critical hit. <a href="/articles/core-rulebook-changes">What changed in the new rules &rarr;</a></p>
+        </aside>
+
+        <div class="mech-body">
+
+            <h2>Why it earns its tonnage</h2>
+            <p>On the Alpha Strike card the Prime is 5/5/2 with armour 6. The Timber Wolf Prime is 5/5/4 with armour 8, and it costs 2737 Battle Value to the Stormcrow's 2073. For three quarters of the price you receive the same damage at short and medium range, and a faster machine.</p>
+            <p>The extralight engine is the weakness. Structure is 3. Clan engines survive the loss of one side torso, but not two, and nine and a half tons of armour does not last if the pilot stands still.</p>
+            <p><strong>What never changes.</strong> Armour 6 and structure 3 on every configuration, and walk six on every configuration. Only the Attwater jumps.</p>
+
+            <h2>Eighteen ways to fill the space</h2>
+            <p>The first five configurations all date from 2930 and cover the usual needs: the Prime at any range, the A and B up close, the C for accuracy and the D for missile support.</p>
+            <p>The TC was a temporary configuration, built by Smoke Jaguar for Tukayyid from the B. A Gauss rifle, four ER medium lasers and a targeting computer. All the Clans fielded some.</p>
+            <p>Later pods follow the technology of their time: advanced tactical missiles on the E, heavy lasers on the H, hyper-assault Gauss rifles on the G and J. The Z belongs to The Society, and its electronics were chosen to make up for less skilled pilots.</p>
+
+            <h2>How these are rated</h2>
+            <p>Every verdict below is against <strong>other Stormcrow configurations</strong>. They share the same armour, structure and speed, so the Trap test compares firepower and Battle Value alone, and here it is severe. It finds three: the B, the P and the TC.</p>
+
+            <div class="rubric">
+                <div class="rubric-row">
+                    <span class="tier tier-pick">Worth it</span>
+                    <p>Nothing in its era does the chassis's job better for the money.</p>
+                </div>
+                <div class="rubric-row">
+                    <span class="tier tier-solid">Solid</span>
+                    <p>Does the job competently. Another variant does it better or cheaper, but there is no reason to avoid this one.</p>
+                </div>
+                <div class="rubric-row">
+                    <span class="tier tier-situational">Situational</span>
+                    <p>Only earns its Battle Value if you specifically need what it carries. C3, stealth, a command console, flak, jump jets.</p>
+                </div>
+                <div class="rubric-row">
+                    <span class="tier tier-trap">Trap</span>
+                    <p>Another variant in the same era, at no more than 3 percent above its Battle Value, matches or beats it on every Alpha Strike damage band, on armour, on structure, and carries every special ability it has. Nothing gained, something lost, no dearer.</p>
+                </div>
+            </div>
+            <p class="rubric-note">Only the Trap tier is calculated. It is worked out from the variant data rather than decided by me, which means it is falsifiable: to argue with it you only have to name something the cheaper machine gives up. The other three are my opinion and you should treat them that way. 3 of the 18 Stormcrow configurations fail the Trap test. <a href="/rating-scale" style="color:#ff8c00;">The full rating scale is here</a>, including what it deliberately does not measure.</p>
+
+            <h2>The configurations worth arguing about</h2>
+            <p>All 18 are in the table further down. These are the ones that change what you are actually facing.</p>
+
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>Prime: any range, no heat</h3>
+    <span class="tier tier-pick">Worth it</span>
+  </div>
+  <p class="vstats">55 tons &middot; BV 2073 &middot; PV 43 &middot; Striker &middot; 2930<br>
+  Walk 6 / Run 9 / Jump 0 &middot; 22 Clan Double &middot; 330 XL (Clan) Engine<br>
+  2x ER Large Laser, 3x ER Medium Laser</p>
+  <p>Two ER large lasers, three ER medium lasers and 22 double heat sinks. It makes 39 heat and removes 44. No ammunition, nothing to run out, nothing to explode. The simplest configuration to fight in and still one of the best.</p>
+</div>
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>A: the knife fighter</h3>
+    <span class="tier tier-pick">Worth it</span>
+  </div>
+  <p class="vstats">55 tons &middot; BV 2319 &middot; PV 45 &middot; Striker &middot; 2930<br>
+  Walk 6 / Run 9 / Jump 0 &middot; 10 Clan Double &middot; 330 XL (Clan) Engine<br>
+  4x Medium Pulse Laser, 1x LRM 20, 2x Streak SRM 6</p>
+  <p>Four medium pulse lasers, two Streak SRM 6s and an LRM 20 for the approach. 5/5/2 with indirect fire. More accurate than the Prime at close range, and hotter.</p>
+</div>
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>B: the big gun</h3>
+    <span class="tier tier-trap">Trap</span>
+  </div>
+  <p class="vstats">55 tons &middot; BV 2281 &middot; PV 39 &middot; Striker &middot; 2930<br>
+  Walk 6 / Run 9 / Jump 0 &middot; 13 Clan Double &middot; 330 XL (Clan) Engine<br>
+  1x Ultra AC/20, 6x ER Medium Laser</p>
+  <p>One Ultra AC/20 and six ER medium lasers. It is an exciting configuration that builds far more heat than it can remove. The card reads 4/4/0, and the C and the A both do better for the Battle Value. Beaten outright by the C, which costs 400 less BV and gives up nothing it carries.</p>
+</div>
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>C: the best value of the first five</h3>
+    <span class="tier tier-pick">Worth it</span>
+  </div>
+  <p class="vstats">55 tons &middot; BV 1881 &middot; PV 39 &middot; Striker &middot; 2930<br>
+  Walk 6 / Run 9 / Jump 0 &middot; 10 Clan Double &middot; 330 XL (Clan) Engine<br>
+  1x LB 10-X AC, 1x Large Pulse Laser, 2x Medium Pulse Laser</p>
+  <p>An LB 10-X, a large pulse laser and two medium pulse lasers, for 1881 Battle Value. Standing still, it fires everything with no heat left over, and pulse lasers hit when others miss.</p>
+</div>
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>E: the best of the invasion era</h3>
+    <span class="tier tier-pick">Worth it</span>
+  </div>
+  <p class="vstats">55 tons &middot; BV 2110 &middot; PV 52 &middot; Striker &middot; 3054<br>
+  Walk 6 / Run 9 / Jump 0 &middot; 12 Clan Double &middot; 330 XL (Clan) Engine<br>
+  2x ATM 9, 2x ER Medium Laser, 4x ER Small Laser</p>
+  <p>Two ATM 9s, two ER medium lasers and four ER small lasers with an active probe. 7/6/2 for 2110 Battle Value, only 37 more than the Prime. It is the reason the P and the TC are Traps.</p>
+</div>
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>K: the late answer</h3>
+    <span class="tier tier-pick">Worth it</span>
+  </div>
+  <p class="vstats">55 tons &middot; BV 2001 &middot; PV 47 &middot; Striker &middot; 3120<br>
+  Walk 6 / Run 9 / Jump 0 &middot; 15 Clan Double &middot; 330 XL (Clan) Engine<br>
+  1x Gauss Rifle, 4x Improved Heavy Medium Laser</p>
+  <p>A Gauss rifle and four improved heavy medium lasers. 6/6/2 for 2001 Battle Value, less than a Prime. The best purchase of the later eras.</p>
+</div>
+
+            <h2>On the table</h2>
+            <p><strong>Fielding one.</strong> Keep moving. Run nine hexes every turn and make their gunnery pay for it, because the armour is good for a medium and no better than that. In the Prime, stay at the edge of medium range, where your ER medium lasers reach and their medium lasers do not. Choose flanks. A Stormcrow behind an assault machine ends the matter quickly.</p>
+            <p><strong>Opposing one.</strong> If you are reading this from the Inner Sphere: do not duel it. Use numbers, which the Battle Value allows. One Prime costs about as much as two of your good mediums. Force it to fight in woods or a city, where it cannot run its full nine hexes and where your short-range weapons matter. Concentrate every unit on it in one turn. It has only 3 structure.</p>
+
+            <h2>Against OpFor Command</h2>
+            <p>If you run solo games with our <a href="/opfor-command" style="color:#ff8c00;">AI opponent</a>, this is what to expect. 13 of the 18 configurations are tagged Striker, and few machines do that job better.</p>
+            <ul>
+                <li>The Strikers, including the <strong>Prime</strong>, look for damaged units and close quickly.</li>
+                <li>The <strong>TC</strong> and <strong>Kotare</strong> are Skirmishers and will keep moving.</li>
+                <li>The <strong>D</strong> is a Missile Boat. The <strong>I</strong> and <strong>Attwater</strong> are Snipers.</li>
+            </ul>
+            <p>Expect it to come for your weakest unit first.</p>
+
+            <h2>All 18 configurations</h2>
+            <p>Damage figures are the Alpha Strike short, medium and long values. BV is Battle Value 2.0.</p>
+            <p>Want to see the Prime, C and E side by side? <a href="/compare?m=ryoken-prime,ryoken-c,ryoken-e" style="color:#ff8c00;">Open them in Mech Compare</a>, then swap in any other configuration.</p>
+
+            <div class="table-wrap">
+                <table class="vtable">
+                    <thead>
+                        <tr><th>Variant</th><th>Intro</th><th>BV</th><th>PV</th><th>Role</th><th>Weapons</th><th>S/M/L</th><th>Verdict</th></tr>
+                    </thead>
+                    <tbody>
+<tr class="era-row"><th colspan="8">Late Succession War - LosTech</th></tr>
+<tr><td class="vname">A</td><td>2930</td><td>2319</td><td>45</td><td>Striker</td><td class="wpn">4x Medium Pulse Laser, 1x LRM 20, 2x Streak SRM 6</td><td class="num">5/5/2</td><td><span class="tier tier-pick">Worth it</span></td></tr>
+<tr><td class="vname">B</td><td>2930</td><td>2281</td><td>39</td><td>Striker</td><td class="wpn">1x Ultra AC/20, 6x ER Medium Laser</td><td class="num">4/4/0</td><td><span class="tier tier-trap">Trap</span><span class="beaten">beaten by C</span></td></tr>
+<tr><td class="vname">C</td><td>2930</td><td>1881</td><td>39</td><td>Striker</td><td class="wpn">1x LB 10-X AC, 1x Large Pulse Laser, 2x Medium Pulse Laser</td><td class="num">4/4/2</td><td><span class="tier tier-pick">Worth it</span></td></tr>
+<tr><td class="vname">D</td><td>2930</td><td>1863</td><td>39</td><td>Missile Boat</td><td class="wpn">2x LRM 20, 2x SRM 2, 1x Narc</td><td class="num">3/3/3</td><td><span class="tier tier-situational">Situational</span></td></tr>
+<tr><td class="vname">Prime</td><td>2930</td><td>2073</td><td>43</td><td>Striker</td><td class="wpn">2x ER Large Laser, 3x ER Medium Laser</td><td class="num">5/5/2</td><td><span class="tier tier-pick">Worth it</span></td></tr>
+<tr class="era-row"><th colspan="8">Clan Invasion</th></tr>
+<tr><td class="vname">P</td><td>3049</td><td>2213</td><td>41</td><td>Striker</td><td class="wpn">2x ER Large Laser, 3x Medium Pulse Laser, 2x Streak SRM 6</td><td class="num">4/4/2</td><td><span class="tier tier-trap">Trap</span><span class="beaten">beaten by E</span></td></tr>
+<tr><td class="vname">Attwater</td><td>3050</td><td>1482</td><td>32</td><td>Sniper</td><td class="wpn">2x LB 5-X AC, 2x LRM 5</td><td class="num">2/2/2</td><td><span class="tier tier-situational">Situational</span></td></tr>
+<tr><td class="vname">TC</td><td>3052</td><td>2373</td><td>43</td><td>Skirmisher</td><td class="wpn">1x Gauss Rifle, 4x ER Medium Laser</td><td class="num">5/5/2</td><td><span class="tier tier-trap">Trap</span><span class="beaten">beaten by E</span></td></tr>
+<tr><td class="vname">E</td><td>3054</td><td>2110</td><td>52</td><td>Striker</td><td class="wpn">2x ATM 9, 2x ER Medium Laser, 4x ER Small Laser</td><td class="num">7/6/2</td><td><span class="tier tier-pick">Worth it</span></td></tr>
+<tr><td class="vname">(Kotare)</td><td>3059</td><td>2382</td><td>46</td><td>Skirmisher</td><td class="wpn">5x ER Medium Laser, 2x Streak SRM 6, 1x LRM 20</td><td class="num">5/5/2</td><td><span class="tier tier-solid">Solid</span></td></tr>
+<tr><td class="vname">H</td><td>3059</td><td>2061</td><td>42</td><td>Striker</td><td class="wpn">2x Heavy Large Laser, 3x ER Medium Laser</td><td class="num">5/5/0</td><td><span class="tier tier-solid">Solid</span></td></tr>
+<tr><td class="vname">I</td><td>3059</td><td>2319</td><td>42</td><td>Sniper</td><td class="wpn">2x ER Large Laser, 2x ER Medium Laser, 2x LRM 15</td><td class="num">3/3/3</td><td><span class="tier tier-solid">Solid</span></td></tr>
+<tr class="era-row"><th colspan="8">Jihad</th></tr>
+<tr><td class="vname">G</td><td>3068</td><td>2152</td><td>43</td><td>Striker</td><td class="wpn">1x HAG/20, 5x ER Medium Laser</td><td class="num">5/5/2</td><td><span class="tier tier-solid">Solid</span></td></tr>
+<tr><td class="vname">F</td><td>3069</td><td>2227</td><td>37</td><td>Striker</td><td class="wpn">2x Plasma Cannon, 4x AP Gauss Rifle, 4x ER Medium Laser, 2x ER Small Laser</td><td class="num">3/3/0</td><td><span class="tier tier-situational">Situational</span></td></tr>
+<tr><td class="vname">Z</td><td>3072</td><td>2855</td><td>74</td><td>Striker</td><td class="wpn">2x Improved ATM 9, 2x Improved Heavy Medium Laser</td><td class="num">8/6/2</td><td><span class="tier tier-situational">Situational</span></td></tr>
+<tr class="era-row"><th colspan="8">Late Republic</th></tr>
+<tr><td class="vname">K</td><td>3120</td><td>2001</td><td>47</td><td>Striker</td><td class="wpn">1x Gauss Rifle, 4x Improved Heavy Medium Laser</td><td class="num">6/6/2</td><td><span class="tier tier-pick">Worth it</span></td></tr>
+<tr><td class="vname">J</td><td>3130</td><td>2300</td><td>37</td><td>Striker</td><td class="wpn">1x HAG/30, 1x Improved Heavy Large Laser</td><td class="num">4/3/2</td><td><span class="tier tier-solid">Solid</span></td></tr>
+<tr class="era-row"><th colspan="8">Dark Age</th></tr>
+<tr><td class="vname">T</td><td>3142</td><td>2280</td><td>61</td><td>Striker</td><td class="wpn">2x Large Pulse Laser, 2x ER Small Pulse Laser, 1x Medium Pulse Laser</td><td class="num">5/5/3</td><td><span class="tier tier-solid">Solid</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Where and when you can field it</h2>
+            <p>Availability for the Prime by era, straight off the Master Unit List.</p>
+
+            <div class="table-wrap">
+                <table class="vtable" style="min-width:600px;">
+                    <thead><tr><th>Era</th><th>Available to</th></tr></thead>
+                    <tbody>
+<tr><td class="vname">Late Succession War - LosTech (2901 - 3019)</td><td>HW Clan General</td></tr>
+<tr><td class="vname">Late Succession War - Renaissance (3020 - 3049)</td><td>HW Clan General</td></tr>
+<tr><td class="vname">Clan Invasion (3050 - 3061)</td><td>HW Clan General, IS Clan General, Wolf&#x27;s Dragoons</td></tr>
+<tr><td class="vname">Civil War (3062 - 3067)</td><td>Draconis Combine, HW Clan General, IS Clan General, Mercenary, Wolf&#x27;s Dragoons</td></tr>
+<tr><td class="vname">Jihad (3068 - 3080)</td><td>Draconis Combine, Escorpión Imperio, HW Clan General, IS Clan General, Mercenary, Society, Wolf&#x27;s Dragoons, Word of Blake</td></tr>
+<tr><td class="vname">Early Republic (3081 - 3100)</td><td>Clan Diamond Shark, Clan Hell&#x27;s Horses, Clan Jade Falcon, Clan Wolf, Clan Wolf (in Exile), Draconis Combine, Escorpión Imperio, Mercenary, Rasalhague Dominion, Raven Alliance, Wolf&#x27;s Dragoons</td></tr>
+<tr><td class="vname">Late Republic (3101 - 3130)</td><td>Clan Hell&#x27;s Horses, Clan Jade Falcon, Clan Sea Fox, Clan Wolf, Clan Wolf (in Exile), Draconis Combine, Escorpión Imperio, Mercenary, Rasalhague Dominion, Raven Alliance, Wolf&#x27;s Dragoons</td></tr>
+<tr><td class="vname">Dark Age (3131 - 3150)</td><td>Draconis Combine, Escorpión Imperio, Federated Suns, IS Clan General, Mercenary, Scorpion Empire, Wolf&#x27;s Dragoons</td></tr>
+<tr><td class="vname">ilClan (3151 - 9999)</td><td>Draconis Combine, Federated Suns, IS Clan General, Mercenary, Scorpion Empire, Wolf&#x27;s Dragoons</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Related machines</h2>
+
+            <div class="fam-grid">
+<div class="fam">
+  <h3><a href="/nova" style="color:#e8e8e8;">Black Hawk</a></h3>
+  <p class="vstats">50 tons &middot; Clan &middot; 18 variants &middot; BV 1413 to 2761</p>
+  <p>The Nova. Five tons lighter, slower, but it jumps and carries twelve ER medium lasers in the Prime.</p>
+</div>
+<div class="fam">
+  <h3><a href="/timber-wolf" style="color:#e8e8e8;">Mad Cat</a></h3>
+  <p class="vstats">75 tons &middot; Clan &middot; 20 variants &middot; BV 2224 to 2923</p>
+  <p>The Timber Wolf. Twenty tons heavier, one hex slower, and with much more reach.</p>
+</div>
+<div class="fam">
+  <h3>Ryoken II</h3>
+  <p class="vstats">75 tons &middot; Clan &middot; 3 variants &middot; BV 2141 to 3103</p>
+  <p>A BattleMech, not an OmniMech. Clan Ghost Bear&#x27;s 75-ton development, with missiles and LB-X autocannons.</p>
+</div>
+</div>
+
+            <h2>Take it to the table</h2>
+
+            <div class="tool-cta">
+                <a href="/lance-builder">
+                    <strong>&#9881; Build a lance around it</strong>
+                    <span>Filter by faction and era, track BV and tonnage live, and print the roster.</span>
+                </a>
+                <a href="/opfor-command">
+                    <strong>&#9876; Fight one solo</strong>
+                    <span>Put a Stormcrow in the opposing force and let the AI drive it.</span>
+                </a>
+            </div>
+
+            <h2>Common questions</h2>
+
+            <div class="faq">
+                <h3>What is the best Stormcrow configuration?</h3>
+                <p>The E gives the most damage of the invasion era for its price, and the C is the cheapest good one. The Prime is the easiest to use, because it never overheats and never runs out of ammunition. In later eras, take the K.</p>
+
+                <h3>Why is the Stormcrow called the Ryoken?</h3>
+                <p>Ryoken is the code name the Draconis Combine gave it. It is a misspelling of the Japanese word for a hunting dog. Stormcrow is the Clan name.</p>
+
+                <h3>How fast is the Stormcrow?</h3>
+                <p>Walk six, run nine, or about 97 km/h. Most configurations have no jump jets. The Attwater is the only one that jumps.</p>
+
+                <h3>Stormcrow or Timber Wolf?</h3>
+                <p>The Timber Wolf has more armour and much better long-range damage. The Stormcrow is faster, matches it at short and medium range on the Alpha Strike card, and costs far less.</p>
+
+                <h3>Where can you get a Stormcrow miniature?</h3>
+                <p>It is in the Clan Command Star ForcePack, with the Dire Wolf, Summoner, Shadow Cat and Mist Lynx.</p>
+            </div>
+
+            <p class="srcnote">Stats on this page are generated directly from our variant database, which is reconciled against the Master Unit List for Battle Value, introduction dates and per-era faction availability. Alpha Strike damage values are the standard card figures. History is from the Technical Readouts as summarised on <a href="https://www.sarna.net" target="_blank" rel="noopener" style="color:#ff8c00;">Sarna.net</a>. If you spot something wrong, <a href="mailto:DaveAsp81@gmail.com" style="color:#ff8c00;">tell me</a> and I will fix it.</p>
+
+        </div>
+    </div>
+
+    </main>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4>BattleTech HQ</h4>
+            <p>Guides, tools and opinions for the modern MechWarrior, from the
+            <a href="https://www.youtube.com/@DaveAsp81" target="_blank" rel="noopener" style="color:#ff8c00;">BattleTech Down Under</a>
+            YouTube channel. Something wrong or missing?
+            <a href="mailto:DaveAsp81@gmail.com" style="color:#ff8c00;">Tell me</a>.</p>
+            <p style="margin-top:14px;"><a class="bmc-button" href="https://buymeacoffee.com/daveasp" target="_blank" rel="noopener">&#9749; Buy me a coffee</a></p>
+        </div>
+        <div class="footer-section">
+            <h4>Tools</h4>
+            <ul>
+                <li><a href="/lance-builder">Lance Builder</a></li>
+                <li><a href="/game-tracker">Game Tracker</a></li>
+                <li><a href="/dice-roller">Dice Roller</a></li>
+                <li><a href="/opfor-command">OpFor Command</a></li>
+                <li><a href="/campaign">Campaign Tracker</a></li>
+                <li><a href="/scenario-generator">Scenario Generator</a></li>
+                <li><a href="/paint-tool">Paint Tool</a></li>
+                <li><a href="/compare">Mech Compare</a></li>
+                <li><a href="/mech-finder">Mech Finder</a></li>
+                <li><a href="/tools">All tools &rarr;</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h4>Reading</h4>
+            <ul>
+                <li><a href="/articles/battletech-beginner-guide">Start here</a></li>
+                <li><a href="/cheat-sheets">Rules cheat sheets</a></li>
+                <li><a href="/mechs">Mech Guides</a></li>
+                <li><a href="/units">Famous units</a></li>
+                <li><a href="/stockists">Where to buy</a></li>
+                <li><a href="/guides">All guides &amp; articles</a></li>
+                <li><a href="/rating-scale">How guides are rated</a></li>
+                <li><a href="/search">Search the site</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h4>Elsewhere</h4>
+            <ul>
+                <li><a href="https://www.sarna.net" target="_blank" rel="noopener">Sarna.net &mdash; BattleTech Wiki</a></li>
+                <li><a href="https://www.masterunitlist.info" target="_blank" rel="noopener">Master Unit List</a></li>
+                <li><a href="https://megamek.org" target="_blank" rel="noopener">MegaMek &mdash; free digital BT</a></li>
+                <li><a href="https://store.catalystgamelabs.com" target="_blank" rel="noopener">Catalyst Game Labs</a></li>
+                <li><a href="https://battletech.com" target="_blank" rel="noopener">Official BattleTech</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p><a href="/about">About</a> &middot; <a href="/contact">Contact</a> &middot;
+           <a href="/privacy">Privacy</a> &middot;
+           <a href="/affiliate-disclosure">Affiliate disclosure</a> &middot;
+           <a href="/image-credits">Image credits</a></p>
+        <p>&copy; 2026 BattleTech HQ. Unofficial fansite. BattleTech is a registered trademark of Topps Company, Inc.</p>
+        <p class="affiliate-note">As an Amazon Associate I earn from qualifying purchases.</p>
+    </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the best Stormcrow configuration?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The E gives the most damage of the invasion era for its price, and the C is the cheapest good one. The Prime is the easiest to use, because it never overheats and never runs out of ammunition. In later eras, take the K."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is the Stormcrow called the Ryoken?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ryoken is the code name the Draconis Combine gave it. It is a misspelling of the Japanese word for a hunting dog. Stormcrow is the Clan name."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How fast is the Stormcrow?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Walk six, run nine, or about 97 km/h. Most configurations have no jump jets. The Attwater is the only one that jumps."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Stormcrow or Timber Wolf?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Timber Wolf has more armour and much better long-range damage. The Stormcrow is faster, matches it at short and medium range on the Alpha Strike card, and costs far less."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where can you get a Stormcrow miniature?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is in the Clan Command Star ForcePack, with the Dire Wolf, Summoner, Shadow Cat and Mist Lynx."
+      }
+    }
+  ]
+}
+</script>
+
+<script>
+/* Click tracking. Answers the question the pageview count cannot: does a
+   reader of this page go on to use a tool? Fails silently if gtag is absent
+   or blocked, and never interferes with the navigation itself. */
+(function () {
+    var CHASSIS = 'stormcrow';
+    var TOOLS = {
+        'lance-builder': 'lance-builder',
+        'opfor-command': 'opfor-command',
+        'game-tracker': 'game-tracker',
+        'campaign': 'campaign-tracker',
+        'paint-tool': 'paint-tool'
+    };
+
+    /* The site serves clean URLs (/opfor-command) but pages may also link
+       with an extension (opfor-command.html). Reduce both to the slug so the
+       lookup works either way, and tolerate a trailing slash. */
+    function slug(href) {
+        var path = href.split('?')[0].split('#')[0];
+        if (path.charAt(path.length - 1) === '/') {
+            path = path.slice(0, -1);
+        }
+        var last = path.split('/').pop().toLowerCase();
+        if (last.slice(-5) === '.html') {
+            last = last.slice(0, -5);
+        }
+        return last;
+    }
+
+    function send(name, params) {
+        if (typeof gtag !== 'function') return;
+        try { gtag('event', name, params); } catch (err) { /* never block */ }
+    }
+
+    function strip(host) {
+        host = (host || '').toLowerCase();
+        return host.indexOf('www.') === 0 ? host.slice(4) : host;
+    }
+
+    document.addEventListener('click', function (ev) {
+        var el = ev.target;
+        if (!el || typeof el.closest !== 'function') return;
+        var a = el.closest('a');
+        if (!a) return;
+
+        var href = a.getAttribute('href') || '';
+        if (!href || href.charAt(0) === '#') return;
+
+        var file = slug(href);
+        if (TOOLS[file]) {
+            send('tool_handoff', {
+                tool: TOOLS[file],
+                chassis: CHASSIS,
+                placement: a.closest('.tool-cta') ? 'cta' : 'inline'
+            });
+            return;
+        }
+
+        var lower = href.toLowerCase();
+        if (lower.indexOf('http://') === 0 || lower.indexOf('https://') === 0) {
+            var host = '';
+            try { host = new URL(href, window.location.href).hostname; }
+            catch (err) { host = 'unknown'; }
+            host = strip(host);
+            if (host && host !== strip(window.location.hostname)) {
+                send('outbound_click', { destination: host, chassis: CHASSIS });
+            }
+            return;
+        }
+
+        if (href.indexOf('mailto:') === 0) {
+            send('feedback_click', { chassis: CHASSIS });
+        }
+    }, true);
+})();
+</script>
+
+</body>
+</html>
