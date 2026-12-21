@@ -2,7 +2,8 @@
  *
  * Replaces an interactive colour wheel with reference cards. The wheel let you
  * pick any colour on a screen, which is not a thing a painter needs; what they
- * need is "this unit, these three pots, in this order".
+ * need is "this unit, these three pots, in this order". The generator keeps to
+ * that: it only ever rolls colours that exist as a pot in the chosen range.
  *
  * Matching is nearest-neighbour in CIELAB. The previous version bucketed HSL
  * ranges and returned the first bucket that matched, which had three visible
@@ -14,8 +15,8 @@
 (function () {
     'use strict';
 
-    var DATA = { paints: null, schemes: null };
-    var state = { scheme: null, filter: 'all' };
+    var DATA = { paints: null, schemes: null, mech: null };
+    var state = { scheme: null, current: null, filter: 'all' };
 
     /* ---------- colour maths ---------- */
 
@@ -221,6 +222,95 @@
         s.style.background = hex;
         if (size) { s.classList.add('ps-swatch--' + size); }
         return s;
+    }
+
+    /* Preview 'Mech, drawn from assets/data/mech-preview.json. The faction
+       article's pictures are built from the same shapes. */
+    function renderPreview(s) {
+        var host = document.getElementById('ps-preview');
+        if (!host || !DATA.mech) { return; }
+        var NS = 'http://www.w3.org/2000/svg';
+        var fills = { metal: DATA.mech.metal, dark: '#000000', light: '#ffffff' };
+        s.colours.forEach(function (c) { fills[c.role] = c.hex; });
+        var svg = document.createElementNS(NS, 'svg');
+        svg.setAttribute('viewBox', '0 0 ' + DATA.mech.size.join(' '));
+        svg.setAttribute('role', 'img');
+        svg.setAttribute('aria-label', s.unit + " colours on a 'Mech");
+        DATA.mech.shapes.forEach(function (shape) {
+            var p = document.createElementNS(NS, 'polygon');
+            p.setAttribute('points', shape.p.join(' '));
+            p.setAttribute('fill', fills[shape.f]);
+            if (shape.o) { p.setAttribute('fill-opacity', shape.o); }
+            svg.appendChild(p);
+        });
+        host.innerHTML = '';
+        host.appendChild(svg);
+    }
+
+    /* ---------- generator ---------- */
+
+    function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
+
+    function hueGap(a, b) {
+        var d = Math.abs(labHue(a) - labHue(b));
+        return Math.min(d, 360 - d);
+    }
+
+    /** Roll primary, secondary and accent from real pots in the chosen range:
+     *  a main colour, a secondary that is clearly lighter or darker, and an
+     *  accent strong enough to show against both. */
+    function generate() {
+        var brand = document.getElementById('ps-brand-select').value;
+        var paints = pool(brand, 'matt', false).map(function (p) {
+            return { hex: p.hex, lab: rgbToLab(hexToRgb(p.hex)) };
+        });
+        var primary = pick(paints.filter(function (p) { return p.lab[0] > 12 && p.lab[0] < 85; }));
+        var seconds = paints.filter(function (p) {
+            return Math.abs(p.lab[0] - primary.lab[0]) > 22
+                && (labChroma(p.lab) < 14 || hueGap(p.lab, primary.lab) < 40);
+        });
+        var secondary = pick(seconds.length ? seconds : paints);
+        var accents = paints.filter(function (p) {
+            return labChroma(p.lab) > 38
+                && deltaE(p.lab, primary.lab) > 45 && deltaE(p.lab, secondary.lab) > 45;
+        });
+        var accent = pick(accents.length ? accents : paints);
+        var cockpit = pick(['#00aaff', '#00cc44', '#ff4400', '#ffcc00', '#aa88ff']);
+        showMix([primary.hex, secondary.hex, accent.hex, cockpit], true);
+    }
+
+    /** Colours from a ?mix= link. Anything that is not exactly four hex
+     *  colours is ignored, since the link can come from anyone. */
+    function parseMix(value) {
+        if (!/^[0-9a-f]{6}(-[0-9a-f]{6}){3}$/i.test(value || '')) { return null; }
+        return value.split('-').map(function (h) { return '#' + h.toLowerCase(); });
+    }
+
+    function showMix(hexes, push) {
+        var labels = ['Main colour', 'Second colour', 'Accent', 'Canopy'];
+        state.scheme = null;
+        state.current = {
+            unit: 'Your scheme',
+            faction: 'Generated',
+            kind: 'custom',
+            source: 'Rolled by the generator, so it belongs to no canon unit. Copy the address of this page to keep or share it.',
+            notes: 'Put the main colour on about two thirds of the model, the second on the limbs and shoulders, and the accent on stripes and trim only.',
+            colours: ['primary', 'secondary', 'accent', 'cockpit'].map(function (role, i) {
+                return { role: role, label: labels[i], hex: hexes[i] };
+            })
+        };
+        renderCards();
+        renderDetail(state.current);
+        if (push) {
+            try {
+                history.replaceState(null, '', '?mix=' + hexes.join('-').replace(/#/g, ''));
+            } catch (e) { /* file:// or blocked */ }
+            showDetail();
+        }
+    }
+
+    function showDetail() {
+        document.getElementById('ps-detail').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function renderFilters() {
@@ -460,6 +550,7 @@
         cols.innerHTML = '';
         s.colours.forEach(function (c) { cols.appendChild(colourBlock(c)); });
 
+        renderPreview(s);
         renderGuide(s);
     }
 
@@ -467,14 +558,14 @@
         var s = DATA.schemes.schemes.filter(function (x) { return x.id === id; })[0];
         if (!s) { return; }
         state.scheme = id;
+        state.current = s;
         renderCards();
         renderDetail(s);
         if (push) {
             try {
                 history.replaceState(null, '', '?scheme=' + encodeURIComponent(id));
             } catch (e) { /* file:// or blocked */ }
-            document.getElementById('ps-detail')
-                .scrollIntoView({ behavior: 'smooth', block: 'start' });
+            showDetail();
         }
     }
 
@@ -497,10 +588,15 @@
             fetch('assets/data/paint-schemes.json').then(function (r) {
                 if (!r.ok) { throw new Error('paint-schemes.json ' + r.status); }
                 return r.json();
-            })
+            }),
+            // Only the picture: the page still works without it.
+            fetch('assets/data/mech-preview.json').then(function (r) {
+                return r.ok ? r.json() : null;
+            }).catch(function () { return null; })
         ]).then(function (res) {
             DATA.paints = res[0];
             DATA.schemes = res[1];
+            DATA.mech = res[2];
 
             var sel = document.getElementById('ps-brand-select');
             sel.innerHTML = '';
@@ -511,21 +607,22 @@
                 sel.appendChild(o);
             });
             sel.addEventListener('change', function () {
-                if (state.scheme) {
-                    var s = DATA.schemes.schemes.filter(function (x) {
-                        return x.id === state.scheme;
-                    })[0];
-                    if (s) { renderGuide(s); }
-                }
+                if (state.current) { renderGuide(state.current); }
+            });
+            ['ps-generate', 'ps-again'].forEach(function (id) {
+                document.getElementById(id).addEventListener('click', generate);
             });
 
             renderFilters();
             renderCards();
 
-            var wanted = null;
+            var wanted = null, mix = null;
             try {
-                wanted = new URLSearchParams(location.search).get('scheme');
+                var params = new URLSearchParams(location.search);
+                wanted = params.get('scheme');
+                mix = parseMix(params.get('mix'));
             } catch (e) { /* ignore */ }
+            if (mix) { showMix(mix, false); return; }
             var first = DATA.schemes.schemes[0];
             select(wanted && DATA.schemes.schemes.some(function (x) { return x.id === wanted; })
                 ? wanted : first.id, false);
