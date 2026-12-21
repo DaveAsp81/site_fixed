@@ -77,7 +77,7 @@ TOOL_NAMES = {
     "opfor-command": "OpFor Command",
     "campaign": "Campaign Tracker",
     "scenario-generator": "Scenario Generator",
-    "paint-tool": "Paint Scheme Planner",
+    "paint-tool": "Paint Scheme Generator",
     "dice-roller": "Dice and Hit Location Roller",
     "compare": "Mech Compare",
     "mech-finder": "Mech Finder",

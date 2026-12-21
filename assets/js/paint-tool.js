@@ -2,7 +2,8 @@
  *
  * Replaces an interactive colour wheel with reference cards. The wheel let you
  * pick any colour on a screen, which is not a thing a painter needs; what they
- * need is "this unit, these three pots, in this order".
+ * need is "this unit, these three pots, in this order". The generator keeps to
+ * that: it only ever rolls colours that exist as a pot in the chosen range.
  *
  * Matching is nearest-neighbour in CIELAB. The previous version bucketed HSL
  * ranges and returned the first bucket that matched, which had three visible
@@ -14,8 +15,8 @@
 (function () {
     'use strict';
 
-    var DATA = { paints: null, schemes: null };
-    var state = { scheme: null, filter: 'all' };
+    var DATA = { paints: null, schemes: null, mech: null };
+    var state = { scheme: null, current: null, filter: 'all' };
 
     /* ---------- colour maths ---------- */
 
@@ -221,6 +222,123 @@
         s.style.background = hex;
         if (size) { s.classList.add('ps-swatch--' + size); }
         return s;
+    }
+
+    /* Preview Warhammer. warhammer-map.webp packs three pictures into one:
+       red is the shading and line work, green is which colour goes where
+       (index in ZONES times 40), blue is the outline. draw_mech() in
+       build-scripts/scheme_lib.py does the same sums for the article. */
+    var ZONES = [null, 'primary', 'secondary', 'accent', 'metal', 'cockpit'];
+
+    function loadMech() {
+        var img = new Image();
+        img.onload = function () {
+            var c = document.createElement('canvas');
+            c.width = img.naturalWidth;
+            c.height = img.naturalHeight;
+            var ctx = c.getContext('2d');
+            ctx.drawImage(img, 0, 0);
+            try {
+                DATA.mech = ctx.getImageData(0, 0, c.width, c.height);
+            } catch (e) { return; }
+            if (state.current) { renderPreview(state.current); }
+        };
+        img.src = '/assets/images/schemes/warhammer-map.webp';
+    }
+
+    function renderPreview(s) {
+        var host = document.getElementById('ps-preview');
+        var map = DATA.mech;
+        host.hidden = !map;          // the page still works without the picture
+        if (!map) { return; }
+        var fills = { metal: [120, 126, 132] };
+        s.colours.forEach(function (c) { fills[c.role] = hexToRgb(c.hex); });
+        var canvas = document.createElement('canvas');
+        canvas.width = map.width;
+        canvas.height = map.height;
+        canvas.setAttribute('role', 'img');
+        canvas.setAttribute('aria-label', s.unit + ' colours on a Warhammer');
+        var ctx = canvas.getContext('2d');
+        var out = ctx.createImageData(map.width, map.height);
+        for (var i = 0; i < map.data.length; i += 4) {
+            var zone = ZONES[Math.round(map.data[i + 1] / 40)];
+            if (!zone) { continue; }
+            var x = map.data[i] / 255;
+            var light = zone === 'cockpit' ? Math.max(x, 0.55) : x;
+            for (var k = 0; k < 3; k += 1) {
+                out.data[i + k] = fills[zone][k] * light + 25.5 * x * x * x;
+            }
+            out.data[i + 3] = map.data[i + 2];
+        }
+        ctx.putImageData(out, 0, 0);
+        host.innerHTML = '';
+        host.appendChild(canvas);
+    }
+
+    /* ---------- generator ---------- */
+
+    function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
+
+    function hueGap(a, b) {
+        var d = Math.abs(labHue(a) - labHue(b));
+        return Math.min(d, 360 - d);
+    }
+
+    /** Roll primary, secondary and accent from real pots in the chosen range:
+     *  a main colour, a secondary that is clearly lighter or darker, and an
+     *  accent strong enough to show against both. */
+    function generate() {
+        var brand = document.getElementById('ps-brand-select').value;
+        var paints = pool(brand, 'matt', false).map(function (p) {
+            return { hex: p.hex, lab: rgbToLab(hexToRgb(p.hex)) };
+        });
+        var primary = pick(paints.filter(function (p) { return p.lab[0] > 12 && p.lab[0] < 85; }));
+        var seconds = paints.filter(function (p) {
+            return Math.abs(p.lab[0] - primary.lab[0]) > 22
+                && (labChroma(p.lab) < 14 || hueGap(p.lab, primary.lab) < 40);
+        });
+        var secondary = pick(seconds.length ? seconds : paints);
+        var accents = paints.filter(function (p) {
+            return labChroma(p.lab) > 38
+                && deltaE(p.lab, primary.lab) > 45 && deltaE(p.lab, secondary.lab) > 45;
+        });
+        var accent = pick(accents.length ? accents : paints);
+        var cockpit = pick(['#00aaff', '#00cc44', '#ff4400', '#ffcc00', '#aa88ff']);
+        showMix([primary.hex, secondary.hex, accent.hex, cockpit], true);
+    }
+
+    /** Colours from a ?mix= link. Anything that is not exactly four hex
+     *  colours is ignored, since the link can come from anyone. */
+    function parseMix(value) {
+        if (!/^[0-9a-f]{6}(-[0-9a-f]{6}){3}$/i.test(value || '')) { return null; }
+        return value.split('-').map(function (h) { return '#' + h.toLowerCase(); });
+    }
+
+    function showMix(hexes, push) {
+        var labels = ['Main colour', 'Second colour', 'Accent', 'Canopy'];
+        state.scheme = null;
+        state.current = {
+            unit: 'Your scheme',
+            faction: 'Generated',
+            kind: 'custom',
+            source: 'Rolled by the generator, so it belongs to no canon unit. Copy the address of this page to keep or share it.',
+            notes: 'Put the main colour on about two thirds of the model, the second on the limbs and shoulders, and the accent on stripes and trim only.',
+            colours: ['primary', 'secondary', 'accent', 'cockpit'].map(function (role, i) {
+                return { role: role, label: labels[i], hex: hexes[i] };
+            })
+        };
+        renderCards();
+        renderDetail(state.current);
+        if (push) {
+            try {
+                history.replaceState(null, '', '?mix=' + hexes.join('-').replace(/#/g, ''));
+            } catch (e) { /* file:// or blocked */ }
+            showDetail();
+        }
+    }
+
+    function showDetail() {
+        document.getElementById('ps-detail').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function renderFilters() {
@@ -460,6 +578,7 @@
         cols.innerHTML = '';
         s.colours.forEach(function (c) { cols.appendChild(colourBlock(c)); });
 
+        renderPreview(s);
         renderGuide(s);
     }
 
@@ -467,14 +586,14 @@
         var s = DATA.schemes.schemes.filter(function (x) { return x.id === id; })[0];
         if (!s) { return; }
         state.scheme = id;
+        state.current = s;
         renderCards();
         renderDetail(s);
         if (push) {
             try {
                 history.replaceState(null, '', '?scheme=' + encodeURIComponent(id));
             } catch (e) { /* file:// or blocked */ }
-            document.getElementById('ps-detail')
-                .scrollIntoView({ behavior: 'smooth', block: 'start' });
+            showDetail();
         }
     }
 
@@ -489,6 +608,7 @@
     }
 
     function boot() {
+        loadMech();
         Promise.all([
             fetch('assets/data/paints.json').then(function (r) {
                 if (!r.ok) { throw new Error('paints.json ' + r.status); }
@@ -511,21 +631,22 @@
                 sel.appendChild(o);
             });
             sel.addEventListener('change', function () {
-                if (state.scheme) {
-                    var s = DATA.schemes.schemes.filter(function (x) {
-                        return x.id === state.scheme;
-                    })[0];
-                    if (s) { renderGuide(s); }
-                }
+                if (state.current) { renderGuide(state.current); }
+            });
+            ['ps-generate', 'ps-again'].forEach(function (id) {
+                document.getElementById(id).addEventListener('click', generate);
             });
 
             renderFilters();
             renderCards();
 
-            var wanted = null;
+            var wanted = null, mix = null;
             try {
-                wanted = new URLSearchParams(location.search).get('scheme');
+                var params = new URLSearchParams(location.search);
+                wanted = params.get('scheme');
+                mix = parseMix(params.get('mix'));
             } catch (e) { /* ignore */ }
+            if (mix) { showMix(mix, false); return; }
             var first = DATA.schemes.schemes[0];
             select(wanted && DATA.schemes.schemes.some(function (x) { return x.id === wanted; })
                 ? wanted : first.id, false);

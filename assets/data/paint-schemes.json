@@ -14,10 +14,60 @@
       "source": "Camo Specs (FASA, 1988), plate 6 — Wasp",
       "notes": "The Combine's household regiments, and the most recognisable red in the Inner Sphere. Black trim does the separating, and the gold dragon goes on the centre torso or the left shoulder. A red this saturated needs a warm undercoat or it goes pink over grey plastic.",
       "colours": [
-        { "role": "primary", "label": "Armour red", "hex": "#cc1111" },
-        { "role": "secondary", "label": "Trim black", "hex": "#0a0a0a" },
-        { "role": "accent", "label": "Dragon gold", "hex": "#ccaa00", "finish": "metallic" },
-        { "role": "cockpit", "label": "Canopy", "hex": "#00aaff" }
+        {
+          "role": "primary",
+          "label": "Armour red",
+          "hex": "#cc1111"
+        },
+        {
+          "role": "secondary",
+          "label": "Trim black",
+          "hex": "#0a0a0a"
+        },
+        {
+          "role": "accent",
+          "label": "Dragon gold",
+          "hex": "#ccaa00",
+          "finish": "metallic"
+        },
+        {
+          "role": "cockpit",
+          "label": "Canopy",
+          "hex": "#00aaff"
+        }
+      ]
+    },
+    {
+      "id": "house-kurita",
+      "unit": "House Kurita",
+      "faction": "Draconis Combine",
+      "factionId": "kurita",
+      "era": "Succession Wars",
+      "kind": "field",
+      "sourced": false,
+      "source": "Interpretation from general canon — not checked against a sourcebook",
+      "notes": "The darker everyday red rather than the bright red of the Sword of Light. White markings are what stop it disappearing into the table.",
+      "colours": [
+        {
+          "role": "primary",
+          "label": "Combine maroon",
+          "hex": "#7a0e0e"
+        },
+        {
+          "role": "secondary",
+          "label": "Black",
+          "hex": "#141414"
+        },
+        {
+          "role": "accent",
+          "label": "Marking white",
+          "hex": "#eeeeee"
+        },
+        {
+          "role": "cockpit",
+          "label": "Canopy",
+          "hex": "#00aaff"
+        }
       ]
     },
     {
@@ -31,10 +81,59 @@
       "source": "Camo Specs (FASA, 1988), plate 38 — Atlas",
       "notes": "Blue-grey over near-white, with a red stripe doing the work. The white reads better as a very light warm grey than as pure white; keep actual white for the stripe edges and stencils.",
       "colours": [
-        { "role": "primary", "label": "Armour blue-grey", "hex": "#4a6080" },
-        { "role": "secondary", "label": "Panel white", "hex": "#d0d8e0" },
-        { "role": "accent", "label": "Stripe red", "hex": "#cc2200" },
-        { "role": "cockpit", "label": "Canopy", "hex": "#00aaff" }
+        {
+          "role": "primary",
+          "label": "Armour blue-grey",
+          "hex": "#4a6080"
+        },
+        {
+          "role": "secondary",
+          "label": "Panel white",
+          "hex": "#d0d8e0"
+        },
+        {
+          "role": "accent",
+          "label": "Stripe red",
+          "hex": "#cc2200"
+        },
+        {
+          "role": "cockpit",
+          "label": "Canopy",
+          "hex": "#00aaff"
+        }
+      ]
+    },
+    {
+      "id": "house-davion",
+      "unit": "House Davion",
+      "faction": "Federated Suns",
+      "factionId": "davion",
+      "era": "Succession Wars",
+      "kind": "field",
+      "sourced": false,
+      "source": "Interpretation from general canon — not checked against a sourcebook",
+      "notes": "Tan and brown with red trim. A brown wash does most of the work, and the red only needs to be on the trim to read as Federated Suns.",
+      "colours": [
+        {
+          "role": "primary",
+          "label": "Desert tan",
+          "hex": "#b08d57"
+        },
+        {
+          "role": "secondary",
+          "label": "Saddle brown",
+          "hex": "#6b4a2b"
+        },
+        {
+          "role": "accent",
+          "label": "Trim red",
+          "hex": "#b3201f"
+        },
+        {
+          "role": "cockpit",
+          "label": "Canopy",
+          "hex": "#00aaff"
+        }
       ]
     },
     {
@@ -48,10 +147,60 @@
       "source": "Camo Specs (FASA, 1988), plates 22 — Wolverine and 44 — Manticore",
       "notes": "Ice blue with white and gold. The palest Lyran schemes are the hardest to keep clean-looking: shade the recesses only, and leave the flat panels alone.",
       "colours": [
-        { "role": "primary", "label": "Ice blue", "hex": "#4488cc" },
-        { "role": "secondary", "label": "Panel white", "hex": "#ddeeff" },
-        { "role": "accent", "label": "Trim gold", "hex": "#ccaa00", "finish": "metallic" },
-        { "role": "cockpit", "label": "Canopy", "hex": "#88ddff" }
+        {
+          "role": "primary",
+          "label": "Ice blue",
+          "hex": "#4488cc"
+        },
+        {
+          "role": "secondary",
+          "label": "Panel white",
+          "hex": "#ddeeff"
+        },
+        {
+          "role": "accent",
+          "label": "Trim gold",
+          "hex": "#ccaa00",
+          "finish": "metallic"
+        },
+        {
+          "role": "cockpit",
+          "label": "Canopy",
+          "hex": "#88ddff"
+        }
+      ]
+    },
+    {
+      "id": "house-steiner",
+      "unit": "House Steiner",
+      "faction": "Lyran Commonwealth",
+      "factionId": "steiner",
+      "era": "Succession Wars",
+      "kind": "field",
+      "sourced": false,
+      "source": "Interpretation from general canon — not checked against a sourcebook",
+      "notes": "Blue-grey armour with a deeper blue on the limbs. Keep the highlights cold: a warm grey makes it look like bare primer.",
+      "colours": [
+        {
+          "role": "primary",
+          "label": "Lyran blue-grey",
+          "hex": "#7d8fa3"
+        },
+        {
+          "role": "secondary",
+          "label": "Deep blue",
+          "hex": "#22406a"
+        },
+        {
+          "role": "accent",
+          "label": "Trim white",
+          "hex": "#e6ebf0"
+        },
+        {
+          "role": "cockpit",
+          "label": "Canopy",
+          "hex": "#88ddff"
+        }
       ]
     },
     {
@@ -65,10 +214,26 @@
       "source": "Camo Specs (FASA, 1988), plates 25 — Catapult and 31 — Marauder",
       "notes": "Deep green with white trim. A green this dark swallows a black wash, so shade with a brown-green and put the contrast in the highlight instead.",
       "colours": [
-        { "role": "primary", "label": "Highland green", "hex": "#1a5c1a" },
-        { "role": "secondary", "label": "Trim white", "hex": "#f5f5f5" },
-        { "role": "accent", "label": "Marking red", "hex": "#bb2200" },
-        { "role": "cockpit", "label": "Canopy", "hex": "#00cc44" }
+        {
+          "role": "primary",
+          "label": "Highland green",
+          "hex": "#1a5c1a"
+        },
+        {
+          "role": "secondary",
+          "label": "Trim white",
+          "hex": "#f5f5f5"
+        },
+        {
+          "role": "accent",
+          "label": "Marking red",
+          "hex": "#bb2200"
+        },
+        {
+          "role": "cockpit",
+          "label": "Canopy",
+          "hex": "#00cc44"
+        }
       ]
     },
     {
@@ -82,10 +247,60 @@
       "source": "Camo Specs (FASA, 1988), plate 13 — Capellan Hussars",
       "notes": "The Liao household regiment, and red rather than the green most Capellan units wear. Worth knowing if you were about to paint a whole Capellan force green.",
       "colours": [
-        { "role": "primary", "label": "Lancer red", "hex": "#a81c1c" },
-        { "role": "secondary", "label": "Panel black", "hex": "#101010" },
-        { "role": "accent", "label": "Trim gold", "hex": "#c4a04a", "finish": "metallic" },
-        { "role": "cockpit", "label": "Canopy", "hex": "#00aaff" }
+        {
+          "role": "primary",
+          "label": "Lancer red",
+          "hex": "#a81c1c"
+        },
+        {
+          "role": "secondary",
+          "label": "Panel black",
+          "hex": "#101010"
+        },
+        {
+          "role": "accent",
+          "label": "Trim gold",
+          "hex": "#c4a04a",
+          "finish": "metallic"
+        },
+        {
+          "role": "cockpit",
+          "label": "Canopy",
+          "hex": "#00aaff"
+        }
+      ]
+    },
+    {
+      "id": "house-liao",
+      "unit": "House Liao",
+      "faction": "Capellan Confederation",
+      "factionId": "liao",
+      "era": "Succession Wars",
+      "kind": "field",
+      "sourced": false,
+      "source": "Interpretation from general canon — not checked against a sourcebook",
+      "notes": "Dark green and black with a little red. A black wash makes the green look rich rather than toy-like.",
+      "colours": [
+        {
+          "role": "primary",
+          "label": "Capellan green",
+          "hex": "#245224"
+        },
+        {
+          "role": "secondary",
+          "label": "Black",
+          "hex": "#141414"
+        },
+        {
+          "role": "accent",
+          "label": "Trim red",
+          "hex": "#bb2200"
+        },
+        {
+          "role": "cockpit",
+          "label": "Canopy",
+          "hex": "#00cc44"
+        }
       ]
     },
     {
@@ -99,10 +314,59 @@
       "source": "Camo Specs (FASA, 1988), plates 7 — Stinger and 28 — Thunderbolt",
       "notes": "Two purples rather than a purple and a neutral, which is what makes the League look like the League. Purple over grey plastic goes muddy — undercoat white or use a light grey.",
       "colours": [
-        { "role": "primary", "label": "League purple", "hex": "#6633aa" },
-        { "role": "secondary", "label": "Light purple", "hex": "#9955cc" },
-        { "role": "accent", "label": "Marking red", "hex": "#cc2222" },
-        { "role": "cockpit", "label": "Canopy", "hex": "#aa88ff" }
+        {
+          "role": "primary",
+          "label": "League purple",
+          "hex": "#6633aa"
+        },
+        {
+          "role": "secondary",
+          "label": "Light purple",
+          "hex": "#9955cc"
+        },
+        {
+          "role": "accent",
+          "label": "Marking red",
+          "hex": "#cc2222"
+        },
+        {
+          "role": "cockpit",
+          "label": "Canopy",
+          "hex": "#aa88ff"
+        }
+      ]
+    },
+    {
+      "id": "house-marik",
+      "unit": "House Marik",
+      "faction": "Free Worlds League",
+      "factionId": "marik",
+      "era": "Succession Wars",
+      "kind": "field",
+      "sourced": false,
+      "source": "Interpretation from general canon — not checked against a sourcebook",
+      "notes": "Purple with gold edging. Purple hides mistakes badly, so build it up in thin coats and put the gold on last.",
+      "colours": [
+        {
+          "role": "primary",
+          "label": "League purple",
+          "hex": "#4e2270"
+        },
+        {
+          "role": "secondary",
+          "label": "Deep purple",
+          "hex": "#2e1050"
+        },
+        {
+          "role": "accent",
+          "label": "Trim gold",
+          "hex": "#b89018"
+        },
+        {
+          "role": "cockpit",
+          "label": "Canopy",
+          "hex": "#aa88ff"
+        }
       ]
     },
     {
@@ -116,10 +380,26 @@
       "source": "Camo Specs (FASA, 1988), plate 30 — Natasha Kerensky's Warhammer",
       "notes": "Black with a bone secondary and the red spider. Flat black kills all detail: base with a very dark grey instead and save true black for the panel lines.",
       "colours": [
-        { "role": "primary", "label": "Dragoon black", "hex": "#111111" },
-        { "role": "secondary", "label": "Bone", "hex": "#e8e0cc" },
-        { "role": "accent", "label": "Spider red", "hex": "#cc2200" },
-        { "role": "cockpit", "label": "Canopy", "hex": "#00aaff" }
+        {
+          "role": "primary",
+          "label": "Dragoon black",
+          "hex": "#111111"
+        },
+        {
+          "role": "secondary",
+          "label": "Bone",
+          "hex": "#e8e0cc"
+        },
+        {
+          "role": "accent",
+          "label": "Spider red",
+          "hex": "#cc2200"
+        },
+        {
+          "role": "cockpit",
+          "label": "Canopy",
+          "hex": "#00aaff"
+        }
       ]
     },
     {
@@ -133,10 +413,26 @@
       "source": "Interpretation from general canon — not checked against a sourcebook",
       "notes": "White and grey with red trim. The classic problem scheme: white over dark plastic needs three thin coats, or a white primer and a grey shade to bring the panels back.",
       "colours": [
-        { "role": "primary", "label": "Order white", "hex": "#d0d0d0" },
-        { "role": "secondary", "label": "Panel grey", "hex": "#888888" },
-        { "role": "accent", "label": "Trim red", "hex": "#cc0000" },
-        { "role": "cockpit", "label": "Canopy", "hex": "#00aaff" }
+        {
+          "role": "primary",
+          "label": "Order white",
+          "hex": "#d0d0d0"
+        },
+        {
+          "role": "secondary",
+          "label": "Panel grey",
+          "hex": "#888888"
+        },
+        {
+          "role": "accent",
+          "label": "Trim red",
+          "hex": "#cc0000"
+        },
+        {
+          "role": "cockpit",
+          "label": "Canopy",
+          "hex": "#00aaff"
+        }
       ]
     },
     {
@@ -150,10 +446,26 @@
       "source": "Interpretation from general canon — not checked against a sourcebook",
       "notes": "Grey with a red chevron and black weapon housings. The most forgiving Clan scheme to paint: the grey does the work and the chevron is the only fiddly part.",
       "colours": [
-        { "role": "primary", "label": "Wolf grey", "hex": "#505050" },
-        { "role": "secondary", "label": "Dark grey", "hex": "#282828" },
-        { "role": "accent", "label": "Chevron red", "hex": "#cc2200" },
-        { "role": "cockpit", "label": "Canopy", "hex": "#00aaff" }
+        {
+          "role": "primary",
+          "label": "Wolf grey",
+          "hex": "#505050"
+        },
+        {
+          "role": "secondary",
+          "label": "Dark grey",
+          "hex": "#282828"
+        },
+        {
+          "role": "accent",
+          "label": "Chevron red",
+          "hex": "#cc2200"
+        },
+        {
+          "role": "cockpit",
+          "label": "Canopy",
+          "hex": "#00aaff"
+        }
       ]
     },
     {
@@ -167,10 +479,26 @@
       "source": "Interpretation from general canon — not checked against a sourcebook",
       "notes": "Dark forest green with a bright jade trim, which is the whole point: the two greens have to be far enough apart to read across a table.",
       "colours": [
-        { "role": "primary", "label": "Falcon green", "hex": "#1a5c1a" },
-        { "role": "secondary", "label": "Deep green", "hex": "#0a2a0a" },
-        { "role": "accent", "label": "Jade trim", "hex": "#37b86e" },
-        { "role": "cockpit", "label": "Canopy", "hex": "#00ddaa" }
+        {
+          "role": "primary",
+          "label": "Falcon green",
+          "hex": "#1a5c1a"
+        },
+        {
+          "role": "secondary",
+          "label": "Deep green",
+          "hex": "#0a2a0a"
+        },
+        {
+          "role": "accent",
+          "label": "Jade trim",
+          "hex": "#37b86e"
+        },
+        {
+          "role": "cockpit",
+          "label": "Canopy",
+          "hex": "#00ddaa"
+        }
       ]
     },
     {
@@ -184,10 +512,26 @@
       "source": "Interpretation from general canon — not checked against a sourcebook",
       "notes": "Dark navy over a cream secondary. The cream wants to be off-white and slightly warm, not bone and not white, or it fights the navy.",
       "colours": [
-        { "role": "primary", "label": "Bear navy", "hex": "#1e3e5e" },
-        { "role": "secondary", "label": "Cream", "hex": "#e8e0d0" },
-        { "role": "accent", "label": "Pale blue trim", "hex": "#7799bb" },
-        { "role": "cockpit", "label": "Canopy", "hex": "#88ccff" }
+        {
+          "role": "primary",
+          "label": "Bear navy",
+          "hex": "#1e3e5e"
+        },
+        {
+          "role": "secondary",
+          "label": "Cream",
+          "hex": "#e8e0d0"
+        },
+        {
+          "role": "accent",
+          "label": "Pale blue trim",
+          "hex": "#7799bb"
+        },
+        {
+          "role": "cockpit",
+          "label": "Canopy",
+          "hex": "#88ccff"
+        }
       ]
     },
     {
@@ -201,10 +545,26 @@
       "source": "Interpretation from general canon — not checked against a sourcebook",
       "notes": "Near-black with orange-red spotting. Do the spots last, thinned, and irregularly — evenly spaced spots read as polka dots at tabletop distance.",
       "colours": [
-        { "role": "primary", "label": "Jaguar black", "hex": "#0a0a0a" },
-        { "role": "secondary", "label": "Off black", "hex": "#1a1a1a" },
-        { "role": "accent", "label": "Spot orange", "hex": "#dd4400" },
-        { "role": "cockpit", "label": "Canopy", "hex": "#ff3300" }
+        {
+          "role": "primary",
+          "label": "Jaguar black",
+          "hex": "#0a0a0a"
+        },
+        {
+          "role": "secondary",
+          "label": "Off black",
+          "hex": "#1a1a1a"
+        },
+        {
+          "role": "accent",
+          "label": "Spot orange",
+          "hex": "#dd4400"
+        },
+        {
+          "role": "cockpit",
+          "label": "Canopy",
+          "hex": "#ff3300"
+        }
       ]
     },
     {
@@ -218,10 +578,192 @@
       "source": "Interpretation from general canon — not checked against a sourcebook",
       "notes": "Deep navy with a gold secondary and white trim. Three strong colours, so keep the gold to panels rather than edges or it overwhelms the navy.",
       "colours": [
-        { "role": "primary", "label": "Cat navy", "hex": "#0a1a40" },
-        { "role": "secondary", "label": "Panel gold", "hex": "#c9a34a", "finish": "metallic" },
-        { "role": "accent", "label": "Trim white", "hex": "#ffffff" },
-        { "role": "cockpit", "label": "Canopy", "hex": "#00aaff" }
+        {
+          "role": "primary",
+          "label": "Cat navy",
+          "hex": "#0a1a40"
+        },
+        {
+          "role": "secondary",
+          "label": "Panel gold",
+          "hex": "#c9a34a",
+          "finish": "metallic"
+        },
+        {
+          "role": "accent",
+          "label": "Trim white",
+          "hex": "#ffffff"
+        },
+        {
+          "role": "cockpit",
+          "label": "Canopy",
+          "hex": "#00aaff"
+        }
+      ]
+    },
+    {
+      "id": "diamond-shark",
+      "unit": "Clan Diamond Shark",
+      "faction": "Clan Diamond Shark",
+      "factionId": "diamondshark",
+      "era": "Clan Invasion",
+      "kind": "field",
+      "sourced": false,
+      "source": "Interpretation from general canon — not checked against a sourcebook",
+      "notes": "Blue-green over a darker sea blue. Later eras use the Clan Sea Fox name with the same family of colours.",
+      "colours": [
+        {
+          "role": "primary",
+          "label": "Sea blue-green",
+          "hex": "#1f6673"
+        },
+        {
+          "role": "secondary",
+          "label": "Deep water",
+          "hex": "#0d2f3f"
+        },
+        {
+          "role": "accent",
+          "label": "Pale foam",
+          "hex": "#aaccdd"
+        },
+        {
+          "role": "cockpit",
+          "label": "Canopy",
+          "hex": "#00ccaa"
+        }
+      ]
+    },
+    {
+      "id": "clan-coyote",
+      "unit": "Clan Coyote",
+      "faction": "Clan Coyote",
+      "factionId": "coyote",
+      "era": "Clan Invasion",
+      "kind": "field",
+      "sourced": false,
+      "source": "Interpretation from general canon — not checked against a sourcebook",
+      "notes": "Blue-black and grey. The two darks are close together, so the grey trim and the edge highlights have to separate the panels.",
+      "colours": [
+        {
+          "role": "primary",
+          "label": "Blue-black",
+          "hex": "#2a2d42"
+        },
+        {
+          "role": "secondary",
+          "label": "Black",
+          "hex": "#141418"
+        },
+        {
+          "role": "accent",
+          "label": "Grey",
+          "hex": "#7d8a96"
+        },
+        {
+          "role": "cockpit",
+          "label": "Canopy",
+          "hex": "#4488cc"
+        }
+      ]
+    },
+    {
+      "id": "hells-horses",
+      "unit": "Clan Hell's Horses",
+      "faction": "Clan Hell's Horses",
+      "factionId": "hellshorses",
+      "era": "Clan Invasion",
+      "kind": "field",
+      "sourced": false,
+      "source": "Interpretation from general canon — not checked against a sourcebook",
+      "notes": "Red and black in roughly equal parts. Decide which panels are which before you start, because the balance is the whole scheme.",
+      "colours": [
+        {
+          "role": "primary",
+          "label": "Horse red",
+          "hex": "#8a1010"
+        },
+        {
+          "role": "secondary",
+          "label": "Black",
+          "hex": "#141414"
+        },
+        {
+          "role": "accent",
+          "label": "Bright red",
+          "hex": "#cc3333"
+        },
+        {
+          "role": "cockpit",
+          "label": "Canopy",
+          "hex": "#ff4400"
+        }
+      ]
+    },
+    {
+      "id": "steel-viper",
+      "unit": "Clan Steel Viper",
+      "faction": "Clan Steel Viper",
+      "factionId": "steelviper",
+      "era": "Clan Invasion",
+      "kind": "field",
+      "sourced": false,
+      "source": "Interpretation from general canon — not checked against a sourcebook",
+      "notes": "Steel grey with dark green. The green panels are where the snakeskin pattern goes, stippled or stencilled through mesh.",
+      "colours": [
+        {
+          "role": "primary",
+          "label": "Steel grey",
+          "hex": "#7a7f82"
+        },
+        {
+          "role": "secondary",
+          "label": "Viper green",
+          "hex": "#1a3f22"
+        },
+        {
+          "role": "accent",
+          "label": "Blood red",
+          "hex": "#8a0000"
+        },
+        {
+          "role": "cockpit",
+          "label": "Canopy",
+          "hex": "#00cc44"
+        }
+      ]
+    },
+    {
+      "id": "star-adder",
+      "unit": "Clan Star Adder",
+      "faction": "Clan Star Adder",
+      "factionId": "staradder",
+      "era": "Clan Invasion",
+      "kind": "field",
+      "sourced": false,
+      "source": "Interpretation from general canon — not checked against a sourcebook",
+      "notes": "Black and deep blue. Edge the black in blue rather than grey and the two colours read as one scheme.",
+      "colours": [
+        {
+          "role": "primary",
+          "label": "Adder black",
+          "hex": "#101014"
+        },
+        {
+          "role": "secondary",
+          "label": "Deep blue",
+          "hex": "#122a6b"
+        },
+        {
+          "role": "accent",
+          "label": "Edge blue",
+          "hex": "#3355aa"
+        },
+        {
+          "role": "cockpit",
+          "label": "Canopy",
+          "hex": "#4488ff"
+        }
       ]
     },
     {
@@ -235,10 +777,26 @@
       "source": "Interpretation from general canon — not checked against a sourcebook",
       "notes": "Black over red. Reads as a merc unit rather than a House one because there is no trim colour doing the tidying — the two blocks just meet.",
       "colours": [
-        { "role": "primary", "label": "Hound black", "hex": "#151515" },
-        { "role": "secondary", "label": "Hound red", "hex": "#8e1418" },
-        { "role": "accent", "label": "Marking white", "hex": "#e8e8e4" },
-        { "role": "cockpit", "label": "Canopy", "hex": "#00aaff" }
+        {
+          "role": "primary",
+          "label": "Hound black",
+          "hex": "#151515"
+        },
+        {
+          "role": "secondary",
+          "label": "Hound red",
+          "hex": "#8e1418"
+        },
+        {
+          "role": "accent",
+          "label": "Marking white",
+          "hex": "#e8e8e4"
+        },
+        {
+          "role": "cockpit",
+          "label": "Canopy",
+          "hex": "#00aaff"
+        }
       ]
     },
     {
@@ -252,10 +810,26 @@
       "source": "Interpretation of the unit's published description (Star League olive drab, brown horse insignia, black mourning band), not checked against a plate",
       "notes": "The Light Horse never gave up the old Star League olive drab. Keep it matt and a little dusty, put the brown horse on the chest, and paint the black mourning band on an arm or shoulder.",
       "colours": [
-        { "role": "primary", "label": "SLDF olive drab", "hex": "#5b5b36" },
-        { "role": "secondary", "label": "Horse brown", "hex": "#6b4423" },
-        { "role": "accent", "label": "Mourning black", "hex": "#141414" },
-        { "role": "cockpit", "label": "Canopy", "hex": "#00cc44" }
+        {
+          "role": "primary",
+          "label": "SLDF olive drab",
+          "hex": "#5b5b36"
+        },
+        {
+          "role": "secondary",
+          "label": "Horse brown",
+          "hex": "#6b4423"
+        },
+        {
+          "role": "accent",
+          "label": "Mourning black",
+          "hex": "#141414"
+        },
+        {
+          "role": "cockpit",
+          "label": "Canopy",
+          "hex": "#00cc44"
+        }
       ]
     },
     {
@@ -269,10 +843,26 @@
       "source": "Generic field pattern, not a specific unit",
       "notes": "Three greys, hard-edged, no unit colour. The default for a merc company or a force you have not decided the allegiance of yet, and the fastest scheme on this page to paint.",
       "colours": [
-        { "role": "primary", "label": "Mid grey", "hex": "#6f7672" },
-        { "role": "secondary", "label": "Dark grey", "hex": "#3a3f41" },
-        { "role": "accent", "label": "Light grey", "hex": "#b9bdb6" },
-        { "role": "cockpit", "label": "Canopy", "hex": "#00aaff" }
+        {
+          "role": "primary",
+          "label": "Mid grey",
+          "hex": "#6f7672"
+        },
+        {
+          "role": "secondary",
+          "label": "Dark grey",
+          "hex": "#3a3f41"
+        },
+        {
+          "role": "accent",
+          "label": "Light grey",
+          "hex": "#b9bdb6"
+        },
+        {
+          "role": "cockpit",
+          "label": "Canopy",
+          "hex": "#00aaff"
+        }
       ]
     },
     {
@@ -286,10 +876,26 @@
       "source": "Generic field pattern, not a specific unit",
       "notes": "Sand over a darker tan with a brown break-up. Takes a heavy earth wash better than any other scheme here, which is what makes it look weathered with almost no effort.",
       "colours": [
-        { "role": "primary", "label": "Sand", "hex": "#c3a468" },
-        { "role": "secondary", "label": "Dark tan", "hex": "#8a5f33" },
-        { "role": "accent", "label": "Brown break-up", "hex": "#4b3226" },
-        { "role": "cockpit", "label": "Canopy", "hex": "#00aaff" }
+        {
+          "role": "primary",
+          "label": "Sand",
+          "hex": "#c3a468"
+        },
+        {
+          "role": "secondary",
+          "label": "Dark tan",
+          "hex": "#8a5f33"
+        },
+        {
+          "role": "accent",
+          "label": "Brown break-up",
+          "hex": "#4b3226"
+        },
+        {
+          "role": "cockpit",
+          "label": "Canopy",
+          "hex": "#00aaff"
+        }
       ]
     },
     {
@@ -303,10 +909,26 @@
       "source": "Generic field pattern, not a specific unit",
       "notes": "Olive base with a dark green and a brown. Keep the three patches roughly equal in tone or the pattern turns into stripes at arm's length.",
       "colours": [
-        { "role": "primary", "label": "Olive", "hex": "#5a6236" },
-        { "role": "secondary", "label": "Dark green", "hex": "#22392a" },
-        { "role": "accent", "label": "Earth brown", "hex": "#4b3226" },
-        { "role": "cockpit", "label": "Canopy", "hex": "#00cc44" }
+        {
+          "role": "primary",
+          "label": "Olive",
+          "hex": "#5a6236"
+        },
+        {
+          "role": "secondary",
+          "label": "Dark green",
+          "hex": "#22392a"
+        },
+        {
+          "role": "accent",
+          "label": "Earth brown",
+          "hex": "#4b3226"
+        },
+        {
+          "role": "cockpit",
+          "label": "Canopy",
+          "hex": "#00cc44"
+        }
       ]
     }
   ]

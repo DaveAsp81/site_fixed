@@ -72,6 +72,16 @@ are in `fonts/` (SIL Open Font License).
 last commit touching that page. It reads git, so commit page changes first,
 then run it and commit the sitemap.
 
+## Paint scheme pictures
+
+    python build-scripts/build_schemes.py       # pictures, tables and share card
+
+Builds the 'Mech pictures and paint tables in
+`articles/faction-color-schemes.html` from `assets/data/paint-schemes.json`,
+`paints.json` and `assets/images/schemes/warhammer-map.webp` (the artwork as
+shading plus colour areas, also recoloured live by the Paint Tool). Re-run it after changing any of those. `scheme_lib.py` repeats
+the paint matching in `assets/js/paint-tool.js`; change both together.
+
 ## Mech Finder data
 
     python build-scripts/build_finder_data.py   # assets/data/mech-finder.json
