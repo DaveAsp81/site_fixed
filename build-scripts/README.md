@@ -78,8 +78,8 @@ then run it and commit the sitemap.
 
 Builds the 'Mech pictures and paint tables in
 `articles/faction-color-schemes.html` from `assets/data/paint-schemes.json`,
-`paints.json` and `mech-preview.json` (the shapes, also drawn live by the
-Paint Tool). Re-run it after changing any of those. `scheme_lib.py` repeats
+`paints.json` and `assets/images/schemes/warhammer-map.webp` (the artwork as
+shading plus colour areas, also recoloured live by the Paint Tool). Re-run it after changing any of those. `scheme_lib.py` repeats
 the paint matching in `assets/js/paint-tool.js`; change both together.
 
 ## Mech Finder data

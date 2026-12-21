@@ -224,27 +224,55 @@
         return s;
     }
 
-    /* Preview 'Mech, drawn from assets/data/mech-preview.json. The faction
-       article's pictures are built from the same shapes. */
+    /* Preview Warhammer. warhammer-map.webp packs three pictures into one:
+       red is the shading and line work, green is which colour goes where
+       (index in ZONES times 40), blue is the outline. draw_mech() in
+       build-scripts/scheme_lib.py does the same sums for the article. */
+    var ZONES = [null, 'primary', 'secondary', 'accent', 'metal', 'cockpit'];
+
+    function loadMech() {
+        var img = new Image();
+        img.onload = function () {
+            var c = document.createElement('canvas');
+            c.width = img.naturalWidth;
+            c.height = img.naturalHeight;
+            var ctx = c.getContext('2d');
+            ctx.drawImage(img, 0, 0);
+            try {
+                DATA.mech = ctx.getImageData(0, 0, c.width, c.height);
+            } catch (e) { return; }
+            if (state.current) { renderPreview(state.current); }
+        };
+        img.src = '/assets/images/schemes/warhammer-map.webp';
+    }
+
     function renderPreview(s) {
         var host = document.getElementById('ps-preview');
-        if (!host || !DATA.mech) { return; }
-        var NS = 'http://www.w3.org/2000/svg';
-        var fills = { metal: DATA.mech.metal, dark: '#000000', light: '#ffffff' };
-        s.colours.forEach(function (c) { fills[c.role] = c.hex; });
-        var svg = document.createElementNS(NS, 'svg');
-        svg.setAttribute('viewBox', '0 0 ' + DATA.mech.size.join(' '));
-        svg.setAttribute('role', 'img');
-        svg.setAttribute('aria-label', s.unit + " colours on a 'Mech");
-        DATA.mech.shapes.forEach(function (shape) {
-            var p = document.createElementNS(NS, 'polygon');
-            p.setAttribute('points', shape.p.join(' '));
-            p.setAttribute('fill', fills[shape.f]);
-            if (shape.o) { p.setAttribute('fill-opacity', shape.o); }
-            svg.appendChild(p);
-        });
+        var map = DATA.mech;
+        host.hidden = !map;          // the page still works without the picture
+        if (!map) { return; }
+        var fills = { metal: [120, 126, 132] };
+        s.colours.forEach(function (c) { fills[c.role] = hexToRgb(c.hex); });
+        var canvas = document.createElement('canvas');
+        canvas.width = map.width;
+        canvas.height = map.height;
+        canvas.setAttribute('role', 'img');
+        canvas.setAttribute('aria-label', s.unit + ' colours on a Warhammer');
+        var ctx = canvas.getContext('2d');
+        var out = ctx.createImageData(map.width, map.height);
+        for (var i = 0; i < map.data.length; i += 4) {
+            var zone = ZONES[Math.round(map.data[i + 1] / 40)];
+            if (!zone) { continue; }
+            var x = map.data[i] / 255;
+            var light = zone === 'cockpit' ? Math.max(x, 0.55) : x;
+            for (var k = 0; k < 3; k += 1) {
+                out.data[i + k] = fills[zone][k] * light + 25.5 * x * x * x;
+            }
+            out.data[i + 3] = map.data[i + 2];
+        }
+        ctx.putImageData(out, 0, 0);
         host.innerHTML = '';
-        host.appendChild(svg);
+        host.appendChild(canvas);
     }
 
     /* ---------- generator ---------- */
@@ -580,6 +608,7 @@
     }
 
     function boot() {
+        loadMech();
         Promise.all([
             fetch('assets/data/paints.json').then(function (r) {
                 if (!r.ok) { throw new Error('paints.json ' + r.status); }
@@ -588,15 +617,10 @@
             fetch('assets/data/paint-schemes.json').then(function (r) {
                 if (!r.ok) { throw new Error('paint-schemes.json ' + r.status); }
                 return r.json();
-            }),
-            // Only the picture: the page still works without it.
-            fetch('assets/data/mech-preview.json').then(function (r) {
-                return r.ok ? r.json() : null;
-            }).catch(function () { return null; })
+            })
         ]).then(function (res) {
             DATA.paints = res[0];
             DATA.schemes = res[1];
-            DATA.mech = res[2];
 
             var sel = document.getElementById('ps-brand-select');
             sel.innerHTML = '';

@@ -190,10 +190,11 @@
         #ps-preview {
             background: linear-gradient(#7e8892, #3e454c);
             border-radius: 8px;
-            max-width: 420px;
+            max-width: 480px;
+            padding: 18px;
             margin: 0 0 14px;
         }
-        #ps-preview svg { display: block; width: 100%; height: auto; max-height: 420px; }
+        #ps-preview canvas { display: block; width: 100%; height: auto; }
 
         /* ── Colour rows ────────────────────────────────── */
         #ps-colours {
@@ -424,7 +425,7 @@
         <p id="ps-detail-notes"></p>
         <p id="ps-detail-source" class="ps-source"></p>
 
-        <div id="ps-preview"></div>
+        <div id="ps-preview" hidden></div>
         <p><button type="button" class="ps-filter" id="ps-again">Generate another scheme</button></p>
 
         <p class="ps-section-label">Colours and paint matches</p>

@@ -2,19 +2,21 @@
 
 Loads the scheme and paint data, matches colours to paints the same way
 assets/js/paint-tool.js does (nearest in CIELAB, same finish, neutrals only
-matched to neutrals), and draws the preview 'Mech with Pillow. If the matching
+matched to neutrals), and colours the preview Warhammer with Pillow. If the matching
 rules change in paint-tool.js, change them here too, or the article and the
 Paint Tool will name different pots.
 """
 import json
 import math
 
-from PIL import Image, ImageDraw
+from PIL import Image
 
 SCHEMES = json.load(open("assets/data/paint-schemes.json", encoding="utf-8"))["schemes"]
 BY_ID = {s["id"]: s for s in SCHEMES}
 PAINTS = json.load(open("assets/data/paints.json", encoding="utf-8"))
-MECH = json.load(open("assets/data/mech-preview.json", encoding="utf-8"))
+MAP = Image.open("assets/images/schemes/warhammer-map.webp").convert("RGB")
+ZONES = [None, "primary", "secondary", "accent", "metal", "cockpit"]
+METAL = (120, 126, 132)
 
 
 def rgb(hexcode):
@@ -50,18 +52,27 @@ def nearest(range_key, colour):
 
 
 def draw_mech(scheme, height):
-    """The preview 'Mech in a scheme's colours, on a transparent background."""
-    w, h = MECH["size"]
-    scale = height * 3 / h
+    """The preview Warhammer in a scheme's colours, on a transparent background.
+
+    MAP packs three pictures into one: red is the shading and line work, green
+    is which colour goes where (index in ZONES times 40), blue is the outline.
+    recolour() in paint-tool.js does the same sums.
+    """
+    shade, zones, alpha = MAP.split()
     colours = {c["role"]: rgb(c["hex"]) for c in scheme["colours"]}
-    colours.update(metal=rgb(MECH["metal"]), dark=(0, 0, 0), light=(255, 255, 255))
-    img = Image.new("RGBA", (round(w * scale), round(h * scale)), (0, 0, 0, 0))
-    for shape in MECH["shapes"]:
-        layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
-        fill = colours[shape["f"]] + (round(255 * shape.get("o", 1)),)
-        ImageDraw.Draw(layer).polygon([(x * scale, y * scale) for x, y in shape["p"]], fill=fill)
-        img.alpha_composite(layer)
-    return img.resize((round(w * height / h), height), Image.LANCZOS)
+    colours["metal"] = METAL
+    out = Image.new("RGB", MAP.size)
+    for i, zone in enumerate(ZONES):
+        if not zone:
+            continue
+        floor = 0.55 if zone == "cockpit" else 0
+        bands = []
+        for v in colours[zone]:
+            table = [min(255, round(v * max(x / 255, floor) + 25.5 * (x / 255) ** 3)) for x in range(256)]
+            bands.append(shade.point(table))
+        out.paste(Image.merge("RGB", bands), mask=zones.point([255 if x == i * 40 else 0 for x in range(256)]))
+    out.putalpha(alpha)
+    return out.resize((round(out.width * height / out.height), height), Image.LANCZOS)
 
 
 def plate(w, h, top=(126, 136, 146), bottom=(62, 69, 76)):
