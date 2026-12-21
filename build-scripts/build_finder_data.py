@@ -68,6 +68,10 @@ GUIDES = {
     "vindicator": "Vindicator", "nova": "Black Hawk",
     "phoenix-hawk": "Phoenix Hawk", "jenner": "Jenner",
     "executioner": "Gladiator", "adder": "Puma", "grendel": "Grendel",
+    "urbanmech": "UrbanMech", "hunchback": "Hunchback",
+    "king-crab": "King Crab", "stormcrow": "Ryoken",
+    "mad-cat-mk-ii": "Mad Cat Mk II", "uziel": "Uziel",
+    "hollander": "Hollander",
 }
 
 # What /articles/best-beginner-mechs says about each, keyed by DB chassis.

@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-T2794K8B9W"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-T2794K8B9W');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Every SRM Carrier variant ranked. Sixty missiles a turn for 816 Battle Value, how to get one volley off before it dies, and which version has a turret.">
+    <meta name="keywords" content="SRM Carrier BattleTech, SRM Carrier variants, missile carrier, Quikscell, BattleTech combat vehicles, cheap BattleTech tank, LRM Carrier">
+    <title>SRM Carrier: Every Variant Ranked | BattleTech HQ</title>
+    <link rel="canonical" href="https://battletechhq.com/srm-carrier">
+    <meta property="og:title" content="SRM Carrier: Every Variant Ranked and How to Use It">
+    <meta property="og:description" content="All 5 SRM Carrier variants ranked, and how to use the tank that can destroy almost any &#x27;Mech in one volley and will not survive the reply.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://battletechhq.com/srm-carrier">
+    <meta property="og:image" content="https://battletechhq.com/assets/images/og/srm-carrier.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:site_name" content="BattleTech HQ">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SRM Carrier: Every Variant Ranked and How to Use It">
+    <meta name="twitter:description" content="All 5 SRM Carrier variants ranked, and how to use the tank that can destroy almost any &#x27;Mech in one volley and will not survive the reply.">
+    <meta name="twitter:image" content="https://battletechhq.com/assets/images/og/srm-carrier.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+    <meta name="theme-color" content="#ff8c00">
+    <style>
+        .mech-hero {
+            background: linear-gradient(135deg, rgba(255,140,0,0.12), rgba(20,20,20,0.98));
+            border: 2px solid #ff8c00;
+            border-radius: 12px;
+            padding: 36px;
+            margin: 40px 0 30px;
+        }
+        .mech-hero h1 { color: #ff8c00; font-size: 2.2rem; margin: 0 0 6px; }
+        .mech-hero-grid {
+            display: flex;
+            gap: 34px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+        .mech-hero-grid .verdict-box { flex: 1; min-width: 300px; }
+        .mech-schematic {
+            flex: 0 0 240px;
+            margin: 0;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid #2a2a2a;
+            border-radius: 8px;
+            padding: 18px 18px 14px;
+        }
+        .mech-schematic img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+        }
+        .mech-schematic figcaption {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.74rem;
+            line-height: 1.5;
+            letter-spacing: 0.02em;
+            color: #777;
+            margin-top: 14px;
+            border-top: 1px solid #262626;
+            padding-top: 10px;
+        }
+        @media (max-width: 640px) {
+            .mech-schematic { flex: 0 0 100%; max-width: 260px; margin: 0 auto; }
+        }
+        .mech-hero .sub {
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #888;
+            font-size: 0.8rem;
+            margin-bottom: 22px;
+        }
+        .verdict-box {
+            background: rgba(0,0,0,0.35);
+            border-left: 3px solid #ff8c00;
+            padding: 20px 24px;
+            border-radius: 0 8px 8px 0;
+        }
+        .verdict-box p { color: #ddd; line-height: 1.75; margin: 0 0 12px; }
+        .verdict-box p:last-child { margin-bottom: 0; }
+
+        .breadcrumb {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #777;
+            margin: 24px 0 0;
+        }
+        .breadcrumb a { color: #ff8c00; text-decoration: none; }
+
+        .mech-body h2 {
+            color: #ff8c00;
+            font-size: 1.5rem;
+            margin: 48px 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #2a2a2a;
+        }
+        .mech-body h3 { color: #e8e8e8; font-size: 1.12rem; margin: 0; }
+        .mech-body p { color: #c8c8c8; line-height: 1.8; margin: 0 0 18px; max-width: 800px; }
+        .mech-body ul { color: #c8c8c8; line-height: 1.8; max-width: 800px; }
+        .mech-body li { margin-bottom: 8px; }
+
+        .heat-callout {
+            background: rgba(176,58,36,0.10);
+            border: 1px solid rgba(176,58,36,0.45);
+            border-radius: 10px;
+            padding: 24px 28px;
+            margin: 26px 0;
+        }
+        .heat-callout h3 { color: #e07a5f; margin-bottom: 14px; }
+        .heat-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.92rem; }
+        .heat-table th {
+            text-align: left;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            color: #999;
+            padding: 8px 10px;
+            border-bottom: 1px solid #333;
+        }
+        .heat-table td { padding: 8px 10px; border-bottom: 1px solid #222; color: #ccc; }
+        .heat-table td.bad { color: #e07a5f; font-weight: 600; }
+
+        .vcard {
+            background: rgba(20,20,20,0.98);
+            border: 1px solid #2a2a2a;
+            border-left: 3px solid #ff8c00;
+            border-radius: 8px;
+            padding: 22px 24px;
+            margin-bottom: 18px;
+        }
+        .vcard-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 8px; }
+        .vstats {
+            font-family: 'Courier New', monospace;
+            font-size: 0.82rem;
+            color: #8a8a8a;
+            line-height: 1.7;
+            margin: 0 0 12px;
+        }
+        .vcard p:last-child { margin-bottom: 0; }
+
+        .tier {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 3px 11px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+        .tier-pick { background: rgba(90,160,90,0.18); border: 1px solid rgba(90,160,90,0.5); color: #7fbf7f; }
+        .tier-solid { background: rgba(255,140,0,0.15); border: 1px solid rgba(255,140,0,0.45); color: #ff8c00; }
+        .tier-situational { background: rgba(140,140,140,0.15); border: 1px solid rgba(140,140,140,0.4); color: #aaa; }
+        .tier-trap { background: rgba(176,58,36,0.18); border: 1px solid rgba(176,58,36,0.5); color: #e07a5f; }
+
+        .rubric {
+            background: rgba(20,20,20,0.98);
+            border: 1px solid #2a2a2a;
+            border-radius: 8px;
+            padding: 8px 24px;
+            margin: 20px 0 14px;
+        }
+        .rubric-row {
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+            padding: 16px 0;
+            border-bottom: 1px solid #1e1e1e;
+        }
+        .rubric-row:last-child { border-bottom: none; }
+        .rubric-row .tier { flex: 0 0 96px; text-align: center; margin-top: 3px; }
+        .rubric-row p { margin: 0; color: #bbb; font-size: 0.94rem; line-height: 1.65; }
+        .rubric-note {
+            font-size: 0.87rem !important;
+            color: #888 !important;
+            line-height: 1.7 !important;
+            border-left: 2px solid #333;
+            padding-left: 16px;
+        }
+
+        .table-wrap { overflow-x: auto; margin: 22px 0 10px; }        .vtable { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 900px; }
+        .vtable th {
+            text-align: left;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            font-size: 0.72rem;
+            color: #999;
+            padding: 10px;
+            border-bottom: 1px solid #333;
+            position: sticky;
+            top: 0;
+            background: #0e0e0e;
+        }
+        .vtable td { padding: 9px 10px; border-bottom: 1px solid #1e1e1e; color: #bbb; vertical-align: top; }
+        .vtable tr.era-row th {
+            color: #ff8c00;
+            background: rgba(255,140,0,0.07);
+            font-size: 0.75rem;
+            position: static;
+        }
+        .vtable td.vname { color: #e8e8e8; font-weight: 600; white-space: nowrap; }
+        .vtable td.wpn { color: #999; font-size: 0.82rem; }
+        .vtable td.num { font-family: 'Courier New', monospace; white-space: nowrap; }
+        .beaten {
+            display: block;
+            margin-top: 6px;
+            font-size: 0.72rem;
+            color: #8a6a5f;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 0.03em;
+            white-space: nowrap;
+        }
+
+        .fam {
+            background: rgba(20,20,20,0.98);
+            border: 1px solid #2a2a2a;
+            border-top: 3px solid #3d7ea6;
+            border-radius: 8px;
+            padding: 20px 22px;
+        }
+        .fam-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin: 22px 0; }
+
+        .tool-cta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin: 30px 0 10px;
+        }
+        .tool-cta a {
+            display: block;
+            background: rgba(20,20,20,0.98);
+            border: 1px solid #2a2a2a;
+            border-left: 3px solid #ff8c00;
+            border-radius: 8px;
+            padding: 22px 24px;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .tool-cta a:hover { border-color: #ff8c00; background: rgba(255,140,0,0.06); }
+        .tool-cta strong { color: #ff8c00; display: block; margin-bottom: 6px; font-size: 1.05rem; }
+        .tool-cta span { color: #999; font-size: 0.9rem; line-height: 1.6; }
+
+        .faq h3 { color: #ff8c00; font-size: 1.05rem; margin: 26px 0 8px; }
+
+        .srcnote {
+            font-size: 0.82rem;
+            color: #777;
+            border-top: 1px solid #2a2a2a;
+            padding-top: 18px;
+            margin-top: 44px;
+            line-height: 1.7;
+            max-width: 800px;
+        }
+        .mech-plate {
+            margin: 28px 0;
+            padding: 0;
+            background: #0d0d0d;
+            border: 1px solid #2a2a2a;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .mech-plate img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+        }
+        .mech-plate figcaption {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.76rem;
+            line-height: 1.6;
+            color: #777;
+            padding: 12px 18px 14px;
+            border-top: 1px solid #262626;
+        }
+        .voice-note {
+            background: rgba(61,126,166,0.08);
+            border-left: 3px solid #3d7ea6;
+            border-radius: 0 8px 8px 0;
+            padding: 14px 20px;
+            margin: 26px 0 0;
+            color: #9db4c4;
+            font-size: 0.92rem;
+            line-height: 1.7;
+            max-width: 820px;
+        }
+        .voice-note strong { color: #bcd4e4; }
+    </style>
+    <link rel="manifest" href="/site.webmanifest">
+    <script defer src="/assets/js/site.js"></script>
+    <script type="application/ld+json" data-sd="site">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://battletechhq.com/srm-carrier#article","headline":"SRM Carrier: Every Variant Ranked","description":"Every SRM Carrier variant ranked. Sixty missiles a turn for 816 Battle Value, how to get one volley off before it dies, and which version has a turret.","image":"https://battletechhq.com/assets/images/og/srm-carrier.jpg","url":"https://battletechhq.com/srm-carrier","mainEntityOfPage":"https://battletechhq.com/srm-carrier","author":{"@id":"https://battletechhq.com/about#david-white"},"publisher":{"@id":"https://battletechhq.com/#organization"},"isPartOf":{"@id":"https://battletechhq.com/#website"},"inLanguage":"en","breadcrumb":{"@id":"https://battletechhq.com/srm-carrier#breadcrumb"},"articleSection":"Vehicle Guides"},{"@type":"BreadcrumbList","@id":"https://battletechhq.com/srm-carrier#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://battletechhq.com/"},{"@type":"ListItem","position":2,"name":"Vehicles","item":"https://battletechhq.com/mechs#vehicles"},{"@type":"ListItem","position":3,"name":"SRM Carrier","item":"https://battletechhq.com/srm-carrier"}]},{"@type":"Person","@id":"https://battletechhq.com/about#david-white","name":"David White","url":"https://battletechhq.com/about","sameAs":["https://www.youtube.com/@DaveAsp81","https://www.reddit.com/user/daveasp1981"]},{"@type":"Organization","@id":"https://battletechhq.com/#organization","name":"BattleTech HQ","url":"https://battletechhq.com/","logo":{"@type":"ImageObject","url":"https://battletechhq.com/assets/images/icon-512.png","width":512,"height":512},"sameAs":["https://www.youtube.com/@DaveAsp81"]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+    <header>
+    <div class="header-content">
+        <a href="/" class="logo">BattleTech HQ</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+            <span aria-hidden="true">&#9776;</span> Menu
+        </button>
+        <nav id="site-nav" aria-label="Main">
+            <ul>
+                <li><a href="/lance-builder">Lance Builder</a></li>
+                <li><a href="/tools">Tools</a></li>
+                <li><a href="/mechs" aria-current="page">Mech Guides</a></li>
+                <li><a href="/guides">Articles</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a class="nav-search" href="/search"><span aria-hidden="true">&#9906;</span> Search</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+<main id="main">
+
+    <div class="container">
+        <p class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/mechs#vehicles">Vehicles</a> &rsaquo; SRM Carrier</p>
+        <div class="mech-hero vehicle-hero">
+            <h1>SRM Carrier</h1>
+            <p class="sub">60 tons &middot; Tracked &middot; Inner Sphere &middot; 5 variants &middot; 2470 to 3106</p>
+            <div class="mech-hero-grid">
+            <figure class="mech-schematic">
+                <picture>
+                    <source srcset="assets/images/srm-carrier-schematic.webp" type="image/webp">
+                    <img src="assets/images/srm-carrier-schematic.png"
+                         alt="Illustration of an SRM Carrier, a tracked vehicle with a large block of missile tubes on top"
+                         width="309" height="207" loading="eager" decoding="async">
+                </picture>
+                <figcaption>Ten SRM 6 launchers on a hull that was never meant to be shot at.</figcaption>
+            </figure>
+            <div class="verdict-box">
+                <p>Ten SRM 6 launchers. Sixty missiles. One turn.</p>
+                <p>If every missile hits, that is 120 points of damage. They will not all hit. Even an ordinary volley that connects is around eighty, spread all over the target, and there are not many 'Mechs that enjoy that. It reads 6/6/0 on the Alpha Strike card, which is assault 'Mech damage for 26 Point Value.</p>
+                <p><strong>Then they shoot back.</strong> Armour 2. On a sixty-ton vehicle. The Technical Readouts measure the survival time of a missile carrier in direct combat in seconds, and that is not a figure of speech.</p>
+                <p>The modern carrier goes back to a Quik Products design from the Age of War. That company became Quikscell, and for centuries everybody copied it, mostly badly, which takes some doing when Quikscell is the standard you are failing to meet. After the Fourth Succession War Quikscell took the copyists to court, put a good many of them out of business, and ended up with most of the market.</p>
+                <p><strong>What it is.</strong> Sixty tons on tracks, a 180-rated combustion engine, a crew of four, cruising at three hexes and running at five. 5 variants rated here, from 2470 to 3106.</p>
+            </div>
+            </div>
+        </div>
+
+        <div class="mech-body">
+
+            <h2>Why it earns its tonnage</h2>
+            <p>816 Battle Value. There is nothing else in the Succession Wars that threatens this much damage for the price. It does not have to survive. If it takes a heavy 'Mech with it, or makes one spend the game walking the long way round, it has paid for itself.</p>
+            <p>Ammunition is not the limit people expect. Four tons is sixty shots, or six full volleys. Very few SRM Carriers live to fire the third.</p>
+            <p><strong>What never changed.</strong> 6/6/0 on the card and structure 3, on all five.</p>
+
+            <h2>One arc, one chance</h2>
+            <p>The launchers point forward and the hull has to turn to aim them. Only the last version, built by Joint Equipment Systems for the Rasalhague Dominion, puts the whole battery in a turret.</p>
+            <p>Quikscell's own upgrades were mixed. The 3054 model gave up a launcher and a ton of ammunition for a Narc beacon and was never popular, because a carrier is too slow to use a Narc well. The C3 model that followed swapped the beacon for a C3 slave and ECM. The Word of Blake got the most out of the hull, with a light fusion engine, C3i and Streak SRM 4s.</p>
+
+            <div class="heat-callout vehicle-callout">
+                <h3>What changes when it is a tank</h3>
+                <p>No heat. A vehicle never builds heat, so it fires everything that reaches, every turn.</p>
+                <p>Motive damage. Hits can damage the drive system, costing movement or leaving the vehicle immobile. Tracked vehicles like this one are the least likely to suffer it.</p>
+                <p>Crew, not pilot. Critical hits can stun the crew, jam the turret or knock out weapons.</p>
+                <p>The full picture, with how to field tanks next to 'Mechs and Battle Armor, is in <a href="/articles/combined-arms-guide" style="color:#ff8c00;">our combined arms guide</a>.</p>
+            </div>
+
+            <h2>How these are rated</h2>
+            <p>Every verdict below is against <strong>other SRM Carrier configurations</strong>, almost always within the same era. Vehicles use the same rating scale as our 'Mech guides, with one addition: because tank variants often change speed, a variant only counts as beaten if the cheaper one is at least as fast.</p>
+
+            <div class="rubric">
+                <div class="rubric-row"><span class="tier tier-pick">Worth it</span><p>Nothing in its era does the chassis's job better for the money.</p></div>
+                <div class="rubric-row"><span class="tier tier-solid">Solid</span><p>Does the job competently. Another variant does it better or cheaper, but there is no reason to avoid this one.</p></div>
+                <div class="rubric-row"><span class="tier tier-situational">Situational</span><p>Only earns its Battle Value if you specifically need what it carries. C3, artillery, anti-infantry weapons, experimental kit.</p></div>
+                <div class="rubric-row"><span class="tier tier-trap">Trap</span><p>Another variant in the same era, at no more than 3 percent above its Battle Value, matches or beats it on every Alpha Strike damage band, on armour, on structure and on movement, and carries every special ability it has.</p></div>
+            </div>
+            <p class="rubric-note">Only the Trap tier is calculated, from the variant data rather than by me. The other three are my opinion. None of the 5 SRM Carrier variants fail the Trap test. <a href="/rating-scale" style="color:#ff8c00;">The full rating scale is here</a>.</p>
+
+            <h2>The variants worth arguing about</h2>
+            <p>All 5 are in the table further down. These are the ones that change how you think about the chassis.</p>
+
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>SRM Carrier: the original</h3>
+    <span class="tier tier-pick">Worth it</span>
+  </div>
+  <p class="vstats">60 tons &middot; BV 816 &middot; PV 26 &middot; Ambusher &middot; 2470<br>
+  Cruise 3 / Flank 5 &middot; Tracked &middot; AS 6/6/0, armour 2, structure 3<br>
+  10x SRM 6</p>
+  <p>Ten SRM 6s and four tons of ammunition for 816 Battle Value. Nothing else in the Succession Wars hits this hard for this little. Treat it as one very large shot.</p>
+</div>
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>SRM Carrier (3054 Upgrade): the one with the beacon</h3>
+    <span class="tier tier-solid">Solid</span>
+  </div>
+  <p class="vstats">60 tons &middot; BV 794 &middot; PV 27 &middot; Ambusher &middot; 3054<br>
+  Cruise 3 / Flank 5 &middot; Tracked &middot; AS 6/6/0, armour 2, structure 3<br>
+  9x SRM 6, Narc beacon</p>
+  <p>Slightly cheaper at 794 Battle Value, with ferro-fibrous armour. The damage on the card is the same. The Narc is hard to use well at this speed, though your LRM carriers will thank you if it lands.</p>
+</div>
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>SRM Carrier (WoB): the Word of Blake one</h3>
+    <span class="tier tier-solid">Solid</span>
+  </div>
+  <p class="vstats">60 tons &middot; BV 958 &middot; PV 33 &middot; Ambusher &middot; 3069<br>
+  Cruise 4 / Flank 6 &middot; Tracked &middot; AS 6/6/0, armour 2, structure 3<br>
+  Streak SRM 4s, C3i, TAG, Guardian ECM</p>
+  <p>A light fusion engine makes it a hex faster, and Streaks only fire when they are going to hit. Expensive at 958, and strongest as part of a network.</p>
+</div>
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>SRM Carrier C: the one with a turret</h3>
+    <span class="tier tier-pick">Worth it</span>
+  </div>
+  <p class="vstats">60 tons &middot; BV 1098 &middot; PV 30 &middot; Ambusher &middot; 3106<br>
+  Cruise 4 / Flank 6 &middot; Tracked &middot; AS 6/6/0, armour 4, structure 3<br>
+  10x SRM 6 in a turret</p>
+  <p>The same ten launchers in a full turret, a bigger engine and armour 4 on the card, for 1098 Battle Value. It fixes nearly everything that was wrong with the original. The best SRM Carrier.</p>
+</div>
+
+            <h2>On the table</h2>
+            <p><strong>Crewing one.</strong> Hide it. Put it behind a building or a ridge within a few hexes of somewhere the enemy must go, and keep it out of sight until they get there. Fire everything at one target. Do not split the volley and do not wait for a better shot, because this is it. Infernos are a good second load if your group uses them. Put it down as late as you can during deployment, so that nobody plans around it.</p>
+            <p><strong>Opposing one.</strong> Shoot it first, from outside nine hexes. SRMs reach no further than that, and armour 2 will not stand up to an LRM volley. If it is already close, get out of its front arc, since only the turreted version can follow you. And if you see one parked behind a building doing nothing, do not walk past the building.</p>
+
+            <h2>Against OpFor Command</h2>
+            <p>Our <a href="/opfor-command" style="color:#ff8c00;">AI opponent</a> fields vehicles too, and drives them by their Master Unit List role. The 5 SRM Carrier variants split into 5 Ambushers. OpFor plays vehicles without heat and reminds you of motive damage on every order, so a SRM Carrier in the opposing force behaves like a tank, not a slow &#39;Mech.</p>
+
+            <h2>All 5 variants</h2>
+            <p>Damage figures are the Alpha Strike short, medium and long values. BV is Battle Value 2.0. Movement is cruise and flank in Classic BattleTech hexes.</p>
+
+            <div class="table-wrap">
+                <table class="vtable">
+                    <thead>
+                        <tr><th>Variant</th><th>Intro</th><th>BV</th><th>PV</th><th>Role</th><th>Move</th><th>S/M/L</th><th>Arm/Str</th><th>Specials</th><th>Verdict</th></tr>
+                    </thead>
+                    <tbody>
+<tr class="era-row"><th colspan="10">Star League</th></tr>
+<tr><td class="vname">Standard</td><td>2470</td><td>816</td><td>26</td><td>Ambusher</td><td class="num">3/5</td><td class="num">6/6/0</td><td class="num">2/3</td><td class="wpn">EE, SRCH, SRM6/6</td><td><span class="tier tier-pick">Worth it</span></td></tr>
+<tr class="era-row"><th colspan="10">Clan Invasion</th></tr>
+<tr><td class="vname">(3054 Upgrade)</td><td>3054</td><td>794</td><td>27</td><td>Ambusher</td><td class="num">3/5</td><td class="num">6/6/0</td><td class="num">2/3</td><td class="wpn">EE, SNARC, SRCH, SRM5/5</td><td><span class="tier tier-solid">Solid</span></td></tr>
+<tr class="era-row"><th colspan="10">Civil War</th></tr>
+<tr><td class="vname">(C3)</td><td>3065</td><td>903</td><td>32</td><td>Ambusher</td><td class="num">3/5</td><td class="num">6/6/0</td><td class="num">3/3</td><td class="wpn">C3S, ECM, EE, MHQ1, SRCH, SRM5/5</td><td><span class="tier tier-situational">Situational</span></td></tr>
+<tr class="era-row"><th colspan="10">Jihad</th></tr>
+<tr><td class="vname">(WoB)</td><td>3069</td><td>958</td><td>33</td><td>Ambusher</td><td class="num">4/6</td><td class="num">6/6/0</td><td class="num">2/3</td><td class="wpn">C3I, ECM, MHQ2, SRCH, TAG, TUR(6/6/-, TAG)</td><td><span class="tier tier-solid">Solid</span></td></tr>
+<tr class="era-row"><th colspan="10">Late Republic</th></tr>
+<tr><td class="vname">C</td><td>3106</td><td>1098</td><td>30</td><td>Ambusher</td><td class="num">4/6</td><td class="num">6/6/0</td><td class="num">4/3</td><td class="wpn">CASE, CR, EE, SRCH, SRM6/6, TUR(6/6/-, SRM6/6)</td><td><span class="tier tier-pick">Worth it</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Other vehicles doing a similar job</h2>
+
+            <div class="fam-grid">
+<div class="fam">
+  <h3>LRM Carrier</h3>
+  <p class="vstats">60 tons &middot; Inner Sphere &middot; 4 variants &middot; BV 798 to 1266</p>
+  <p>The same hull with LRM 20s. It can stay behind a hill all game, which is a much healthier life.</p>
+</div>
+<div class="fam">
+  <h3>Light SRM Carrier</h3>
+  <p class="vstats">40 tons &middot; Inner Sphere &middot; 1 variants &middot; BV 578 to 578</p>
+  <p>The Taurian version, on wheels, with half the launchers and better armour for its size.</p>
+</div>
+<div class="fam">
+  <h3><a href="/demolisher" style="color:#e8e8e8;">Demolisher Heavy Tank</a></h3>
+  <p class="vstats">80 tons &middot; Inner Sphere &middot; 9 variants &middot; BV 891 to 1585</p>
+  <p>Two AC/20s in a turret and enough armour to use them more than once.</p>
+</div>
+</div>
+
+            <p>More vehicle guides: <a href="/savannah-master" style="color:#ff8c00;">Savannah Master</a>, <a href="/hetzer" style="color:#ff8c00;">Hetzer</a>.</p>
+
+, <a href="/demolisher" style="color:#ff8c00;">Demolisher</a>, <a href="/manticore" style="color:#ff8c00;">Manticore</a>, <a href="/schrek" style="color:#ff8c00;">Schrek PPC Carrier</a>, <a href="/bulldog" style="color:#ff8c00;">Bulldog</a>, <a href="/pegasus" style="color:#ff8c00;">Pegasus</a>            <h2>Take it to the table</h2>
+
+            <div class="tool-cta">
+                <a href="/lance-builder">
+                    <strong>&#9881; Build a force around it</strong>
+                    <span>Switch on combat vehicles in the Lance Builder, track BV and tonnage live, and print the roster.</span>
+                </a>
+                <a href="/game-tracker">
+                    <strong>&#9876; Track it in a game</strong>
+                    <span>The Game Tracker handles vehicle armour, structure and motive damage alongside your &#39;Mechs.</span>
+                </a>
+            </div>
+
+            <h2>Common questions</h2>
+
+            <div class="faq">
+                <h3>How much damage does an SRM Carrier do?</h3>
+                <p>Ten SRM 6 launchers fire 60 missiles for a maximum of 120 damage at up to nine hexes. An average volley where every launcher hits does about 80. In Alpha Strike it does 6 at short and medium range.</p>
+
+                <h3>What is the best SRM Carrier variant?</h3>
+                <p>The original for value in any Succession Wars game. The C, from 3106, is the best overall because it has a turret and better armour.</p>
+
+                <h3>How do you beat an SRM Carrier?</h3>
+                <p>Stay more than nine hexes away and shoot it. It has very little armour. If you must get close, approach from the side, because all but one version can only fire forward.</p>
+
+                <h3>SRM Carrier or LRM Carrier?</h3>
+                <p>The LRM Carrier is easier to use and usually lives longer, because it can fire indirectly from behind cover. The SRM Carrier does more damage, once.</p>
+
+            </div>
+
+            <p class="srcnote">Stats on this page are generated from our vehicle database, which follows the Master Unit List for Battle Value, Point Value, introduction dates and Alpha Strike values. Weapon loadouts and history are from the Technical Readouts as summarised on <a href="https://www.sarna.net" target="_blank" rel="noopener" style="color:#ff8c00;">Sarna.net</a>. If you spot something wrong, <a href="mailto:DaveAsp81@gmail.com" style="color:#ff8c00;">tell me</a> and I will fix it.</p>
+
+        </div>
+    </div>
+
+    </main>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4>BattleTech HQ</h4>
+            <p>Guides, tools and opinions for the modern MechWarrior, from the
+            <a href="https://www.youtube.com/@DaveAsp81" target="_blank" rel="noopener" style="color:#ff8c00;">BattleTech Down Under</a>
+            YouTube channel. Something wrong or missing?
+            <a href="mailto:DaveAsp81@gmail.com" style="color:#ff8c00;">Tell me</a>.</p>
+            <p style="margin-top:14px;"><a class="bmc-button" href="https://buymeacoffee.com/daveasp" target="_blank" rel="noopener">&#9749; Buy me a coffee</a></p>
+        </div>
+        <div class="footer-section">
+            <h4>Tools</h4>
+            <ul>
+                <li><a href="/lance-builder">Lance Builder</a></li>
+                <li><a href="/game-tracker">Game Tracker</a></li>
+                <li><a href="/dice-roller">Dice Roller</a></li>
+                <li><a href="/opfor-command">OpFor Command</a></li>
+                <li><a href="/campaign">Campaign Tracker</a></li>
+                <li><a href="/scenario-generator">Scenario Generator</a></li>
+                <li><a href="/paint-tool">Paint Tool</a></li>
+                <li><a href="/compare">Mech Compare</a></li>
+                <li><a href="/mech-finder">Mech Finder</a></li>
+                <li><a href="/tools">All tools &rarr;</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h4>Reading</h4>
+            <ul>
+                <li><a href="/articles/battletech-beginner-guide">Start here</a></li>
+                <li><a href="/cheat-sheets">Rules cheat sheets</a></li>
+                <li><a href="/mechs">Mech Guides</a></li>
+                <li><a href="/units">Famous units</a></li>
+                <li><a href="/stockists">Where to buy</a></li>
+                <li><a href="/guides">All guides &amp; articles</a></li>
+                <li><a href="/rating-scale">How guides are rated</a></li>
+                <li><a href="/search">Search the site</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h4>Elsewhere</h4>
+            <ul>
+                <li><a href="https://www.sarna.net" target="_blank" rel="noopener">Sarna.net &mdash; BattleTech Wiki</a></li>
+                <li><a href="https://www.masterunitlist.info" target="_blank" rel="noopener">Master Unit List</a></li>
+                <li><a href="https://megamek.org" target="_blank" rel="noopener">MegaMek &mdash; free digital BT</a></li>
+                <li><a href="https://store.catalystgamelabs.com" target="_blank" rel="noopener">Catalyst Game Labs</a></li>
+                <li><a href="https://battletech.com" target="_blank" rel="noopener">Official BattleTech</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p><a href="/about">About</a> &middot; <a href="/contact">Contact</a> &middot;
+           <a href="/privacy">Privacy</a> &middot;
+           <a href="/affiliate-disclosure">Affiliate disclosure</a> &middot;
+           <a href="/image-credits">Image credits</a></p>
+        <p>&copy; 2026 BattleTech HQ. Unofficial fansite. BattleTech is a registered trademark of Topps Company, Inc.</p>
+        <p class="affiliate-note">As an Amazon Associate I earn from qualifying purchases.</p>
+    </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much damage does an SRM Carrier do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ten SRM 6 launchers fire 60 missiles for a maximum of 120 damage at up to nine hexes. An average volley where every launcher hits does about 80. In Alpha Strike it does 6 at short and medium range."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the best SRM Carrier variant?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The original for value in any Succession Wars game. The C, from 3106, is the best overall because it has a turret and better armour."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you beat an SRM Carrier?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Stay more than nine hexes away and shoot it. It has very little armour. If you must get close, approach from the side, because all but one version can only fire forward."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "SRM Carrier or LRM Carrier?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The LRM Carrier is easier to use and usually lives longer, because it can fire indirectly from behind cover. The SRM Carrier does more damage, once."
+      }
+    }
+  ]
+}
+</script>
+
+<script>
+/* Click tracking. Answers the question the pageview count cannot: does a
+   reader of this page go on to use a tool? Fails silently if gtag is absent
+   or blocked, and never interferes with the navigation itself. */
+(function () {
+    var CHASSIS = 'srm-carrier';
+    var TOOLS = {
+        'lance-builder': 'lance-builder',
+        'opfor-command': 'opfor-command',
+        'game-tracker': 'game-tracker',
+        'campaign': 'campaign-tracker',
+        'paint-tool': 'paint-tool'
+    };
+
+    /* The site serves clean URLs (/opfor-command) but pages may also link
+       with an extension (opfor-command.html). Reduce both to the slug so the
+       lookup works either way, and tolerate a trailing slash. */
+    function slug(href) {
+        var path = href.split('?')[0].split('#')[0];
+        if (path.charAt(path.length - 1) === '/') {
+            path = path.slice(0, -1);
+        }
+        var last = path.split('/').pop().toLowerCase();
+        if (last.slice(-5) === '.html') {
+            last = last.slice(0, -5);
+        }
+        return last;
+    }
+
+    function send(name, params) {
+        if (typeof gtag !== 'function') return;
+        try { gtag('event', name, params); } catch (err) { /* never block */ }
+    }
+
+    function strip(host) {
+        host = (host || '').toLowerCase();
+        return host.indexOf('www.') === 0 ? host.slice(4) : host;
+    }
+
+    document.addEventListener('click', function (ev) {
+        var el = ev.target;
+        if (!el || typeof el.closest !== 'function') return;
+        var a = el.closest('a');
+        if (!a) return;
+
+        var href = a.getAttribute('href') || '';
+        if (!href || href.charAt(0) === '#') return;
+
+        var file = slug(href);
+        if (TOOLS[file]) {
+            send('tool_handoff', {
+                tool: TOOLS[file],
+                chassis: CHASSIS,
+                placement: a.closest('.tool-cta') ? 'cta' : 'inline'
+            });
+            return;
+        }
+
+        var lower = href.toLowerCase();
+        if (lower.indexOf('http://') === 0 || lower.indexOf('https://') === 0) {
+            var host = '';
+            try { host = new URL(href, window.location.href).hostname; }
+            catch (err) { host = 'unknown'; }
+            host = strip(host);
+            if (host && host !== strip(window.location.hostname)) {
+                send('outbound_click', { destination: host, chassis: CHASSIS });
+            }
+            return;
+        }
+
+        if (href.indexOf('mailto:') === 0) {
+            send('feedback_click', { chassis: CHASSIS });
+        }
+    }, true);
+})();
+</script>
+
+</body>
+</html>

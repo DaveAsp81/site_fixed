@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-T2794K8B9W"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-T2794K8B9W');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Every UrbanMech variant ranked. The slowest light &#x27;Mech ever built, why the Urbie works anyway, which refit to field and how to play one in a city.">
+    <meta name="keywords" content="UrbanMech BattleTech, Urbie, best UrbanMech variant, UM-R60, UM-R60L, UM-R93, Orguss Industries, UrbanMech Lance, BattleTech light mech">
+    <title>UrbanMech: Every Variant Ranked | BattleTech HQ</title>
+    <link rel="canonical" href="https://battletechhq.com/urbanmech">
+    <meta property="og:title" content="UrbanMech: Every Variant Ranked">
+    <meta property="og:description" content="All 11 UrbanMech variants ranked, from the UM-R60 to the UM-R27, and why the slowest light &#x27;Mech in BattleTech is worth its Battle Value.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://battletechhq.com/urbanmech">
+    <meta property="og:image" content="https://battletechhq.com/assets/images/og/urbanmech.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:site_name" content="BattleTech HQ">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="UrbanMech: Every Variant Ranked">
+    <meta name="twitter:description" content="All 11 UrbanMech variants ranked, from the UM-R60 to the UM-R27, and why the slowest light &#x27;Mech in BattleTech is worth its Battle Value.">
+    <meta name="twitter:image" content="https://battletechhq.com/assets/images/og/urbanmech.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+    <meta name="theme-color" content="#ff8c00">
+    <style>
+        .mech-hero {
+            background: linear-gradient(135deg, rgba(255,140,0,0.12), rgba(20,20,20,0.98));
+            border: 2px solid #ff8c00;
+            border-radius: 12px;
+            padding: 36px;
+            margin: 40px 0 30px;
+        }
+        .mech-hero h1 { color: #ff8c00; font-size: 2.2rem; margin: 0 0 6px; }
+        .mech-hero-grid {
+            display: flex;
+            gap: 34px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+        .mech-hero-grid .verdict-box { flex: 1; min-width: 300px; }
+        .mech-schematic {
+            flex: 0 0 240px;
+            margin: 0;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid #2a2a2a;
+            border-radius: 8px;
+            padding: 18px 18px 14px;
+        }
+        .mech-schematic img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+        }
+        .mech-schematic figcaption {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.74rem;
+            line-height: 1.5;
+            letter-spacing: 0.02em;
+            color: #777;
+            margin-top: 14px;
+            border-top: 1px solid #262626;
+            padding-top: 10px;
+        }
+        @media (max-width: 640px) {
+            .mech-schematic { flex: 0 0 100%; max-width: 260px; margin: 0 auto; }
+        }
+        .mech-hero .sub {
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #888;
+            font-size: 0.8rem;
+            margin-bottom: 22px;
+        }
+        .verdict-box {
+            background: rgba(0,0,0,0.35);
+            border-left: 3px solid #ff8c00;
+            padding: 20px 24px;
+            border-radius: 0 8px 8px 0;
+        }
+        .verdict-box p { color: #ddd; line-height: 1.75; margin: 0 0 12px; }
+        .verdict-box p:last-child { margin-bottom: 0; }
+
+        .breadcrumb {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #777;
+            margin: 24px 0 0;
+        }
+        .breadcrumb a { color: #ff8c00; text-decoration: none; }
+
+        .mech-body h2 {
+            color: #ff8c00;
+            font-size: 1.5rem;
+            margin: 48px 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #2a2a2a;
+        }
+        .mech-body h3 { color: #e8e8e8; font-size: 1.12rem; margin: 0; }
+        .mech-body p { color: #c8c8c8; line-height: 1.8; margin: 0 0 18px; max-width: 800px; }
+        .mech-body ul { color: #c8c8c8; line-height: 1.8; max-width: 800px; }
+        .mech-body li { margin-bottom: 8px; }
+
+        .heat-callout {
+            background: rgba(176,58,36,0.10);
+            border: 1px solid rgba(176,58,36,0.45);
+            border-radius: 10px;
+            padding: 24px 28px;
+            margin: 26px 0;
+        }
+        .heat-callout h3 { color: #e07a5f; margin-bottom: 14px; }
+        .heat-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.92rem; }
+        .heat-table th {
+            text-align: left;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            color: #999;
+            padding: 8px 10px;
+            border-bottom: 1px solid #333;
+        }
+        .heat-table td { padding: 8px 10px; border-bottom: 1px solid #222; color: #ccc; }
+        .heat-table td.bad { color: #e07a5f; font-weight: 600; }
+
+        .vcard {
+            background: rgba(20,20,20,0.98);
+            border: 1px solid #2a2a2a;
+            border-left: 3px solid #ff8c00;
+            border-radius: 8px;
+            padding: 22px 24px;
+            margin-bottom: 18px;
+        }
+        .vcard-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 8px; }
+        .vstats {
+            font-family: 'Courier New', monospace;
+            font-size: 0.82rem;
+            color: #8a8a8a;
+            line-height: 1.7;
+            margin: 0 0 12px;
+        }
+        .vcard p:last-child { margin-bottom: 0; }
+
+        .tier {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 3px 11px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+        .tier-pick { background: rgba(90,160,90,0.18); border: 1px solid rgba(90,160,90,0.5); color: #7fbf7f; }
+        .tier-solid { background: rgba(255,140,0,0.15); border: 1px solid rgba(255,140,0,0.45); color: #ff8c00; }
+        .tier-situational { background: rgba(140,140,140,0.15); border: 1px solid rgba(140,140,140,0.4); color: #aaa; }
+        .tier-trap { background: rgba(176,58,36,0.18); border: 1px solid rgba(176,58,36,0.5); color: #e07a5f; }
+
+        .rubric {
+            background: rgba(20,20,20,0.98);
+            border: 1px solid #2a2a2a;
+            border-radius: 8px;
+            padding: 8px 24px;
+            margin: 20px 0 14px;
+        }
+        .rubric-row {
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+            padding: 16px 0;
+            border-bottom: 1px solid #1e1e1e;
+        }
+        .rubric-row:last-child { border-bottom: none; }
+        .rubric-row .tier { flex: 0 0 96px; text-align: center; margin-top: 3px; }
+        .rubric-row p { margin: 0; color: #bbb; font-size: 0.94rem; line-height: 1.65; }
+        .rubric-note {
+            font-size: 0.87rem !important;
+            color: #888 !important;
+            line-height: 1.7 !important;
+            border-left: 2px solid #333;
+            padding-left: 16px;
+        }
+
+        .table-wrap { overflow-x: auto; margin: 22px 0 10px; }        .vtable { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 900px; }
+        .vtable th {
+            text-align: left;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            font-size: 0.72rem;
+            color: #999;
+            padding: 10px;
+            border-bottom: 1px solid #333;
+            position: sticky;
+            top: 0;
+            background: #0e0e0e;
+        }
+        .vtable td { padding: 9px 10px; border-bottom: 1px solid #1e1e1e; color: #bbb; vertical-align: top; }
+        .vtable tr.era-row th {
+            color: #ff8c00;
+            background: rgba(255,140,0,0.07);
+            font-size: 0.75rem;
+            position: static;
+        }
+        .vtable td.vname { color: #e8e8e8; font-weight: 600; white-space: nowrap; }
+        .vtable td.wpn { color: #999; font-size: 0.82rem; }
+        .vtable td.num { font-family: 'Courier New', monospace; white-space: nowrap; }
+        .beaten {
+            display: block;
+            margin-top: 6px;
+            font-size: 0.72rem;
+            color: #8a6a5f;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 0.03em;
+            white-space: nowrap;
+        }
+
+        .fam {
+            background: rgba(20,20,20,0.98);
+            border: 1px solid #2a2a2a;
+            border-top: 3px solid #3d7ea6;
+            border-radius: 8px;
+            padding: 20px 22px;
+        }
+        .fam-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin: 22px 0; }
+
+        .tool-cta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin: 30px 0 10px;
+        }
+        .tool-cta a {
+            display: block;
+            background: rgba(20,20,20,0.98);
+            border: 1px solid #2a2a2a;
+            border-left: 3px solid #ff8c00;
+            border-radius: 8px;
+            padding: 22px 24px;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .tool-cta a:hover { border-color: #ff8c00; background: rgba(255,140,0,0.06); }
+        .tool-cta strong { color: #ff8c00; display: block; margin-bottom: 6px; font-size: 1.05rem; }
+        .tool-cta span { color: #999; font-size: 0.9rem; line-height: 1.6; }
+
+        .faq h3 { color: #ff8c00; font-size: 1.05rem; margin: 26px 0 8px; }
+
+        .srcnote {
+            font-size: 0.82rem;
+            color: #777;
+            border-top: 1px solid #2a2a2a;
+            padding-top: 18px;
+            margin-top: 44px;
+            line-height: 1.7;
+            max-width: 800px;
+        }
+        .mech-plate {
+            margin: 28px 0;
+            padding: 0;
+            background: #0d0d0d;
+            border: 1px solid #2a2a2a;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .mech-plate img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+        }
+        .mech-plate figcaption {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.76rem;
+            line-height: 1.6;
+            color: #777;
+            padding: 12px 18px 14px;
+            border-top: 1px solid #262626;
+        }
+        .voice-note {
+            background: rgba(61,126,166,0.08);
+            border-left: 3px solid #3d7ea6;
+            border-radius: 0 8px 8px 0;
+            padding: 14px 20px;
+            margin: 26px 0 0;
+            color: #9db4c4;
+            font-size: 0.92rem;
+            line-height: 1.7;
+            max-width: 820px;
+        }
+        .voice-note strong { color: #bcd4e4; }
+    </style>
+    <link rel="manifest" href="/site.webmanifest">
+    <script defer src="/assets/js/site.js"></script>
+    <script type="application/ld+json" data-sd="site">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://battletechhq.com/urbanmech#article","headline":"UrbanMech: Every Variant Ranked","description":"Every UrbanMech variant ranked. The slowest light 'Mech ever built, why the Urbie works anyway, which refit to field and how to play one in a city.","image":"https://battletechhq.com/assets/images/og/urbanmech.jpg","url":"https://battletechhq.com/urbanmech","mainEntityOfPage":"https://battletechhq.com/urbanmech","author":{"@id":"https://battletechhq.com/about#david-white"},"publisher":{"@id":"https://battletechhq.com/#organization"},"isPartOf":{"@id":"https://battletechhq.com/#website"},"inLanguage":"en","breadcrumb":{"@id":"https://battletechhq.com/urbanmech#breadcrumb"},"articleSection":"Mech Guides"},{"@type":"BreadcrumbList","@id":"https://battletechhq.com/urbanmech#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://battletechhq.com/"},{"@type":"ListItem","position":2,"name":"Mechs","item":"https://battletechhq.com/mechs"},{"@type":"ListItem","position":3,"name":"UrbanMech","item":"https://battletechhq.com/urbanmech"}]},{"@type":"Person","@id":"https://battletechhq.com/about#david-white","name":"David White","url":"https://battletechhq.com/about","sameAs":["https://www.youtube.com/@DaveAsp81","https://www.reddit.com/user/daveasp1981"]},{"@type":"Organization","@id":"https://battletechhq.com/#organization","name":"BattleTech HQ","url":"https://battletechhq.com/","logo":{"@type":"ImageObject","url":"https://battletechhq.com/assets/images/icon-512.png","width":512,"height":512},"sameAs":["https://www.youtube.com/@DaveAsp81"]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+    <header>
+    <div class="header-content">
+        <a href="/" class="logo">BattleTech HQ</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+            <span aria-hidden="true">&#9776;</span> Menu
+        </button>
+        <nav id="site-nav" aria-label="Main">
+            <ul>
+                <li><a href="/lance-builder">Lance Builder</a></li>
+                <li><a href="/tools">Tools</a></li>
+                <li><a href="/mechs" aria-current="page">Mech Guides</a></li>
+                <li><a href="/guides">Articles</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a class="nav-search" href="/search"><span aria-hidden="true">&#9906;</span> Search</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+<main id="main">
+
+    <div class="container">
+
+        <p class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/mechs">Mechs</a> &rsaquo; UrbanMech</p>
+
+        <div class="mech-hero">
+            <h1>UrbanMech</h1>
+            <p class="sub">30 tons &middot; Inner Sphere &middot; 11 variants &middot; 2675 to 3151</p>
+            <div class="mech-hero-grid">
+            <figure class="mech-schematic">
+                <picture>
+                    <source srcset="assets/images/urbanmech-schematic.webp" type="image/webp">
+                    <img src="assets/images/urbanmech-schematic.png"
+                         alt="Illustration of an UrbanMech, a squat rounded BattleMech with an autocannon for a right arm and short heavy legs"
+                         width="309" height="418" loading="eager" decoding="async">
+                </picture>
+                <figcaption>Thirty tons of patience. The gun is the right arm, and the rest is there to carry it round a corner.</figcaption>
+            </figure>
+            <div class="verdict-box">
+                <p>It is slow. Everybody knows it is slow. Let's get that out of the way.</p>
+                <p>Walk two, run three, jump two. That is assault 'Mech speed, and then some: an Atlas walks faster. On a thirty-ton light 'Mech it looks like a clerical error, and for most of its history the armies of the Inner Sphere treated it like one.</p>
+                <p><strong>It was a decision, not a mistake.</strong> Orguss Industries started building the UrbanMech in 2675 for one job, fighting inside cities. In a city you never cross three hundred metres of open ground. You need to get round a corner, fire something that hurts, and get back round the corner. So Orguss fitted a tiny 60-rated engine and spent the weight on an autocannon/10 and six tons of armour, which is as much as many medium 'Mechs carry.</p>
+                <p>The plan worked well enough that they built a lot of them. Orguss lost its assembly lines in 2837, and the machines simply sat in garrisons and stockpiles. Most commanders thought of them as a liability or a source of spare parts. Nobody was in a hurry to send them into battle, and that is a large part of why there were still so many of them centuries later.</p>
+                <p>Then came the Capellans. The Fourth Succession War left the Confederation so short of 'Mechs that it put UrbanMechs in the front line, which nobody else was doing. It also paid for proper upgrades. When people say the Urbie is a Capellan 'Mech, that is the reason.</p>
+                <p><strong>And somewhere along the way, everyone fell in love with it.</strong> A trash can with a gun, basically. It has had plush toys, an inflatable at Gen Con and a ForcePack that contains nothing but UrbanMechs. It is a joke, and it will also put ten points of damage into the back of your Marauder.</p>
+                <p><strong>What it is.</strong> Thirty tons on a Leenex 60 fusion engine, with two jump jets and one serious gun. 11 variants in our database, the earliest from 2675, the newest from 3151.</p>
+            </div>
+            </div>
+        </div>
+
+        <aside class="rules-update" aria-label="Rules update">
+            <p><strong>2026 Core Rulebook:</strong> Every autocannon now survives its first critical hit, which matters a lot when you only brought one gun. The UM-R69's Ultra AC/10 no longer jams, the UM-R70's rotary AC/5 unjams in the Movement Phase, and the UM-R68's MRM 30 lost its +1 to-hit penalty. <a href="/articles/core-rulebook-changes">What changed in the new rules &rarr;</a></p>
+        </aside>
+
+        <div class="mech-body">
+
+            <h2>Why it earns its tonnage</h2>
+            <p>The R60 costs 504 Battle Value. A Locust LCT-1V costs 432 and carries machine guns and a medium laser. For about seventy more points you get an autocannon/10, more armour, and a machine your opponent has to take seriously whenever it is standing in the right place.</p>
+            <p>On the Alpha Strike card it reads 2/1/0 with armour 3 and structure 3. That is modest. It is also 11 Point Value, which is close to the cheapest 'Mech you can put on a table.</p>
+            <p><strong>What never changed.</strong> All 11 variants walk two on a 60-rated engine. Replacing it was looked at and judged too expensive, even by the Capellans, so every refit changes the gun and the armour and leaves the speed alone.</p>
+
+            <h2>Built for one street at a time</h2>
+            <p>The classic tactic was simple. The lance splits up, each UrbanMech takes a building, they snipe, and they fall back to the next one. The low, narrow profile made it hard to hit, and the two jump jets were for getting onto a roof or over a block rather than for covering ground.</p>
+            <p>After the Capellans came everyone else's refits. The Draconis Combine fitted an MRM 30, which came as a nasty surprise to Clan Ghost Bear. The Free Worlds League put in an Ultra AC/10. The Federated Suns went for a rotary AC/5. During the Jihad, Hellespont Industrials reopened a shuttered plant on Betelgeuse to build new ones, and production ran through at least 3149.</p>
+            <p>One variant started as a convention joke. The UM-AIV carries an Arrow IV artillery launcher and was invented for a game at Gen Con 2011. It was made canon the same evening.</p>
+
+            <h2>How these are rated</h2>
+            <p>Every verdict below is against <strong>other UrbanMech variants</strong>. These are separate builds rather than OmniMech pods, so the Trap test compares real differences in armour and firepower. None of them fail it.</p>
+
+            <div class="rubric">
+                <div class="rubric-row">
+                    <span class="tier tier-pick">Worth it</span>
+                    <p>Nothing in its era does the chassis's job better for the money.</p>
+                </div>
+                <div class="rubric-row">
+                    <span class="tier tier-solid">Solid</span>
+                    <p>Does the job competently. Another variant does it better or cheaper, but there is no reason to avoid this one.</p>
+                </div>
+                <div class="rubric-row">
+                    <span class="tier tier-situational">Situational</span>
+                    <p>Only earns its Battle Value if you specifically need what it carries. C3, stealth, a command console, flak, jump jets.</p>
+                </div>
+                <div class="rubric-row">
+                    <span class="tier tier-trap">Trap</span>
+                    <p>Another variant in the same era, at no more than 3 percent above its Battle Value, matches or beats it on every Alpha Strike damage band, on armour, on structure, and carries every special ability it has. Nothing gained, something lost, no dearer.</p>
+                </div>
+            </div>
+            <p class="rubric-note">Only the Trap tier is calculated. It is worked out from the variant data rather than decided by me, which means it is falsifiable: to argue with it you only have to name something the cheaper machine gives up. The other three are my opinion and you should treat them that way. None of the 11 UrbanMech variants fail the Trap test. <a href="/rating-scale" style="color:#ff8c00;">The full rating scale is here</a>, including what it deliberately does not measure.</p>
+
+            <h2>The variants worth arguing about</h2>
+            <p>All 11 are in the table further down. These are the ones that change how you think about the chassis.</p>
+
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>UM-R60: the original</h3>
+    <span class="tier tier-pick">Worth it</span>
+  </div>
+  <p class="vstats">30 tons &middot; BV 504 &middot; PV 11 &middot; Ambusher &middot; 2675<br>
+  Walk 2 / Run 3 / Jump 2 &middot; 11 Single &middot; 60 Fusion Engine<br>
+  1x Small Laser, 1x AC/10</p>
+  <p>An AC/10, a small laser and eleven heat sinks. It cannot overheat: firing everything and jumping makes seven heat. One ton of ammunition gives you ten shots, which is about as long as an UrbanMech expects to live. At 504 Battle Value it is the one to learn on.</p>
+</div>
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>UM-R60L: the one with the AC/20</h3>
+    <span class="tier tier-solid">Solid</span>
+  </div>
+  <p class="vstats">30 tons &middot; BV 470 &middot; PV 11 &middot; Ambusher &middot; 2925<br>
+  Walk 2 / Run 3 / Jump 2 &middot; 11 Single &middot; 60 Fusion Engine<br>
+  1x Small Laser, 1x AC/20</p>
+  <p>The Capellans took two tons of armour off and fitted an autocannon/20. It is cheaper than the original and hits twice as hard, for as long as its very limited ammunition lasts. Every opponent has to respect it, and it dies quickly when they do. Great fun, not reliable.</p>
+</div>
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>UM-R68: the missile surprise</h3>
+    <span class="tier tier-pick">Worth it</span>
+  </div>
+  <p class="vstats">30 tons &middot; BV 561 &middot; PV 13 &middot; Ambusher &middot; 3065<br>
+  Walk 2 / Run 3 / Jump 2 &middot; 11 Single &middot; 60 Fusion Engine<br>
+  1x Small Laser, 1x MRM 30, 1x Small Pulse Laser</p>
+  <p>The Draconis Combine version. An MRM 30 with two tons of ammunition takes the card to 3/2/0 for 13 Point Value. The 2026 rules removed the MRM&#x27;s to-hit penalty, so it is better now than when most people wrote it off.</p>
+</div>
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>UM-R70: the hardest hitter</h3>
+    <span class="tier tier-pick">Worth it</span>
+  </div>
+  <p class="vstats">30 tons &middot; BV 724 &middot; PV 16 &middot; Ambusher &middot; 3066<br>
+  Walk 2 / Run 3 / Jump 2 &middot; 11 Single &middot; 60 Fusion Engine<br>
+  1x ER Small Laser, 1x Rotary AC/5, 1x ER Medium Laser</p>
+  <p>The Federated Suns fitted a rotary AC/5, an ER medium laser and ferro-fibrous armour. 3/3/0 with armour 4. It is the best all-round UrbanMech of the Civil War, and at 724 Battle Value you pay for it.</p>
+</div>
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>UM-R93: the armoured one</h3>
+    <span class="tier tier-solid">Solid</span>
+  </div>
+  <p class="vstats">30 tons &middot; BV 894 &middot; PV 17 &middot; Ambusher &middot; 3130<br>
+  Walk 2 / Run 3 / Jump 2 &middot; 10 IS Double &middot; 60 Fusion Engine<br>
+  1x ER Small Laser, 1x Plasma Rifle, 1x ER Medium Laser</p>
+  <p>Twelve tons of hardened armour and a plasma rifle. Armour 6 on a thirty-ton &#x27;Mech is absurd. It is the most expensive Urbie in the record and the hardest to move out of a building.</p>
+</div>
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>UM-R27: three SRM 6s</h3>
+    <span class="tier tier-pick">Worth it</span>
+  </div>
+  <p class="vstats">30 tons &middot; BV 610 &middot; PV 15 &middot; Ambusher &middot; 3151<br>
+  Walk 2 / Run 3 / Jump 2 &middot; 10 Single &middot; 60 Fusion Engine<br>
+  3x SRM 6</p>
+  <p>No autocannon at all. Three SRM 6 racks and three tons of reloads protected by CASE, for 610 Battle Value. It does 3/3/0 up close, which is exactly where an UrbanMech wants to be.</p>
+</div>
+
+            <h2>On the table</h2>
+            <p><strong>Piloting one.</strong> Pick the corner before the game starts. You will not get a second choice, because you cannot get anywhere else in time. Stand it next to a building, on an objective or at the end of a road the enemy has to use, and make them come to you. Jump two hexes to get out of sight rather than to chase. In Classic, walking two hexes gives you no movement modifier at all, so cover is what keeps you alive.</p>
+            <p><strong>Opposing one.</strong> Walk away from it. Really. An UrbanMech with nobody in range is 500 points doing nothing, and it can never catch you. If you have to dig one out, use anything with more reach than its AC/10, or come from two sides at once. Do not walk past the corner at six hexes because it is only an Urbie. That is how the R60L gets people.</p>
+
+            <h2>Against OpFor Command</h2>
+            <p>If you run solo games with our <a href="/opfor-command" style="color:#ff8c00;">AI opponent</a>, this is what to expect. 8 of the 11 variants are tagged Ambusher, so the AI plays most of them the same way.</p>
+            <ul>
+                <li>The Ambushers, including the <strong>UM-R60</strong> and <strong>UM-R60L</strong>, wait for you to come close. That is how the design is meant to work.</li>
+                <li>The <strong>UM-R63</strong> and <strong>UM-R69</strong> are Snipers and will trade shots down a street.</li>
+                <li>The <strong>UM-AIV</strong> is the only Missile Boat.</li>
+            </ul>
+            <p>Put a lance of them on a city map and try to clear it. It is a much better game than it sounds.</p>
+
+            <h2>All 11 variants</h2>
+            <p>Damage figures are the Alpha Strike short, medium and long values. BV is Battle Value 2.0.</p>
+            <p>Want to see the UM-R60, UM-R60L and UM-R70 side by side? <a href="/compare?m=urbanmech-um-r60,urbanmech-um-r60l,urbanmech-um-r70" style="color:#ff8c00;">Open them in Mech Compare</a>, then swap in any other variant.</p>
+
+            <div class="table-wrap">
+                <table class="vtable">
+                    <thead>
+                        <tr><th>Variant</th><th>Intro</th><th>BV</th><th>PV</th><th>Role</th><th>Weapons</th><th>S/M/L</th><th>Verdict</th></tr>
+                    </thead>
+                    <tbody>
+<tr class="era-row"><th colspan="8">Star League</th></tr>
+<tr><td class="vname">UM-R60</td><td>2675</td><td>504</td><td>11</td><td>Ambusher</td><td class="wpn">1x Small Laser, 1x AC/10</td><td class="num">2/1/0</td><td><span class="tier tier-pick">Worth it</span></td></tr>
+<tr class="era-row"><th colspan="8">Late Succession War - LosTech</th></tr>
+<tr><td class="vname">UM-R60L</td><td>2925</td><td>470</td><td>11</td><td>Ambusher</td><td class="wpn">1x Small Laser, 1x AC/20</td><td class="num">2/2/0</td><td><span class="tier tier-solid">Solid</span></td></tr>
+<tr class="era-row"><th colspan="8">Clan Invasion</th></tr>
+<tr><td class="vname">UM-R63</td><td>3050</td><td>540</td><td>16</td><td>Sniper</td><td class="wpn">1x Small Laser, 1x LB 10-X AC, 1x Small Pulse Laser</td><td class="num">2/1/1</td><td><span class="tier tier-solid">Solid</span></td></tr>
+<tr class="era-row"><th colspan="8">Civil War</th></tr>
+<tr><td class="vname">UM-R69</td><td>3063</td><td>589</td><td>19</td><td>Sniper</td><td class="wpn">1x ER Small Laser, 1x Ultra AC/10, 1x Small Pulse Laser</td><td class="num">2/2/2</td><td><span class="tier tier-solid">Solid</span></td></tr>
+<tr><td class="vname">UM-R68</td><td>3065</td><td>561</td><td>13</td><td>Ambusher</td><td class="wpn">1x Small Laser, 1x MRM 30, 1x Small Pulse Laser</td><td class="num">3/2/0</td><td><span class="tier tier-pick">Worth it</span></td></tr>
+<tr><td class="vname">UM-R70</td><td>3066</td><td>724</td><td>16</td><td>Ambusher</td><td class="wpn">1x ER Small Laser, 1x Rotary AC/5, 1x ER Medium Laser</td><td class="num">3/3/0</td><td><span class="tier tier-pick">Worth it</span></td></tr>
+<tr class="era-row"><th colspan="8">Jihad</th></tr>
+<tr><td class="vname">UM-AIV</td><td>3072</td><td>603</td><td>22</td><td>Missile Boat</td><td class="wpn">1x ER Medium Laser, 1x Arrow IV</td><td class="num">0/0/0</td><td><span class="tier tier-situational">Situational</span></td></tr>
+<tr><td class="vname">UM-R80</td><td>3076</td><td>699</td><td>21</td><td>Ambusher</td><td class="wpn">1x Small Laser, 1x Snub-Nose PPC, 1x TAG, 1x Small Pulse Laser</td><td class="num">2/1/0</td><td><span class="tier tier-situational">Situational</span></td></tr>
+<tr class="era-row"><th colspan="8">Late Republic</th></tr>
+<tr><td class="vname">UM-R93</td><td>3130</td><td>894</td><td>17</td><td>Ambusher</td><td class="wpn">1x ER Small Laser, 1x Plasma Rifle, 1x ER Medium Laser</td><td class="num">2/2/0</td><td><span class="tier tier-solid">Solid</span></td></tr>
+<tr class="era-row"><th colspan="8">Dark Age</th></tr>
+<tr><td class="vname">UM-R96</td><td>3149</td><td>852</td><td>22</td><td>Ambusher</td><td class="wpn">1x Small X-Pulse Laser, 1x Snub-Nose PPC</td><td class="num">2/1/0</td><td><span class="tier tier-situational">Situational</span></td></tr>
+<tr class="era-row"><th colspan="8">ilClan</th></tr>
+<tr><td class="vname">UM-R27</td><td>3151</td><td>610</td><td>15</td><td>Ambusher</td><td class="wpn">3x SRM 6</td><td class="num">3/3/0</td><td><span class="tier tier-pick">Worth it</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Where and when you can field it</h2>
+            <p>Availability for the UM-R60 by era, straight off the Master Unit List.</p>
+
+            <div class="table-wrap">
+                <table class="vtable" style="min-width:600px;">
+                    <thead><tr><th>Era</th><th>Available to</th></tr></thead>
+                    <tbody>
+<tr><td class="vname">Star League (2571 - 2780)</td><td>Capellan Confederation, Star League Regular, Terran Hegemony</td></tr>
+<tr><td class="vname">Early Succession War (2781 - 2900)</td><td>Inner Sphere General, Magistracy of Canopus, Mercenary, Outworlds Alliance, Star League in Exile, Taurian Concordat</td></tr>
+<tr><td class="vname">Late Succession War - LosTech (2901 - 3019)</td><td>ComStar, Inner Sphere General, Kell Hounds, Mercenary, Periphery General</td></tr>
+<tr><td class="vname">Late Succession War - Renaissance (3020 - 3049)</td><td>ComStar, Inner Sphere General, Kell Hounds, Mercenary, Periphery General</td></tr>
+<tr><td class="vname">Clan Invasion (3050 - 3061)</td><td>Inner Sphere General, Kell Hounds, Mercenary, Periphery General</td></tr>
+<tr><td class="vname">Civil War (3062 - 3067)</td><td>Inner Sphere General, Kell Hounds, Mercenary, Periphery General</td></tr>
+<tr><td class="vname">Jihad (3068 - 3080)</td><td>Escorpión Imperio, Inner Sphere General, Kell Hounds, Mercenary, Periphery General, Wolf&#x27;s Dragoons</td></tr>
+<tr><td class="vname">Early Republic (3081 - 3100)</td><td>Capellan Confederation, Escorpión Imperio, Periphery General</td></tr>
+<tr><td class="vname">Late Republic (3101 - 3130)</td><td>Capellan Confederation, Escorpión Imperio, Periphery General</td></tr>
+<tr><td class="vname">Dark Age (3131 - 3150)</td><td>Escorpión Imperio, Marian Hegemony, Pirates, Scorpion Empire</td></tr>
+<tr><td class="vname">ilClan (3151 - 9999)</td><td>Marian Hegemony, Pirates, Scorpion Empire</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Related machines</h2>
+
+            <div class="fam-grid">
+<div class="fam">
+  <h3>UrbanMech IIC</h3>
+  <p class="vstats">30 tons &middot; Clan &middot; 1 variant &middot; BV 855</p>
+  <p>The Clan version, with an Ultra AC/10 and an ER small laser. Even the Clans could not bring themselves to throw it away.</p>
+</div>
+<div class="fam">
+  <h3>SuburbanMech</h3>
+  <p class="vstats">30 tons &middot; Inner Sphere &middot; 2 variants &middot; BV 773 to 915</p>
+  <p>Looks identical, but has a bigger engine, a PPC and two medium lasers. Built to fool people, and it does.</p>
+</div>
+<div class="fam">
+  <h3>Raven</h3>
+  <p class="vstats">35 tons &middot; Inner Sphere &middot; 12 variants &middot; BV 601 to 1035</p>
+  <p>The other Capellan light. Faster, cleverer and full of electronics, with far less gun.</p>
+</div>
+</div>
+
+            <h2>Take it to the table</h2>
+
+            <div class="tool-cta">
+                <a href="/lance-builder">
+                    <strong>&#9881; Build a lance around it</strong>
+                    <span>Filter by faction and era, track BV and tonnage live, and print the roster.</span>
+                </a>
+                <a href="/opfor-command">
+                    <strong>&#9876; Fight one solo</strong>
+                    <span>Put an UrbanMech in the opposing force and let the AI drive it.</span>
+                </a>
+            </div>
+
+            <h2>Common questions</h2>
+
+            <div class="faq">
+                <h3>Is the UrbanMech any good?</h3>
+                <p>Yes, in the right place. It is one of the cheapest 'Mechs in the game with a proper gun and decent armour. Put it in a city or on an objective and it earns its 504 Battle Value. Put it on an open map and it will spend the whole game walking.</p>
+
+                <h3>Why is the UrbanMech so slow?</h3>
+                <p>It was built for city fighting, where speed matters less than armour and firepower. Its 60-rated engine is tiny, and the weight saved pays for an autocannon/10 and six tons of armour on a thirty-ton 'Mech.</p>
+
+                <h3>What is the best UrbanMech variant?</h3>
+                <p>For Succession Wars games take the UM-R60, or the UM-R60L if you want an AC/20 and do not mind losing it. In later eras the UM-R70 is the best all-rounder and the UM-R27 is the best value.</p>
+
+                <h3>Which faction uses the UrbanMech?</h3>
+                <p>Almost everyone had some in a garrison, but the Capellan Confederation used the most by far and was the only state to put it in the front line.</p>
+
+                <h3>Can you buy UrbanMech miniatures?</h3>
+                <p>Yes. Catalyst sells an UrbanMech Lance ForcePack with four of them, and there has also been an UrbanMech Salvage Box.</p>
+            </div>
+
+            <p class="srcnote">Stats on this page are generated directly from our variant database, which is reconciled against the Master Unit List for Battle Value, introduction dates and per-era faction availability. Alpha Strike damage values are the standard card figures. History is from the Technical Readouts as summarised on <a href="https://www.sarna.net" target="_blank" rel="noopener" style="color:#ff8c00;">Sarna.net</a>. If you spot something wrong, <a href="mailto:DaveAsp81@gmail.com" style="color:#ff8c00;">tell me</a> and I will fix it.</p>
+
+        </div>
+    </div>
+
+    </main>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4>BattleTech HQ</h4>
+            <p>Guides, tools and opinions for the modern MechWarrior, from the
+            <a href="https://www.youtube.com/@DaveAsp81" target="_blank" rel="noopener" style="color:#ff8c00;">BattleTech Down Under</a>
+            YouTube channel. Something wrong or missing?
+            <a href="mailto:DaveAsp81@gmail.com" style="color:#ff8c00;">Tell me</a>.</p>
+            <p style="margin-top:14px;"><a class="bmc-button" href="https://buymeacoffee.com/daveasp" target="_blank" rel="noopener">&#9749; Buy me a coffee</a></p>
+        </div>
+        <div class="footer-section">
+            <h4>Tools</h4>
+            <ul>
+                <li><a href="/lance-builder">Lance Builder</a></li>
+                <li><a href="/game-tracker">Game Tracker</a></li>
+                <li><a href="/dice-roller">Dice Roller</a></li>
+                <li><a href="/opfor-command">OpFor Command</a></li>
+                <li><a href="/campaign">Campaign Tracker</a></li>
+                <li><a href="/scenario-generator">Scenario Generator</a></li>
+                <li><a href="/paint-tool">Paint Tool</a></li>
+                <li><a href="/compare">Mech Compare</a></li>
+                <li><a href="/mech-finder">Mech Finder</a></li>
+                <li><a href="/tools">All tools &rarr;</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h4>Reading</h4>
+            <ul>
+                <li><a href="/articles/battletech-beginner-guide">Start here</a></li>
+                <li><a href="/cheat-sheets">Rules cheat sheets</a></li>
+                <li><a href="/mechs">Mech Guides</a></li>
+                <li><a href="/units">Famous units</a></li>
+                <li><a href="/stockists">Where to buy</a></li>
+                <li><a href="/guides">All guides &amp; articles</a></li>
+                <li><a href="/rating-scale">How guides are rated</a></li>
+                <li><a href="/search">Search the site</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h4>Elsewhere</h4>
+            <ul>
+                <li><a href="https://www.sarna.net" target="_blank" rel="noopener">Sarna.net &mdash; BattleTech Wiki</a></li>
+                <li><a href="https://www.masterunitlist.info" target="_blank" rel="noopener">Master Unit List</a></li>
+                <li><a href="https://megamek.org" target="_blank" rel="noopener">MegaMek &mdash; free digital BT</a></li>
+                <li><a href="https://store.catalystgamelabs.com" target="_blank" rel="noopener">Catalyst Game Labs</a></li>
+                <li><a href="https://battletech.com" target="_blank" rel="noopener">Official BattleTech</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p><a href="/about">About</a> &middot; <a href="/contact">Contact</a> &middot;
+           <a href="/privacy">Privacy</a> &middot;
+           <a href="/affiliate-disclosure">Affiliate disclosure</a> &middot;
+           <a href="/image-credits">Image credits</a></p>
+        <p>&copy; 2026 BattleTech HQ. Unofficial fansite. BattleTech is a registered trademark of Topps Company, Inc.</p>
+        <p class="affiliate-note">As an Amazon Associate I earn from qualifying purchases.</p>
+    </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is the UrbanMech any good?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, in the right place. It is one of the cheapest 'Mechs in the game with a proper gun and decent armour. Put it in a city or on an objective and it earns its 504 Battle Value. Put it on an open map and it will spend the whole game walking."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is the UrbanMech so slow?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It was built for city fighting, where speed matters less than armour and firepower. Its 60-rated engine is tiny, and the weight saved pays for an autocannon/10 and six tons of armour on a thirty-ton 'Mech."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the best UrbanMech variant?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For Succession Wars games take the UM-R60, or the UM-R60L if you want an AC/20 and do not mind losing it. In later eras the UM-R70 is the best all-rounder and the UM-R27 is the best value."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which faction uses the UrbanMech?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Almost everyone had some in a garrison, but the Capellan Confederation used the most by far and was the only state to put it in the front line."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you buy UrbanMech miniatures?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Catalyst sells an UrbanMech Lance ForcePack with four of them, and there has also been an UrbanMech Salvage Box."
+      }
+    }
+  ]
+}
+</script>
+
+<script>
+/* Click tracking. Answers the question the pageview count cannot: does a
+   reader of this page go on to use a tool? Fails silently if gtag is absent
+   or blocked, and never interferes with the navigation itself. */
+(function () {
+    var CHASSIS = 'urbanmech';
+    var TOOLS = {
+        'lance-builder': 'lance-builder',
+        'opfor-command': 'opfor-command',
+        'game-tracker': 'game-tracker',
+        'campaign': 'campaign-tracker',
+        'paint-tool': 'paint-tool'
+    };
+
+    /* The site serves clean URLs (/opfor-command) but pages may also link
+       with an extension (opfor-command.html). Reduce both to the slug so the
+       lookup works either way, and tolerate a trailing slash. */
+    function slug(href) {
+        var path = href.split('?')[0].split('#')[0];
+        if (path.charAt(path.length - 1) === '/') {
+            path = path.slice(0, -1);
+        }
+        var last = path.split('/').pop().toLowerCase();
+        if (last.slice(-5) === '.html') {
+            last = last.slice(0, -5);
+        }
+        return last;
+    }
+
+    function send(name, params) {
+        if (typeof gtag !== 'function') return;
+        try { gtag('event', name, params); } catch (err) { /* never block */ }
+    }
+
+    function strip(host) {
+        host = (host || '').toLowerCase();
+        return host.indexOf('www.') === 0 ? host.slice(4) : host;
+    }
+
+    document.addEventListener('click', function (ev) {
+        var el = ev.target;
+        if (!el || typeof el.closest !== 'function') return;
+        var a = el.closest('a');
+        if (!a) return;
+
+        var href = a.getAttribute('href') || '';
+        if (!href || href.charAt(0) === '#') return;
+
+        var file = slug(href);
+        if (TOOLS[file]) {
+            send('tool_handoff', {
+                tool: TOOLS[file],
+                chassis: CHASSIS,
+                placement: a.closest('.tool-cta') ? 'cta' : 'inline'
+            });
+            return;
+        }
+
+        var lower = href.toLowerCase();
+        if (lower.indexOf('http://') === 0 || lower.indexOf('https://') === 0) {
+            var host = '';
+            try { host = new URL(href, window.location.href).hostname; }
+            catch (err) { host = 'unknown'; }
+            host = strip(host);
+            if (host && host !== strip(window.location.hostname)) {
+                send('outbound_click', { destination: host, chassis: CHASSIS });
+            }
+            return;
+        }
+
+        if (href.indexOf('mailto:') === 0) {
+            send('feedback_click', { chassis: CHASSIS });
+        }
+    }, true);
+})();
+</script>
+
+</body>
+</html>
