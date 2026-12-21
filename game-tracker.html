@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Game Tracker — Alpha Strike & Classic | BattleTech HQ</title>
 <meta name="description" content="Free BattleTech game tracker. Load your force from the Lance Builder: Alpha Strike cards with tappable armor and heat, plus a Classic heat calculator.">
-<link rel="canonical" href="https://battletechhq.com/game-tracker.html">
+<link rel="canonical" href="https://battletechhq.com/game-tracker">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
     <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
@@ -160,7 +160,7 @@
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://battletechhq.com/game-tracker.html">
+    <meta property="og:url" content="https://battletechhq.com/game-tracker">
     <meta property="og:title" content="Game Tracker — Alpha Strike &amp; Classic | BattleTech HQ">
     <meta property="og:description" content="Free in-game tracker for BattleTech. Loads your saved force from the Lance Builder — Alpha Strike cards with tappable armor and heat, plus a Classic mode heat calculator with per-weapon heat and the full 0–30 scale.">
     <meta property="og:image" content="https://battletechhq.com/assets/images/og-default.jpg">
@@ -218,8 +218,8 @@
         <button id="mode-as" class="on" onclick="setMode('as')">ALPHA STRIKE</button>
         <button id="mode-cl" onclick="setMode('classic')">CLASSIC</button>
       </div>
-      <a class="gt-btn" href="lance-builder.html">← Lance Builder</a>
-      <a class="gt-btn" href="opfor-command.html" title="Run the enemy force alongside this tracker">🎯 OpFor Command</a>
+      <a class="gt-btn" href="/lance-builder">← Lance Builder</a>
+      <a class="gt-btn" href="/opfor-command" title="Run the enemy force alongside this tracker">🎯 OpFor Command</a>
       <a class="gt-btn" href="/dice-roller" title="To-hit, hit locations, cluster hits and crits">🎲 Dice Roller</a>
       <button class="gt-btn" id="cool-btn" onclick="newRound()" title="Units marked HELD FIRE drop to heat 0; shut-down units restart at 0">End Phase: Cool Down</button>
       <button class="gt-btn" id="undo-btn" onclick="undoLast()" disabled
@@ -739,7 +739,7 @@ function render() {
     if (!force.length) {
         app.innerHTML = `<div class="empty"><h2>No force loaded</h2>
             <p>Build a lance in the Lance Builder and hit <b style="color:#ff8c00;">Add This Lance to Force</b> — it'll show up here automatically.</p>
-            <a class="gt-btn" href="lance-builder.html">Open the Lance Builder →</a></div>`;
+            <a class="gt-btn" href="/lance-builder">Open the Lance Builder →</a></div>`;
         return;
     }
     if (mode === 'classic') { renderClassic(); return; }

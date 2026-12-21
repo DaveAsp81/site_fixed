@@ -1008,8 +1008,8 @@ function sendCampaign() {
   try { localStorage.setItem('battletechScenario', JSON.stringify(payload)); }
   catch (e) { $('status').textContent = 'Could not save to this browser.'; return; }
   $('status').innerHTML = STATE.camp
-    ? 'Attached. Switch back to your Campaign Tracker tab, or <a href="campaign.html" style="color:var(--or)">open it here</a>.'
-    : 'Sent. <a href="campaign.html" style="color:var(--or)">Open the Campaign Tracker</a> to see it.';
+    ? 'Attached. Switch back to your Campaign Tracker tab, or <a href="/campaign" style="color:var(--or)">open it here</a>.'
+    : 'Sent. <a href="/campaign" style="color:var(--or)">Open the Campaign Tracker</a> to see it.';
 }
 
 function copyLink() {
