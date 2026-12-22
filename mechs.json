@@ -120374,7 +120374,7 @@
     ],
     "technology": "Inner Sphere",
     "config": "Biped",
-    "era": "Early Republic",
+    "era": "Dark Age",
     "date_introduced": "3142",
     "source": "RG18",
     "engine": "250 XL Engine",
@@ -120432,7 +120432,7 @@
     "bv": 1400,
     "pv": 38,
     "role": "Skirmisher",
-    "movement": "Walk 5 / Run 8 / Jump 5",
+    "movement": "Walk 5 / Run 8 / Jump 7",
     "heatsinks": "10 IS Double",
     "weapons": [
      "3x Small X-Pulse Laser",
@@ -120508,7 +120508,7 @@
     "bv": 1868,
     "pv": 43,
     "role": "Skirmisher",
-    "movement": "Walk 5 / Run 8 / Jump 5",
+    "movement": "Walk 5 / Run 8 / Jump 7",
     "heatsinks": "10 IS Double",
     "weapons": [
      "3x ER Medium Laser",

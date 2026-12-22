@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-T2794K8B9W"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-T2794K8B9W');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Every Regent configuration ranked. The 90-ton Clan Sea Fox OmniMech from the 2026 Core Box, which pods to fit, which one is a Trap and how to fight it.">
+    <meta name="keywords" content="Regent BattleTech, Regent OmniMech, Regent Prime, Regent configurations, Core Box 2026, Clan Sea Fox, Project Reynard, 90 ton mech">
+    <title>Regent: Every Configuration Ranked | BattleTech HQ</title>
+    <link rel="canonical" href="https://battletechhq.com/regent">
+    <meta property="og:title" content="Regent: Every Configuration Ranked">
+    <meta property="og:description" content="Five Regent configurations ranked, from the all-round Prime in the 2026 Core Box to the twin-Gauss C, and why the 3412-point A is a Trap.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://battletechhq.com/regent">
+    <meta property="og:image" content="https://battletechhq.com/assets/images/og/regent.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:site_name" content="BattleTech HQ">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Regent: Every Configuration Ranked">
+    <meta name="twitter:description" content="Five Regent configurations ranked, from the all-round Prime in the 2026 Core Box to the twin-Gauss C, and why the 3412-point A is a Trap.">
+    <meta name="twitter:image" content="https://battletechhq.com/assets/images/og/regent.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+    <meta name="theme-color" content="#ff8c00">
+    <style>
+        .mech-hero {
+            background: linear-gradient(135deg, rgba(255,140,0,0.12), rgba(20,20,20,0.98));
+            border: 2px solid #ff8c00;
+            border-radius: 12px;
+            padding: 36px;
+            margin: 40px 0 30px;
+        }
+        .mech-hero h1 { color: #ff8c00; font-size: 2.2rem; margin: 0 0 6px; }
+        .mech-hero-grid {
+            display: flex;
+            gap: 34px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+        .mech-hero-grid .verdict-box { flex: 1; min-width: 300px; }
+        .mech-schematic {
+            flex: 0 0 240px;
+            margin: 0;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid #2a2a2a;
+            border-radius: 8px;
+            padding: 18px 18px 14px;
+        }
+        .mech-schematic img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+        }
+        .mech-schematic figcaption {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.74rem;
+            line-height: 1.5;
+            letter-spacing: 0.02em;
+            color: #777;
+            margin-top: 14px;
+            border-top: 1px solid #262626;
+            padding-top: 10px;
+        }
+        @media (max-width: 640px) {
+            .mech-schematic { flex: 0 0 100%; max-width: 260px; margin: 0 auto; }
+        }
+        .mech-hero .sub {
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #888;
+            font-size: 0.8rem;
+            margin-bottom: 22px;
+        }
+        .verdict-box {
+            background: rgba(0,0,0,0.35);
+            border-left: 3px solid #ff8c00;
+            padding: 20px 24px;
+            border-radius: 0 8px 8px 0;
+        }
+        .verdict-box p { color: #ddd; line-height: 1.75; margin: 0 0 12px; }
+        .verdict-box p:last-child { margin-bottom: 0; }
+
+        .breadcrumb {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #777;
+            margin: 24px 0 0;
+        }
+        .breadcrumb a { color: #ff8c00; text-decoration: none; }
+
+        .mech-body h2 {
+            color: #ff8c00;
+            font-size: 1.5rem;
+            margin: 48px 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #2a2a2a;
+        }
+        .mech-body h3 { color: #e8e8e8; font-size: 1.12rem; margin: 0; }
+        .mech-body p { color: #c8c8c8; line-height: 1.8; margin: 0 0 18px; max-width: 800px; }
+        .mech-body ul { color: #c8c8c8; line-height: 1.8; max-width: 800px; }
+        .mech-body li { margin-bottom: 8px; }
+
+        .heat-callout {
+            background: rgba(176,58,36,0.10);
+            border: 1px solid rgba(176,58,36,0.45);
+            border-radius: 10px;
+            padding: 24px 28px;
+            margin: 26px 0;
+        }
+        .heat-callout h3 { color: #e07a5f; margin-bottom: 14px; }
+        .heat-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.92rem; }
+        .heat-table th {
+            text-align: left;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            color: #999;
+            padding: 8px 10px;
+            border-bottom: 1px solid #333;
+        }
+        .heat-table td { padding: 8px 10px; border-bottom: 1px solid #222; color: #ccc; }
+        .heat-table td.bad { color: #e07a5f; font-weight: 600; }
+
+        .vcard {
+            background: rgba(20,20,20,0.98);
+            border: 1px solid #2a2a2a;
+            border-left: 3px solid #ff8c00;
+            border-radius: 8px;
+            padding: 22px 24px;
+            margin-bottom: 18px;
+        }
+        .vcard-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 8px; }
+        .vstats {
+            font-family: 'Courier New', monospace;
+            font-size: 0.82rem;
+            color: #8a8a8a;
+            line-height: 1.7;
+            margin: 0 0 12px;
+        }
+        .vcard p:last-child { margin-bottom: 0; }
+
+        .tier {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 3px 11px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+        .tier-pick { background: rgba(90,160,90,0.18); border: 1px solid rgba(90,160,90,0.5); color: #7fbf7f; }
+        .tier-solid { background: rgba(255,140,0,0.15); border: 1px solid rgba(255,140,0,0.45); color: #ff8c00; }
+        .tier-situational { background: rgba(140,140,140,0.15); border: 1px solid rgba(140,140,140,0.4); color: #aaa; }
+        .tier-trap { background: rgba(176,58,36,0.18); border: 1px solid rgba(176,58,36,0.5); color: #e07a5f; }
+
+        .rubric {
+            background: rgba(20,20,20,0.98);
+            border: 1px solid #2a2a2a;
+            border-radius: 8px;
+            padding: 8px 24px;
+            margin: 20px 0 14px;
+        }
+        .rubric-row {
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+            padding: 16px 0;
+            border-bottom: 1px solid #1e1e1e;
+        }
+        .rubric-row:last-child { border-bottom: none; }
+        .rubric-row .tier { flex: 0 0 96px; text-align: center; margin-top: 3px; }
+        .rubric-row p { margin: 0; color: #bbb; font-size: 0.94rem; line-height: 1.65; }
+        .rubric-note {
+            font-size: 0.87rem !important;
+            color: #888 !important;
+            line-height: 1.7 !important;
+            border-left: 2px solid #333;
+            padding-left: 16px;
+        }
+
+        .table-wrap { overflow-x: auto; margin: 22px 0 10px; }        .vtable { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 900px; }
+        .vtable th {
+            text-align: left;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            font-size: 0.72rem;
+            color: #999;
+            padding: 10px;
+            border-bottom: 1px solid #333;
+            position: sticky;
+            top: 0;
+            background: #0e0e0e;
+        }
+        .vtable td { padding: 9px 10px; border-bottom: 1px solid #1e1e1e; color: #bbb; vertical-align: top; }
+        .vtable tr.era-row th {
+            color: #ff8c00;
+            background: rgba(255,140,0,0.07);
+            font-size: 0.75rem;
+            position: static;
+        }
+        .vtable td.vname { color: #e8e8e8; font-weight: 600; white-space: nowrap; }
+        .vtable td.wpn { color: #999; font-size: 0.82rem; }
+        .vtable td.num { font-family: 'Courier New', monospace; white-space: nowrap; }
+        .beaten {
+            display: block;
+            margin-top: 6px;
+            font-size: 0.72rem;
+            color: #8a6a5f;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 0.03em;
+            white-space: nowrap;
+        }
+
+        .fam {
+            background: rgba(20,20,20,0.98);
+            border: 1px solid #2a2a2a;
+            border-top: 3px solid #3d7ea6;
+            border-radius: 8px;
+            padding: 20px 22px;
+        }
+        .fam-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin: 22px 0; }
+
+        .tool-cta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin: 30px 0 10px;
+        }
+        .tool-cta a {
+            display: block;
+            background: rgba(20,20,20,0.98);
+            border: 1px solid #2a2a2a;
+            border-left: 3px solid #ff8c00;
+            border-radius: 8px;
+            padding: 22px 24px;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .tool-cta a:hover { border-color: #ff8c00; background: rgba(255,140,0,0.06); }
+        .tool-cta strong { color: #ff8c00; display: block; margin-bottom: 6px; font-size: 1.05rem; }
+        .tool-cta span { color: #999; font-size: 0.9rem; line-height: 1.6; }
+
+        .faq h3 { color: #ff8c00; font-size: 1.05rem; margin: 26px 0 8px; }
+
+        .srcnote {
+            font-size: 0.82rem;
+            color: #777;
+            border-top: 1px solid #2a2a2a;
+            padding-top: 18px;
+            margin-top: 44px;
+            line-height: 1.7;
+            max-width: 800px;
+        }
+        .mech-plate {
+            margin: 28px 0;
+            padding: 0;
+            background: #0d0d0d;
+            border: 1px solid #2a2a2a;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .mech-plate img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+        }
+        .mech-plate figcaption {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.76rem;
+            line-height: 1.6;
+            color: #777;
+            padding: 12px 18px 14px;
+            border-top: 1px solid #262626;
+        }
+        .voice-note {
+            background: rgba(61,126,166,0.08);
+            border-left: 3px solid #3d7ea6;
+            border-radius: 0 8px 8px 0;
+            padding: 14px 20px;
+            margin: 26px 0 0;
+            color: #9db4c4;
+            font-size: 0.92rem;
+            line-height: 1.7;
+            max-width: 820px;
+        }
+        .voice-note strong { color: #bcd4e4; }
+    </style>
+    <link rel="manifest" href="/site.webmanifest">
+    <script defer src="/assets/js/site.js"></script>
+    <script type="application/ld+json" data-sd="site">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://battletechhq.com/regent#article","headline":"Regent: Every Configuration Ranked","description":"Every Regent configuration ranked. The 90-ton Clan Sea Fox OmniMech from the 2026 Core Box, which pods to fit, which one is a Trap and how to fight it.","image":"https://battletechhq.com/assets/images/og/regent.jpg","url":"https://battletechhq.com/regent","mainEntityOfPage":"https://battletechhq.com/regent","author":{"@id":"https://battletechhq.com/about#david-white"},"publisher":{"@id":"https://battletechhq.com/#organization"},"isPartOf":{"@id":"https://battletechhq.com/#website"},"inLanguage":"en","datePublished":"2026-12-22","dateModified":"2026-12-22","breadcrumb":{"@id":"https://battletechhq.com/regent#breadcrumb"},"articleSection":"Mech Guides"},{"@type":"BreadcrumbList","@id":"https://battletechhq.com/regent#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://battletechhq.com/"},{"@type":"ListItem","position":2,"name":"Mechs","item":"https://battletechhq.com/mechs"},{"@type":"ListItem","position":3,"name":"Regent","item":"https://battletechhq.com/regent"}]},{"@type":"Person","@id":"https://battletechhq.com/about#david-white","name":"David White","url":"https://battletechhq.com/about","sameAs":["https://www.youtube.com/@DaveAsp81","https://www.reddit.com/user/daveasp1981"]},{"@type":"Organization","@id":"https://battletechhq.com/#organization","name":"BattleTech HQ","url":"https://battletechhq.com/","logo":{"@type":"ImageObject","url":"https://battletechhq.com/assets/images/icon-512.png","width":512,"height":512},"sameAs":["https://www.youtube.com/@DaveAsp81"]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+    <header>
+    <div class="header-content">
+        <a href="/" class="logo">BattleTech HQ</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+            <span aria-hidden="true">&#9776;</span> Menu
+        </button>
+        <nav id="site-nav" aria-label="Main">
+            <ul>
+                <li><a href="/lance-builder">Lance Builder</a></li>
+                <li><a href="/tools">Tools</a></li>
+                <li><a href="/mechs" aria-current="page">Mech Guides</a></li>
+                <li><a href="/guides">Articles</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a class="nav-search" href="/search"><span aria-hidden="true">&#9906;</span> Search</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+<main id="main">
+
+    <div class="container">
+
+        <p class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/mechs">Mechs</a> &rsaquo; Regent</p>
+
+        <div class="mech-hero">
+            <h1>Regent</h1>
+            <p class="sub">90 tons &middot; Clan OmniMech &middot; 5 configurations &middot; 3145</p>
+            <div class="mech-hero-grid">
+            <figure class="mech-schematic">
+                <picture>
+                    <source srcset="assets/images/regent-schematic.webp" type="image/webp">
+                    <img src="assets/images/regent-schematic.png"
+                         alt="Illustration of a Regent OmniMech, a broad blocky humanoid with weapon barrels in its chest and arms and a large autocannon over one shoulder"
+                         width="309" height="418" loading="eager" decoding="async">
+                </picture>
+                <figcaption>Ninety tons, a standard engine, and very little that can go wrong.</figcaption>
+            </figure>
+            <div class="verdict-box">
+                <p>Ninety tons, no extralight engine, and nothing in it that you must apologise for.</p>
+                <p>Most Clan assault machines are built to win a duel quickly. The Regent is built to be sold, supplied and repaired. It carries a standard fusion engine, heavy armour and ordinary pods, and any competent crew can keep it running.</p>
+                <p><strong>It began as somebody else's machine.</strong> The Inner Sphere had the Hauptmann, a 95-ton OmniMech that was shelved when armies were being reduced. Coventry Metal Works wished to bring it back and could not get enough Clan components. Technicron Manufacturing wished to build the Awesome again. Merchant Bilius of Clan Sea Fox read of Coventry's difficulty on the Chatterweb, introduced the two companies to each other, and placed the result in our own Project Reynard.</p>
+                <p>The machine shows both parents, and the warriors who first saw it called it the Awesomemann. Clan components saved five tons, which allowed a smaller and more common 270-rated engine. That is good merchant thinking.</p>
+                <p>It is also one of the eight miniatures in the 2026 Core Box, and it is the easiest assault 'Mech in there to recommend.</p>
+                <p><strong>The weakness is simple.</strong> It walks three and runs five. It does not jump. Whatever it cannot see from where it stands, it will not reach soon.</p>
+                <p><strong>What it is.</strong> Ninety tons, walking three and running five on a standard 270 fusion engine. 5 configurations rated here, all from 3145.</p>
+            </div>
+            </div>
+        </div>
+
+        <p class="voice-note"><strong>A note on this one.</strong> Clan machines on this site are written from the perspective of a Clan technician rather than the Inner Sphere MechTech who narrates the rest. Same research, same data, different chair.</p>
+
+        <aside class="rules-update" aria-label="Rules update">
+            <p><strong>2026 Core Rulebook:</strong> The Ultra AC/20 on the B can no longer jam, and the improved heavy Gauss rifle on the C no longer asks for a Piloting roll when it fires. Softer leg, hip and gyro penalties help every slow assault 'Mech. <a href="/articles/core-rulebook-changes">What changed in the new rules &rarr;</a></p>
+        </aside>
+
+        <div class="mech-body">
+
+            <h2>Why it earns its tonnage</h2>
+            <p>Look at structure. The Regent has 7 on the Alpha Strike card, with armour 9. The Mad Cat Mk II, at the same weight, has 5 and 8 in its original form. The difference is the engine. An extralight engine fills space in both side torsos, and a Clan machine that loses both of them is finished. The Regent can lose both and continue to fight with what remains.</p>
+            <p>The Prime reads 6/5/3 for 2437 Battle Value. That is a fair price for an assault machine that is this difficult to stop.</p>
+            <p><strong>Heat is a decision, not a danger.</strong> The Prime removes 38 heat a turn. Three ER large lasers make 36, so it can fire all three while standing. When the enemy is close, rest one laser and fire the autocannon.</p>
+
+            <h2>Pods, and the names people give them</h2>
+            <p>This is an OmniMech, so the weapons are pods and one machine can be any of these five on the day. Speed and armour never change.</p>
+            <p>People name them after what they resemble. The A copies the Awesome with three ER PPCs. The C, with two enormous Gauss weapons, is the Fafnirmann. The D scatters its weapons like a Mauler and is the Maulermann.</p>
+            <p><strong>In the Core Box.</strong> The Alpha Strike card shows the Prime and the A. Play the Prime side.</p>
+            <p>The other seven in the box: <a href="/solitaire" style="color:#ff8c00;">Solitaire</a>, <a href="/hollander" style="color:#ff8c00;">Hollander</a>, <a href="/eris" style="color:#ff8c00;">Eris</a>, <a href="/uziel" style="color:#ff8c00;">Uziel</a>, <a href="/rakshasa" style="color:#ff8c00;">Rakshasa</a>, <a href="/vulture-mk-iv" style="color:#ff8c00;">Vulture Mk IV</a> and <a href="/mad-cat-mk-ii" style="color:#ff8c00;">Mad Cat Mk II</a>.</p>
+
+            <h2>How these are rated</h2>
+            <p>Every verdict below is against <strong>other Regent configurations</strong>. The frame is the same every time, so speed, armour and structure are equal and only the pods are judged. 1 of the 5 fails the Trap test.</p>
+
+            <div class="rubric">
+                <div class="rubric-row">
+                    <span class="tier tier-pick">Worth it</span>
+                    <p>Nothing in its era does the chassis's job better for the money.</p>
+                </div>
+                <div class="rubric-row">
+                    <span class="tier tier-solid">Solid</span>
+                    <p>Does the job competently. Another variant does it better or cheaper, but there is no reason to avoid this one.</p>
+                </div>
+                <div class="rubric-row">
+                    <span class="tier tier-situational">Situational</span>
+                    <p>Only earns its Battle Value if you specifically need what it carries. C3, stealth, a command console, flak, jump jets.</p>
+                </div>
+                <div class="rubric-row">
+                    <span class="tier tier-trap">Trap</span>
+                    <p>Another variant in the same era, at no more than 3 percent above its Battle Value, matches or beats it on every Alpha Strike damage band, on armour, on structure, and carries every special ability it has. Nothing gained, something lost, no dearer.</p>
+                </div>
+            </div>
+            <p class="rubric-note">Only the Trap tier is calculated. It is worked out from the variant data rather than decided by me, which means it is falsifiable: to argue with it you only have to name something the cheaper machine gives up. The other three are my opinion and you should treat them that way. 1 of the 5 Regent configurations fail the Trap test. <a href="/rating-scale" style="color:#ff8c00;">The full rating scale is here</a>, including what it deliberately does not measure.</p>
+
+            <h2>The configurations worth arguing about</h2>
+            <p>All 5 are in the table further down. These are the ones that change what you are actually facing.</p>
+
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>Prime: the one to learn</h3>
+    <span class="tier tier-pick">Worth it</span>
+  </div>
+  <p class="vstats">90 tons &middot; BV 2437 &middot; PV 51 &middot; Juggernaut &middot; 3145<br>
+  Walk 3 / Run 5 / Jump 0 &middot; 19 Clan Double &middot; 270 Fusion (Clan) Engine<br>
+  2x Medium Pulse Laser, 3x ER Large Laser, 1x Streak SRM 4, 1x LB 20-X AC, 1x Micro Pulse Laser</p>
+  <p>Three ER large lasers, an LB 20-X, two medium pulse lasers, a Streak SRM 4 and a micro pulse laser. It fights at every range, and all of its ammunition is behind CASE II. If you have a Core Box, start here.</p>
+</div>
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>A: the expensive one</h3>
+    <span class="tier tier-trap">Trap</span>
+  </div>
+  <p class="vstats">90 tons &middot; BV 3412 &middot; PV 49 &middot; Sniper &middot; 3145<br>
+  Walk 3 / Run 5 / Jump 0 &middot; 26 Clan Double &middot; 270 Fusion (Clan) Engine<br>
+  3x ER PPC, 1x ER Medium Laser</p>
+  <p>Three ER PPCs with capacitors and a targeting computer. It costs 3412 Battle Value and reads 5/5/4. The C reads 5/5/5 for 851 fewer. The accuracy in Classic is real, but you can buy a second &#x27;Mech with the difference. Beaten outright by the C, which costs 851 less BV and gives up nothing it carries.</p>
+</div>
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>B: the Prime with a harder punch</h3>
+    <span class="tier tier-pick">Worth it</span>
+  </div>
+  <p class="vstats">90 tons &middot; BV 2744 &middot; PV 53 &middot; Juggernaut &middot; 3145<br>
+  Walk 3 / Run 5 / Jump 0 &middot; 23 Clan Double &middot; 270 Fusion (Clan) Engine<br>
+  4x ER Micro Laser, 2x ER PPC, 1x Ultra AC/20, 2x ER Medium Laser</p>
+  <p>Two ER PPCs, an Ultra AC/20, ER medium lasers and four micro lasers. 7/6/3 for 2744. It is the best short-range line in the record. Take it when you have the points left over.</p>
+</div>
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>C: two guns</h3>
+    <span class="tier tier-solid">Solid</span>
+  </div>
+  <p class="vstats">90 tons &middot; BV 2561 &middot; PV 50 &middot; Sniper &middot; 3145<br>
+  Walk 3 / Run 5 / Jump 0 &middot; 10 Clan Double &middot; 270 Fusion (Clan) Engine<br>
+  1x HAG/40, 1x Improved Heavy Gauss Rifle</p>
+  <p>A HAG 40 and an improved heavy Gauss rifle, and nothing else. 5/5/5, and only ten heat against twenty removed. Both guns lose accuracy when the enemy is very close, so it needs a friend beside it.</p>
+</div>
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>D: the cheap one</h3>
+    <span class="tier tier-situational">Situational</span>
+  </div>
+  <p class="vstats">90 tons &middot; BV 2116 &middot; PV 49 &middot; Sniper &middot; 3145<br>
+  Walk 3 / Run 5 / Jump 0 &middot; 12 Clan Double &middot; 270 Fusion (Clan) Engine<br>
+  4x Improved Heavy Medium Laser, 2x LRM 15, 2x Ultra AC/2, 2x LB 2-X AC, 1x Small Pulse Laser</p>
+  <p>Four improved heavy medium lasers, two LRM 15s and four small autocannons. 4/4/3 with indirect fire for 2116. It makes far more heat than its twelve double heat sinks remove. Its many small hits suit work against vehicles and infantry.</p>
+</div>
+
+            <h2>On the table</h2>
+            <p><strong>Fielding one.</strong> Decide where it will stand before the game begins. Choose ground in the middle with a long view and some cover for the legs, walk there, and stay. At range, fire the three ER large lasers. When something comes inside nine hexes, use the autocannon and the pulse lasers. Keep one faster unit near it, because a machine that walks three cannot turn to meet everything.</p>
+            <p><strong>Opposing one.</strong> Do not stand in front of it to prove a point. It cannot chase you, so use the time. Stay out of its sight, take the objectives it is not standing on, and come from behind with several units in the same turn. There is no fragile engine to aim for. You must remove it properly, so begin only when you can finish.</p>
+
+            <h2>Against OpFor Command</h2>
+            <p>If you run solo games with our <a href="/opfor-command" style="color:#ff8c00;">AI opponent</a>, this is what to expect. The configurations split between Juggernaut and Sniper.</p>
+            <ul>
+                <li>The <strong>Prime</strong> and <strong>B</strong> are Juggernauts. They walk at you and do not stop.</li>
+                <li>The <strong>A</strong>, <strong>C</strong> and <strong>D</strong> are Snipers and prefer to hold a lane.</li>
+                <li>Not one of them can jump, so a hill or a river is worth a full turn to you.</li>
+            </ul>
+            <p>Win on movement. It has none.</p>
+
+            <h2>All 5 configurations</h2>
+            <p>Damage figures are the Alpha Strike short, medium and long values. BV is Battle Value 2.0.</p>
+            <p>Want to see the Prime, B and C side by side? <a href="/compare?m=regent-prime,regent-b,regent-c" style="color:#ff8c00;">Open them in Mech Compare</a>, then swap in any other configuration.</p>
+
+            <div class="table-wrap">
+                <table class="vtable">
+                    <thead>
+                        <tr><th>Variant</th><th>Intro</th><th>BV</th><th>PV</th><th>Role</th><th>Weapons</th><th>S/M/L</th><th>Verdict</th></tr>
+                    </thead>
+                    <tbody>
+<tr class="era-row"><th colspan="8">Dark Age</th></tr>
+<tr><td class="vname">A</td><td>3145</td><td>3412</td><td>49</td><td>Sniper</td><td class="wpn">3x ER PPC, 1x ER Medium Laser</td><td class="num">5/5/4</td><td><span class="tier tier-trap">Trap</span><span class="beaten">beaten by C</span></td></tr>
+<tr><td class="vname">B</td><td>3145</td><td>2744</td><td>53</td><td>Juggernaut</td><td class="wpn">4x ER Micro Laser, 2x ER PPC, 1x Ultra AC/20, 2x ER Medium Laser</td><td class="num">7/6/3</td><td><span class="tier tier-pick">Worth it</span></td></tr>
+<tr><td class="vname">C</td><td>3145</td><td>2561</td><td>50</td><td>Sniper</td><td class="wpn">1x HAG/40, 1x Improved Heavy Gauss Rifle</td><td class="num">5/5/5</td><td><span class="tier tier-solid">Solid</span></td></tr>
+<tr><td class="vname">D</td><td>3145</td><td>2116</td><td>49</td><td>Sniper</td><td class="wpn">4x Improved Heavy Medium Laser, 2x LRM 15, 2x Ultra AC/2, 2x LB 2-X AC, 1x Small Pulse Laser</td><td class="num">4/4/3</td><td><span class="tier tier-situational">Situational</span></td></tr>
+<tr><td class="vname">Prime</td><td>3145</td><td>2437</td><td>51</td><td>Juggernaut</td><td class="wpn">2x Medium Pulse Laser, 3x ER Large Laser, 1x Streak SRM 4, 1x LB 20-X AC, 1x Micro Pulse Laser</td><td class="num">6/5/3</td><td><span class="tier tier-pick">Worth it</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Where and when you can field it</h2>
+            <p>Availability for the Prime by era, straight off the Master Unit List.</p>
+
+            <div class="table-wrap">
+                <table class="vtable" style="min-width:600px;">
+                    <thead><tr><th>Era</th><th>Available to</th></tr></thead>
+                    <tbody>
+<tr><td class="vname">Dark Age (3131 - 3150)</td><td>Clan Hell&#x27;s Horses, Clan Sea Fox, Inner Sphere General, Mercenary, Wolf&#x27;s Dragoons</td></tr>
+<tr><td class="vname">ilClan (3151 - 9999)</td><td>Clan Hell&#x27;s Horses, Clan Protectorate, Clan Sea Fox, Inner Sphere General, Mercenary, Wolf&#x27;s Dragoons</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Related machines</h2>
+
+            <div class="fam-grid">
+<div class="fam">
+  <h3>Hauptmann</h3>
+  <p class="vstats">95 tons &middot; Inner Sphere &middot; 9 variants &middot; BV 2157 to 3031</p>
+  <p>The parent. Five tons heavier, built by the Inner Sphere, with the same pod philosophy.</p>
+</div>
+<div class="fam">
+  <h3><a href="/awesome" style="color:#e8e8e8;">Awesome</a></h3>
+  <p class="vstats">80 tons &middot; Mixed &middot; 16 variants &middot; BV 1470 to 2737</p>
+  <p>The other parent. Eighty tons, three PPCs in its classic form, and the same slow walk forward.</p>
+</div>
+<div class="fam">
+  <h3><a href="/mad-cat-mk-ii" style="color:#e8e8e8;">Mad Cat Mk II</a></h3>
+  <p class="vstats">90 tons &middot; Clan &middot; 6 variants &middot; BV 2491 to 3168</p>
+  <p>The other ninety-ton machine in the Core Box. Faster and harder hitting, with an extralight engine and a higher price.</p>
+</div>
+</div>
+
+            <h2>Take it to the table</h2>
+
+            <div class="tool-cta">
+                <a href="/lance-builder">
+                    <strong>&#9881; Build a lance around it</strong>
+                    <span>Filter by faction and era, track BV and tonnage live, and print the roster.</span>
+                </a>
+                <a href="/opfor-command">
+                    <strong>&#9876; Fight one solo</strong>
+                    <span>Put a Regent in the opposing force and let the AI drive it.</span>
+                </a>
+            </div>
+
+            <h2>Common questions</h2>
+
+            <div class="faq">
+                <h3>Is the Regent in the 2026 Core Box?</h3>
+                <p>Yes. It is one of the eight miniatures, and its Alpha Strike card shows the Prime and A configurations.</p>
+
+                <h3>What is the best Regent configuration?</h3>
+                <p>The Prime for most games. The B hits harder at short and medium range for 307 more Battle Value.</p>
+
+                <h3>Why is the Regent A rated a Trap?</h3>
+                <p>It costs 3412 Battle Value. On the Alpha Strike card the C matches or beats it at every range, with the same armour and structure, for 2561.</p>
+
+                <h3>Is the Regent good for beginners?</h3>
+                <p>Yes. It has a standard engine, heavy armour and weapons for every range. The one difficult part is that it is slow, so its first position matters.</p>
+
+                <h3>Who built the Regent?</h3>
+                <p>Clan Sea Fox, through Project Reynard, with Coventry Metal Works and Technicron Manufacturing. It entered production in 3145.</p>
+            </div>
+
+            <p class="srcnote">Stats on this page are generated directly from our variant database, which is reconciled against the Master Unit List for Battle Value, introduction dates and per-era faction availability. Alpha Strike damage values are the standard card figures. History is from the Technical Readouts as summarised on <a href="https://www.sarna.net" target="_blank" rel="noopener" style="color:#ff8c00;">Sarna.net</a>. If you spot something wrong, <a href="mailto:DaveAsp81@gmail.com" style="color:#ff8c00;">tell me</a> and I will fix it.</p>
+
+        </div>
+    </div>
+
+    </main>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4>BattleTech HQ</h4>
+            <p>Guides, tools and opinions for the modern MechWarrior, from the
+            <a href="https://www.youtube.com/@DaveAsp81" target="_blank" rel="noopener" style="color:#ff8c00;">BattleTech Down Under</a>
+            YouTube channel. Something wrong or missing?
+            <a href="mailto:DaveAsp81@gmail.com" style="color:#ff8c00;">Tell me</a>.</p>
+            <p style="margin-top:14px;"><a class="bmc-button" href="https://buymeacoffee.com/daveasp" target="_blank" rel="noopener">&#9749; Buy me a coffee</a></p>
+        </div>
+        <div class="footer-section">
+            <h4>Tools</h4>
+            <ul>
+                <li><a href="/lance-builder">Lance Builder</a></li>
+                <li><a href="/game-tracker">Game Tracker</a></li>
+                <li><a href="/dice-roller">Dice Roller</a></li>
+                <li><a href="/opfor-command">OpFor Command</a></li>
+                <li><a href="/campaign">Campaign Tracker</a></li>
+                <li><a href="/scenario-generator">Scenario Generator</a></li>
+                <li><a href="/paint-tool">Paint Tool</a></li>
+                <li><a href="/compare">Mech Compare</a></li>
+                <li><a href="/mech-finder">Mech Finder</a></li>
+                <li><a href="/tools">All tools &rarr;</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h4>Reading</h4>
+            <ul>
+                <li><a href="/articles/battletech-beginner-guide">Start here</a></li>
+                <li><a href="/cheat-sheets">Rules cheat sheets</a></li>
+                <li><a href="/mechs">Mech Guides</a></li>
+                <li><a href="/units">Famous units</a></li>
+                <li><a href="/stockists">Where to buy</a></li>
+                <li><a href="/guides">All guides &amp; articles</a></li>
+                <li><a href="/rating-scale">How guides are rated</a></li>
+                <li><a href="/search">Search the site</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h4>Elsewhere</h4>
+            <ul>
+                <li><a href="https://www.sarna.net" target="_blank" rel="noopener">Sarna.net &mdash; BattleTech Wiki</a></li>
+                <li><a href="https://www.masterunitlist.info" target="_blank" rel="noopener">Master Unit List</a></li>
+                <li><a href="https://megamek.org" target="_blank" rel="noopener">MegaMek &mdash; free digital BT</a></li>
+                <li><a href="https://store.catalystgamelabs.com" target="_blank" rel="noopener">Catalyst Game Labs</a></li>
+                <li><a href="https://battletech.com" target="_blank" rel="noopener">Official BattleTech</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p><a href="/about">About</a> &middot; <a href="/contact">Contact</a> &middot;
+           <a href="/privacy">Privacy</a> &middot;
+           <a href="/affiliate-disclosure">Affiliate disclosure</a> &middot;
+           <a href="/image-credits">Image credits</a></p>
+        <p>&copy; 2026 BattleTech HQ. Unofficial fansite. BattleTech is a registered trademark of Topps Company, Inc.</p>
+        <p class="affiliate-note">As an Amazon Associate I earn from qualifying purchases.</p>
+    </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is the Regent in the 2026 Core Box?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It is one of the eight miniatures, and its Alpha Strike card shows the Prime and A configurations."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the best Regent configuration?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Prime for most games. The B hits harder at short and medium range for 307 more Battle Value."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is the Regent A rated a Trap?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It costs 3412 Battle Value. On the Alpha Strike card the C matches or beats it at every range, with the same armour and structure, for 2561."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the Regent good for beginners?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It has a standard engine, heavy armour and weapons for every range. The one difficult part is that it is slow, so its first position matters."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who built the Regent?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Clan Sea Fox, through Project Reynard, with Coventry Metal Works and Technicron Manufacturing. It entered production in 3145."
+      }
+    }
+  ]
+}
+</script>
+
+<script>
+/* Click tracking. Answers the question the pageview count cannot: does a
+   reader of this page go on to use a tool? Fails silently if gtag is absent
+   or blocked, and never interferes with the navigation itself. */
+(function () {
+    var CHASSIS = 'regent';
+    var TOOLS = {
+        'lance-builder': 'lance-builder',
+        'opfor-command': 'opfor-command',
+        'game-tracker': 'game-tracker',
+        'campaign': 'campaign-tracker',
+        'paint-tool': 'paint-tool'
+    };
+
+    /* The site serves clean URLs (/opfor-command) but pages may also link
+       with an extension (opfor-command.html). Reduce both to the slug so the
+       lookup works either way, and tolerate a trailing slash. */
+    function slug(href) {
+        var path = href.split('?')[0].split('#')[0];
+        if (path.charAt(path.length - 1) === '/') {
+            path = path.slice(0, -1);
+        }
+        var last = path.split('/').pop().toLowerCase();
+        if (last.slice(-5) === '.html') {
+            last = last.slice(0, -5);
+        }
+        return last;
+    }
+
+    function send(name, params) {
+        if (typeof gtag !== 'function') return;
+        try { gtag('event', name, params); } catch (err) { /* never block */ }
+    }
+
+    function strip(host) {
+        host = (host || '').toLowerCase();
+        return host.indexOf('www.') === 0 ? host.slice(4) : host;
+    }
+
+    document.addEventListener('click', function (ev) {
+        var el = ev.target;
+        if (!el || typeof el.closest !== 'function') return;
+        var a = el.closest('a');
+        if (!a) return;
+
+        var href = a.getAttribute('href') || '';
+        if (!href || href.charAt(0) === '#') return;
+
+        var file = slug(href);
+        if (TOOLS[file]) {
+            send('tool_handoff', {
+                tool: TOOLS[file],
+                chassis: CHASSIS,
+                placement: a.closest('.tool-cta') ? 'cta' : 'inline'
+            });
+            return;
+        }
+
+        var lower = href.toLowerCase();
+        if (lower.indexOf('http://') === 0 || lower.indexOf('https://') === 0) {
+            var host = '';
+            try { host = new URL(href, window.location.href).hostname; }
+            catch (err) { host = 'unknown'; }
+            host = strip(host);
+            if (host && host !== strip(window.location.hostname)) {
+                send('outbound_click', { destination: host, chassis: CHASSIS });
+            }
+            return;
+        }
+
+        if (href.indexOf('mailto:') === 0) {
+            send('feedback_click', { chassis: CHASSIS });
+        }
+    }, true);
+})();
+</script>
+
+</body>
+</html>
