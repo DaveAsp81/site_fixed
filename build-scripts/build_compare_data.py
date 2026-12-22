@@ -146,8 +146,11 @@ def main():
         rows = guide_rows(slug)
         def overlap(m):
             return len(rows & {(str(v["bv"]), str(v["date_introduced"])) for v in m["variants"]})
-        best = max(mechs, key=overlap)
-        if overlap(best) < max(3, len(tiers) // 2):
+        # The name only breaks a tie, which small families can produce.
+        best = max(mechs, key=lambda m: (overlap(m), m["chassis"].lower().replace(" ", "-") == slug))
+        # Three rows must agree, or all but one where a guide has fewer than
+        # four (the original Solitaire is not in mechs.json, only the 2).
+        if overlap(best) < max(min(3, len(tiers) - 1), len(tiers) // 2):
             raise SystemExit("could not match guide %s to a chassis" % slug)
         slug_for[best["chassis"]] = slug
 
