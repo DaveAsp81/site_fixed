@@ -593,7 +593,8 @@
     }
     for (var k = 0; k < cards.length; k++) {
         var g = guides[k], c = cards[k];
-        c.setAttribute('href', g.href);
+        // same address as every other link, so Analytics counts one page, not two
+        c.setAttribute('href', '/' + g.href.replace(/\.html$/, ''));
         var img = c.querySelector('img');
         img.src = g.image;
         img.alt = 'Line schematic of the ' + g.chassis;
