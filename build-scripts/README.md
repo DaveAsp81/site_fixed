@@ -170,12 +170,25 @@ from the page it used to sit inline in. Its filename carries a version because
 `_headers` caches it for a year as `immutable`. Editing it in place without
 renaming means returning visitors keep the old copy for up to a year, so:
 
-1. rename to the next version (`opfor-command.v3.js` next)
+1. rename to the next version (`opfor-command.v4.js` next)
 2. update the `<script src>` in `opfor-command.html`
 3. update the path in `_headers`
 
 Nothing else in `assets/js/` is versioned; the rest gets a one-hour cache and
 can be edited in place.
+
+## After editing mechs.json
+
+Browsers keep `mechs.json` for a week, so bump the version everywhere it is
+loaded or returning visitors see the old numbers:
+
+- `lance-builder.html`: the `CATALOGUE_V` above `fetch('mechs.json...')`
+- `assets/js/opfor-command.v3.js`: `CATALOGUE_V`, then rename the file as above
+- `campaign.html` and `game-tracker.html`: the `?v=` on `mechs.json`
+- `assets/js/compare.js`: `DATA_V`, after running `build_compare_data.py`
+
+Then re-run `build_finder_data.py`, `build_mech_list.py` and
+`build_force_packs.py`.
 
 ## Mech Compare data
 
