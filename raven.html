@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-T2794K8B9W"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-T2794K8B9W');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Every Raven variant ranked. The Capellan electronic warfare &#x27;Mech, what its ECM, TAG, Narc and probe do for you, and how to keep 35 tons of it alive.">
+    <meta name="keywords" content="Raven BattleTech, Raven RVN-3L, RVN-4L, RVN-1X, Capellan mech, electronic warfare mech, Hellespont, Guardian ECM, Inner Sphere Urban Lance">
+    <title>Raven: Every Variant Ranked | BattleTech HQ</title>
+    <link rel="canonical" href="https://battletechhq.com/raven">
+    <meta property="og:title" content="Raven: Every Variant Ranked">
+    <meta property="og:description" content="Twelve Raven variants ranked, from the failed RVN-1X to the stealth-armoured RVN-4L, and how to get value from a &#x27;Mech that should avoid fighting.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://battletechhq.com/raven">
+    <meta property="og:image" content="https://battletechhq.com/assets/images/og/raven.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:site_name" content="BattleTech HQ">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Raven: Every Variant Ranked">
+    <meta name="twitter:description" content="Twelve Raven variants ranked, from the failed RVN-1X to the stealth-armoured RVN-4L, and how to get value from a &#x27;Mech that should avoid fighting.">
+    <meta name="twitter:image" content="https://battletechhq.com/assets/images/og/raven.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+    <meta name="theme-color" content="#ff8c00">
+    <style>
+        .mech-hero {
+            background: linear-gradient(135deg, rgba(255,140,0,0.12), rgba(20,20,20,0.98));
+            border: 2px solid #ff8c00;
+            border-radius: 12px;
+            padding: 36px;
+            margin: 40px 0 30px;
+        }
+        .mech-hero h1 { color: #ff8c00; font-size: 2.2rem; margin: 0 0 6px; }
+        .mech-hero-grid {
+            display: flex;
+            gap: 34px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+        .mech-hero-grid .verdict-box { flex: 1; min-width: 300px; }
+        .mech-schematic {
+            flex: 0 0 240px;
+            margin: 0;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid #2a2a2a;
+            border-radius: 8px;
+            padding: 18px 18px 14px;
+        }
+        .mech-schematic img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+        }
+        .mech-schematic figcaption {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.74rem;
+            line-height: 1.5;
+            letter-spacing: 0.02em;
+            color: #777;
+            margin-top: 14px;
+            border-top: 1px solid #262626;
+            padding-top: 10px;
+        }
+        @media (max-width: 640px) {
+            .mech-schematic { flex: 0 0 100%; max-width: 260px; margin: 0 auto; }
+        }
+        .mech-hero .sub {
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #888;
+            font-size: 0.8rem;
+            margin-bottom: 22px;
+        }
+        .verdict-box {
+            background: rgba(0,0,0,0.35);
+            border-left: 3px solid #ff8c00;
+            padding: 20px 24px;
+            border-radius: 0 8px 8px 0;
+        }
+        .verdict-box p { color: #ddd; line-height: 1.75; margin: 0 0 12px; }
+        .verdict-box p:last-child { margin-bottom: 0; }
+
+        .breadcrumb {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #777;
+            margin: 24px 0 0;
+        }
+        .breadcrumb a { color: #ff8c00; text-decoration: none; }
+
+        .mech-body h2 {
+            color: #ff8c00;
+            font-size: 1.5rem;
+            margin: 48px 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #2a2a2a;
+        }
+        .mech-body h3 { color: #e8e8e8; font-size: 1.12rem; margin: 0; }
+        .mech-body p { color: #c8c8c8; line-height: 1.8; margin: 0 0 18px; max-width: 800px; }
+        .mech-body ul { color: #c8c8c8; line-height: 1.8; max-width: 800px; }
+        .mech-body li { margin-bottom: 8px; }
+
+        .heat-callout {
+            background: rgba(176,58,36,0.10);
+            border: 1px solid rgba(176,58,36,0.45);
+            border-radius: 10px;
+            padding: 24px 28px;
+            margin: 26px 0;
+        }
+        .heat-callout h3 { color: #e07a5f; margin-bottom: 14px; }
+        .heat-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.92rem; }
+        .heat-table th {
+            text-align: left;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            color: #999;
+            padding: 8px 10px;
+            border-bottom: 1px solid #333;
+        }
+        .heat-table td { padding: 8px 10px; border-bottom: 1px solid #222; color: #ccc; }
+        .heat-table td.bad { color: #e07a5f; font-weight: 600; }
+
+        .vcard {
+            background: rgba(20,20,20,0.98);
+            border: 1px solid #2a2a2a;
+            border-left: 3px solid #ff8c00;
+            border-radius: 8px;
+            padding: 22px 24px;
+            margin-bottom: 18px;
+        }
+        .vcard-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 8px; }
+        .vstats {
+            font-family: 'Courier New', monospace;
+            font-size: 0.82rem;
+            color: #8a8a8a;
+            line-height: 1.7;
+            margin: 0 0 12px;
+        }
+        .vcard p:last-child { margin-bottom: 0; }
+
+        .tier {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 3px 11px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+        .tier-pick { background: rgba(90,160,90,0.18); border: 1px solid rgba(90,160,90,0.5); color: #7fbf7f; }
+        .tier-solid { background: rgba(255,140,0,0.15); border: 1px solid rgba(255,140,0,0.45); color: #ff8c00; }
+        .tier-situational { background: rgba(140,140,140,0.15); border: 1px solid rgba(140,140,140,0.4); color: #aaa; }
+        .tier-trap { background: rgba(176,58,36,0.18); border: 1px solid rgba(176,58,36,0.5); color: #e07a5f; }
+
+        .rubric {
+            background: rgba(20,20,20,0.98);
+            border: 1px solid #2a2a2a;
+            border-radius: 8px;
+            padding: 8px 24px;
+            margin: 20px 0 14px;
+        }
+        .rubric-row {
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+            padding: 16px 0;
+            border-bottom: 1px solid #1e1e1e;
+        }
+        .rubric-row:last-child { border-bottom: none; }
+        .rubric-row .tier { flex: 0 0 96px; text-align: center; margin-top: 3px; }
+        .rubric-row p { margin: 0; color: #bbb; font-size: 0.94rem; line-height: 1.65; }
+        .rubric-note {
+            font-size: 0.87rem !important;
+            color: #888 !important;
+            line-height: 1.7 !important;
+            border-left: 2px solid #333;
+            padding-left: 16px;
+        }
+
+        .table-wrap { overflow-x: auto; margin: 22px 0 10px; }        .vtable { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 900px; }
+        .vtable th {
+            text-align: left;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            font-size: 0.72rem;
+            color: #999;
+            padding: 10px;
+            border-bottom: 1px solid #333;
+            position: sticky;
+            top: 0;
+            background: #0e0e0e;
+        }
+        .vtable td { padding: 9px 10px; border-bottom: 1px solid #1e1e1e; color: #bbb; vertical-align: top; }
+        .vtable tr.era-row th {
+            color: #ff8c00;
+            background: rgba(255,140,0,0.07);
+            font-size: 0.75rem;
+            position: static;
+        }
+        .vtable td.vname { color: #e8e8e8; font-weight: 600; white-space: nowrap; }
+        .vtable td.wpn { color: #999; font-size: 0.82rem; }
+        .vtable td.num { font-family: 'Courier New', monospace; white-space: nowrap; }
+        .beaten {
+            display: block;
+            margin-top: 6px;
+            font-size: 0.72rem;
+            color: #8a6a5f;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 0.03em;
+            white-space: nowrap;
+        }
+
+        .fam {
+            background: rgba(20,20,20,0.98);
+            border: 1px solid #2a2a2a;
+            border-top: 3px solid #3d7ea6;
+            border-radius: 8px;
+            padding: 20px 22px;
+        }
+        .fam-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin: 22px 0; }
+
+        .tool-cta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin: 30px 0 10px;
+        }
+        .tool-cta a {
+            display: block;
+            background: rgba(20,20,20,0.98);
+            border: 1px solid #2a2a2a;
+            border-left: 3px solid #ff8c00;
+            border-radius: 8px;
+            padding: 22px 24px;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .tool-cta a:hover { border-color: #ff8c00; background: rgba(255,140,0,0.06); }
+        .tool-cta strong { color: #ff8c00; display: block; margin-bottom: 6px; font-size: 1.05rem; }
+        .tool-cta span { color: #999; font-size: 0.9rem; line-height: 1.6; }
+
+        .faq h3 { color: #ff8c00; font-size: 1.05rem; margin: 26px 0 8px; }
+
+        .srcnote {
+            font-size: 0.82rem;
+            color: #777;
+            border-top: 1px solid #2a2a2a;
+            padding-top: 18px;
+            margin-top: 44px;
+            line-height: 1.7;
+            max-width: 800px;
+        }
+        .mech-plate {
+            margin: 28px 0;
+            padding: 0;
+            background: #0d0d0d;
+            border: 1px solid #2a2a2a;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .mech-plate img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+        }
+        .mech-plate figcaption {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.76rem;
+            line-height: 1.6;
+            color: #777;
+            padding: 12px 18px 14px;
+            border-top: 1px solid #262626;
+        }
+        .voice-note {
+            background: rgba(61,126,166,0.08);
+            border-left: 3px solid #3d7ea6;
+            border-radius: 0 8px 8px 0;
+            padding: 14px 20px;
+            margin: 26px 0 0;
+            color: #9db4c4;
+            font-size: 0.92rem;
+            line-height: 1.7;
+            max-width: 820px;
+        }
+        .voice-note strong { color: #bcd4e4; }
+    </style>
+    <link rel="manifest" href="/site.webmanifest">
+    <script defer src="/assets/js/site.js"></script>
+    <script type="application/ld+json" data-sd="site">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://battletechhq.com/raven#article","headline":"Raven: Every Variant Ranked","description":"Every Raven variant ranked. The Capellan electronic warfare 'Mech, what its ECM, TAG, Narc and probe do for you, and how to keep 35 tons of it alive.","image":"https://battletechhq.com/assets/images/og/raven.jpg","url":"https://battletechhq.com/raven","mainEntityOfPage":"https://battletechhq.com/raven","author":{"@id":"https://battletechhq.com/about#david-white"},"publisher":{"@id":"https://battletechhq.com/#organization"},"isPartOf":{"@id":"https://battletechhq.com/#website"},"inLanguage":"en","datePublished":"2026-12-22","dateModified":"2026-12-22","breadcrumb":{"@id":"https://battletechhq.com/raven#breadcrumb"},"articleSection":"Mech Guides"},{"@type":"BreadcrumbList","@id":"https://battletechhq.com/raven#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://battletechhq.com/"},{"@type":"ListItem","position":2,"name":"Mechs","item":"https://battletechhq.com/mechs"},{"@type":"ListItem","position":3,"name":"Raven","item":"https://battletechhq.com/raven"}]},{"@type":"Person","@id":"https://battletechhq.com/about#david-white","name":"David White","url":"https://battletechhq.com/about","sameAs":["https://www.youtube.com/@DaveAsp81","https://www.reddit.com/user/daveasp1981"]},{"@type":"Organization","@id":"https://battletechhq.com/#organization","name":"BattleTech HQ","url":"https://battletechhq.com/","logo":{"@type":"ImageObject","url":"https://battletechhq.com/assets/images/icon-512.png","width":512,"height":512},"sameAs":["https://www.youtube.com/@DaveAsp81"]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+    <header>
+    <div class="header-content">
+        <a href="/" class="logo">BattleTech HQ</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+            <span aria-hidden="true">&#9776;</span> Menu
+        </button>
+        <nav id="site-nav" aria-label="Main">
+            <ul>
+                <li><a href="/lance-builder">Lance Builder</a></li>
+                <li><a href="/tools">Tools</a></li>
+                <li><a href="/mechs" aria-current="page">Mech Guides</a></li>
+                <li><a href="/guides">Articles</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a class="nav-search" href="/search"><span aria-hidden="true">&#9906;</span> Search</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+<main id="main">
+
+    <div class="container">
+
+        <p class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/mechs">Mechs</a> &rsaquo; Raven</p>
+
+        <div class="mech-hero">
+            <h1>Raven</h1>
+            <p class="sub">35 tons &middot; Inner Sphere &middot; 12 variants &middot; 3024 to 3125</p>
+            <div class="mech-hero-grid">
+            <figure class="mech-schematic">
+                <picture>
+                    <source srcset="assets/images/raven-schematic.webp" type="image/webp">
+                    <img src="assets/images/raven-schematic.png"
+                         alt="Illustration of a Raven BattleMech, with a large bird-like nose, thin legs and a cluster of guns and missile tubes on one shoulder"
+                         width="309" height="418" loading="eager" decoding="async">
+                </picture>
+                <figcaption>The nose is where they put the electronics. The rest is there to move it about.</figcaption>
+            </figure>
+            <div class="verdict-box">
+                <p>They built the electronics first and then went looking for a 'Mech to put round them.</p>
+                <p>After the Third Succession War the Capellans tried to recreate the Star League's Guardian ECM suite. What they got was a box weighing seven and a half tons that worked some of the time. It would not fit in anything they already had. So Hellespont drew up a new light 'Mech with a big nose, and that is the Raven.</p>
+                <p><strong>The first one was not good.</strong> The RVN-1X went to the Fourth Succession War, and when its electronics took a hit they tended to interfere with everything else on board. The Federated Suns captured so many that they started doing their own refits.</p>
+                <p>Then the Helm Memory Core turned up, the box shrank, and in 3048 the RVN-3L arrived with the lot: Guardian ECM, a Beagle probe, TAG and a Narc launcher. That is the Raven people mean.</p>
+                <p><strong>What you are buying is information.</strong> Two medium lasers and an SRM 6 will not win you a game. Marking a target so that two LRM boats land every shot might. If you field one on its own and expect a fight, you will be disappointed and then you will be dead.</p>
+                <p><strong>What it is.</strong> Thirty-five tons. The first ones walk five and run eight, and from the 3L on most walk six and run nine. 12 variants rated here, the earliest from 3024, the newest from 3125.</p>
+            </div>
+            </div>
+        </div>
+
+        <aside class="rules-update" aria-label="Rules update">
+            <p><strong>2026 Core Rulebook:</strong> Good news and bad news. Active probes now cancel the effect of smoke within their range. ECM only affects units inside its radius now, and it no longer shuts off C3 networks, so a Raven cannot switch off an enemy C3 lance by standing in it. <a href="/articles/core-rulebook-changes">What changed in the new rules &rarr;</a></p>
+        </aside>
+
+        <div class="mech-body">
+
+            <h2>Why it earns its tonnage</h2>
+            <p>The RVN-3L is 708 Battle Value. For that you get four pieces of electronics that would each cost you something elsewhere. TAG guides Arrow IV and semi-guided LRMs. Narc makes ordinary LRMs and SRMs hit in bigger clusters, if they carry the right ammunition. The probe finds hidden units, and the ECM spoils other people's electronics.</p>
+            <p>So look at what else is in your force. With an Archer or a Catapult behind it, a Raven pays for itself. With four PPC carriers behind it, bring something else.</p>
+            <p><strong>The thin part.</strong> Armour 3 and structure 2 on the card, because the 3L has an XL engine.</p>
+
+            <h2>The family tree</h2>
+            <p>The Federated Suns pulled the electronics out of captured Ravens and fitted a large laser, which gave them the RVN-2X. The Capellans did much the same thing themselves with the 4X, which has jump jets and more armour and is the better of the two.</p>
+            <p>The 3X is a good story. Its experimental triple-strength myomer was built from plans that had been sabotaged, and it could catch fire if somebody used the right gas on it.</p>
+            <p>The 4L came in the early 3060s with stealth armour, and it is the one that finally does what the Capellans wanted in the first place. The two 'Shattered Ravens' are Davion field rebuilds of captured 3Ls.</p>
+
+            <h2>How these are rated</h2>
+            <p>Every verdict below is against <strong>other Raven variants</strong>. Some of these are scouts and some are ordinary light 'Mechs in the same shell, so compare like with like. 1 of the 12 fails the Trap test.</p>
+
+            <div class="rubric">
+                <div class="rubric-row">
+                    <span class="tier tier-pick">Worth it</span>
+                    <p>Nothing in its era does the chassis's job better for the money.</p>
+                </div>
+                <div class="rubric-row">
+                    <span class="tier tier-solid">Solid</span>
+                    <p>Does the job competently. Another variant does it better or cheaper, but there is no reason to avoid this one.</p>
+                </div>
+                <div class="rubric-row">
+                    <span class="tier tier-situational">Situational</span>
+                    <p>Only earns its Battle Value if you specifically need what it carries. C3, stealth, a command console, flak, jump jets.</p>
+                </div>
+                <div class="rubric-row">
+                    <span class="tier tier-trap">Trap</span>
+                    <p>Another variant in the same era, at no more than 3 percent above its Battle Value, matches or beats it on every Alpha Strike damage band, on armour, on structure, and carries every special ability it has. Nothing gained, something lost, no dearer.</p>
+                </div>
+            </div>
+            <p class="rubric-note">Only the Trap tier is calculated. It is worked out from the variant data rather than decided by me, which means it is falsifiable: to argue with it you only have to name something the cheaper machine gives up. The other three are my opinion and you should treat them that way. 1 of the 12 Raven variants fail the Trap test. <a href="/rating-scale" style="color:#ff8c00;">The full rating scale is here</a>, including what it deliberately does not measure.</p>
+
+            <h2>The variants worth arguing about</h2>
+            <p>All 12 are in the table further down. These are the ones that change how you think about the chassis.</p>
+
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>RVN-3L: the real one</h3>
+    <span class="tier tier-pick">Worth it</span>
+  </div>
+  <p class="vstats">35 tons &middot; BV 708 &middot; PV 26 &middot; Scout &middot; 3048<br>
+  Walk 6 / Run 9 / Jump 0 &middot; 11 Single &middot; 210 XL Engine<br>
+  1x Narc, 2x Medium Laser, 1x SRM 6, 1x TAG</p>
+  <p>ECM, probe, TAG and Narc, two medium lasers and an SRM 6. 2/2/0 for 708 Battle Value. The weapons only make 10 heat against 11, so you never think about it. Start here.</p>
+</div>
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>RVN-4L: the one you cannot hit</h3>
+    <span class="tier tier-pick">Worth it</span>
+  </div>
+  <p class="vstats">35 tons &middot; BV 873 &middot; PV 31 &middot; Scout &middot; 3063<br>
+  Walk 6 / Run 9 / Jump 0 &middot; 10 IS Double &middot; 210 XL Engine<br>
+  1x Narc, 2x ER Medium Laser, 1x SRM 6, 1x TAG</p>
+  <p>All the 3L&#x27;s toys, better lasers and stealth armour, for 873. Stealth makes it harder to hit at medium and long range and costs you 10 heat a turn. The best Raven there is.</p>
+</div>
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>RVN-4X: the one that fights</h3>
+    <span class="tier tier-solid">Solid</span>
+  </div>
+  <p class="vstats">35 tons &middot; BV 820 &middot; PV 24 &middot; Striker &middot; 3031<br>
+  Walk 5 / Run 8 / Jump 5 &middot; 12 Single &middot; 175 Fusion Engine<br>
+  2x Machine Gun, 2x Medium Laser, 1x SRM 6</p>
+  <p>No electronics. Two mediums, an SRM 6, two machine guns, five jump jets and more armour. 3/2/0. A perfectly decent light &#x27;Mech that happens to look like a Raven.</p>
+</div>
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>RVN-2X: the Davion refit</h3>
+    <span class="tier tier-trap">Trap</span>
+  </div>
+  <p class="vstats">35 tons &middot; BV 887 &middot; PV 22 &middot; Striker &middot; 3030<br>
+  Walk 5 / Run 8 / Jump 0 &middot; 12 Single &middot; 175 Fusion Engine<br>
+  2x Medium Laser, 1x Large Laser, 1x SRM 6</p>
+  <p>A large laser where the electronics were. 2/2/0 with armour 3, and the 4X beats it for 67 fewer points. Beaten outright by the RVN-4X, which costs 67 less BV and gives up nothing it carries.</p>
+</div>
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>RVN-3M: the little missile boat</h3>
+    <span class="tier tier-solid">Solid</span>
+  </div>
+  <p class="vstats">35 tons &middot; BV 659 &middot; PV 20 &middot; Missile Boat &middot; 3053<br>
+  Walk 6 / Run 9 / Jump 0 &middot; 10 Single &middot; 210 XL Engine<br>
+  1x Narc, 1x Small Pulse Laser, 2x Small Laser, 1x LRM 15</p>
+  <p>An LRM 15, a Narc and three small lasers. 659 Battle Value for a fast &#x27;Mech that can fire over hills. An odd idea that works better than it ought to.</p>
+</div>
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>RVN-5L: the fast one</h3>
+    <span class="tier tier-solid">Solid</span>
+  </div>
+  <p class="vstats">35 tons &middot; BV 1035 &middot; PV 33 &middot; Scout &middot; 3125<br>
+  Walk 8 / Run 12 / Jump 0 &middot; 10 IS Double &middot; 280 XL Engine<br>
+  1x iNarc, 2x ER Medium Laser, 3x SRM 2 (I-OS), 1x TAG</p>
+  <p>Walks eight, runs twelve, with Angel ECM, stealth and an improved Narc. 1035 Battle Value. It is a lot to pay for a light, and very hard to pin down.</p>
+</div>
+
+            <h2>On the table</h2>
+            <p><strong>Piloting one.</strong> Stay between ten hexes and the horizon. Run from cover to cover, put TAG or a Narc on something important, and let the big guns do the work. Keep moving nine hexes a turn, because that is your armour. Use the medium lasers on something that is already open. If anything heavier than you turns to look, leave.</p>
+            <p><strong>Opposing one.</strong> Kill it early. People leave the Raven until later because it does no damage, and then wonder why the LRMs keep finding them. It has very little armour, so one good hit is often enough. Fast lights and pulse lasers are best. Against a stealth version, get inside short range, where the stealth does nothing.</p>
+
+            <h2>Against OpFor Command</h2>
+            <p>If you run solo games with our <a href="/opfor-command" style="color:#ff8c00;">AI opponent</a>, this is what to expect. 8 of the 12 variants are tagged Scout.</p>
+            <ul>
+                <li>Most are Scouts. They run wide, keep moving and look for something to mark.</li>
+                <li>The <strong>RVN-2X</strong>, <strong>RVN-4X</strong> and <strong>RVN-SS</strong> are Strikers and will come in for a fight.</li>
+                <li>The <strong>RVN-3M</strong> is a Missile Boat.</li>
+                <li>Only the <strong>RVN-4X</strong> can jump.</li>
+            </ul>
+            <p>Do not chase it across the board with your whole force. Send one fast unit.</p>
+
+            <h2>All 12 variants</h2>
+            <p>Damage figures are the Alpha Strike short, medium and long values. BV is Battle Value 2.0.</p>
+            <p>Want to see the RVN-3L, RVN-4L and RVN-4X side by side? <a href="/compare?m=raven-rvn-3l,raven-rvn-4l,raven-rvn-4x" style="color:#ff8c00;">Open them in Mech Compare</a>, then swap in any other variant.</p>
+
+            <div class="table-wrap">
+                <table class="vtable">
+                    <thead>
+                        <tr><th>Variant</th><th>Intro</th><th>BV</th><th>PV</th><th>Role</th><th>Weapons</th><th>S/M/L</th><th>Verdict</th></tr>
+                    </thead>
+                    <tbody>
+<tr class="era-row"><th colspan="8">Late Succession War - Renaissance</th></tr>
+<tr><td class="vname">RVN-1X</td><td>3024</td><td>639</td><td>23</td><td>Scout</td><td class="wpn">2x Medium Laser, 1x SRM 6</td><td class="num">2/2/0</td><td><span class="tier tier-situational">Situational</span></td></tr>
+<tr><td class="vname">RVN-3X</td><td>3028</td><td>691</td><td>24</td><td>Scout</td><td class="wpn">2x Medium Laser, 1x SRM 6</td><td class="num">2/2/0</td><td><span class="tier tier-situational">Situational</span></td></tr>
+<tr><td class="vname">RVN-2X</td><td>3030</td><td>887</td><td>22</td><td>Striker</td><td class="wpn">2x Medium Laser, 1x Large Laser, 1x SRM 6</td><td class="num">2/2/0</td><td><span class="tier tier-trap">Trap</span><span class="beaten">beaten by RVN-4X</span></td></tr>
+<tr><td class="vname">RVN-4X</td><td>3031</td><td>820</td><td>24</td><td>Striker</td><td class="wpn">2x Machine Gun, 2x Medium Laser, 1x SRM 6</td><td class="num">3/2/0</td><td><span class="tier tier-solid">Solid</span></td></tr>
+<tr><td class="vname">RVN-3L</td><td>3048</td><td>708</td><td>26</td><td>Scout</td><td class="wpn">1x Narc, 2x Medium Laser, 1x SRM 6, 1x TAG</td><td class="num">2/2/0</td><td><span class="tier tier-pick">Worth it</span></td></tr>
+<tr class="era-row"><th colspan="8">Clan Invasion</th></tr>
+<tr><td class="vname">RVN-3M</td><td>3053</td><td>659</td><td>20</td><td>Missile Boat</td><td class="wpn">1x Narc, 1x Small Pulse Laser, 2x Small Laser, 1x LRM 15</td><td class="num">2/1/1</td><td><span class="tier tier-solid">Solid</span></td></tr>
+<tr class="era-row"><th colspan="8">Civil War</th></tr>
+<tr><td class="vname">RVN-4LC</td><td>3062</td><td>871</td><td>31</td><td>Scout</td><td class="wpn">1x Narc, 2x ER Medium Laser, 1x SRM 6, 1x TAG, 1x ER Small Laser</td><td class="num">2/2/0</td><td><span class="tier tier-situational">Situational</span></td></tr>
+<tr><td class="vname">RVN-4L</td><td>3063</td><td>873</td><td>31</td><td>Scout</td><td class="wpn">1x Narc, 2x ER Medium Laser, 1x SRM 6, 1x TAG</td><td class="num">2/2/0</td><td><span class="tier tier-pick">Worth it</span></td></tr>
+<tr class="era-row"><th colspan="8">Jihad</th></tr>
+<tr><td class="vname">RVN-SR &#x27;Shattered Raven&#x27;</td><td>3068</td><td>601</td><td>23</td><td>Scout</td><td class="wpn">1x Narc, 4x Machine Gun, 1x Machine Gun Array, 1x SRM 6</td><td class="num">2/1/0</td><td><span class="tier tier-situational">Situational</span></td></tr>
+<tr><td class="vname">RVN-SS &#x27;Shattered Raven&#x27;</td><td>3069</td><td>904</td><td>30</td><td>Striker</td><td class="wpn">4x Medium Laser, 1x Small Laser, 1x Streak SRM 6, 1x TAG</td><td class="num">3/3/0</td><td><span class="tier tier-solid">Solid</span></td></tr>
+<tr><td class="vname">RVN-4Lr</td><td>3073</td><td>943</td><td>32</td><td>Scout</td><td class="wpn">3x ER Medium Laser, 1x MML 7, 1x TAG</td><td class="num">2/2/1</td><td><span class="tier tier-solid">Solid</span></td></tr>
+<tr class="era-row"><th colspan="8">Late Republic</th></tr>
+<tr><td class="vname">RVN-5L</td><td>3125</td><td>1035</td><td>33</td><td>Scout</td><td class="wpn">1x iNarc, 2x ER Medium Laser, 3x SRM 2 (I-OS), 1x TAG</td><td class="num">2/2/0</td><td><span class="tier tier-solid">Solid</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Where and when you can field it</h2>
+            <p>Availability for the RVN-3L by era, straight off the Master Unit List.</p>
+
+            <div class="table-wrap">
+                <table class="vtable" style="min-width:600px;">
+                    <thead><tr><th>Era</th><th>Available to</th></tr></thead>
+                    <tbody>
+<tr><td class="vname">Late Succession War - Renaissance (3020 - 3049)</td><td>Capellan Confederation</td></tr>
+<tr><td class="vname">Clan Invasion (3050 - 3061)</td><td>Capellan Confederation, Free Worlds League</td></tr>
+<tr><td class="vname">Civil War (3062 - 3067)</td><td>Capellan Confederation, Federated Commonwealth, Federated Suns, Free Worlds League, Magistracy of Canopus, Taurian Concordat</td></tr>
+<tr><td class="vname">Jihad (3068 - 3080)</td><td>Capellan Confederation, Federated Suns, Free Worlds League, Fronc Reaches, Magistracy of Canopus, Taurian Concordat</td></tr>
+<tr><td class="vname">Early Republic (3081 - 3100)</td><td>Capellan Confederation, Free Worlds League (Duchy of Andurien), Free Worlds League (Non-Aligned Worlds), Free Worlds League (Oriente Protectorate), Fronc Reaches, Magistracy of Canopus, Mercenary, Taurian Concordat</td></tr>
+<tr><td class="vname">Late Republic (3101 - 3130)</td><td>Capellan Confederation, Magistracy of Canopus, Mercenary, Taurian Concordat</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Related machines</h2>
+
+            <div class="fam-grid">
+<div class="fam">
+  <h3>Raven II</h3>
+  <p class="vstats">40 tons &middot; Inner Sphere &middot; 1 variant &middot; BV 1858</p>
+  <p>The Dark Age successor. The 5L uses its engine.</p>
+</div>
+<div class="fam">
+  <h3><a href="/jenner" style="color:#e8e8e8;">Jenner</a></h3>
+  <p class="vstats">35 tons &middot; Inner Sphere &middot; 14 variants &middot; BV 702 to 1269</p>
+  <p>Same weight, much more bite, and no interest in electronics.</p>
+</div>
+<div class="fam">
+  <h3><a href="/locust" style="color:#e8e8e8;">Locust</a></h3>
+  <p class="vstats">20 tons &middot; Inner Sphere &middot; 24 variants &middot; BV 424 to 956</p>
+  <p>The cheap way to go fast and look at things.</p>
+</div>
+</div>
+
+            <h2>Take it to the table</h2>
+
+            <div class="tool-cta">
+                <a href="/lance-builder">
+                    <strong>&#9881; Build a lance around it</strong>
+                    <span>Filter by faction and era, track BV and tonnage live, and print the roster.</span>
+                </a>
+                <a href="/opfor-command">
+                    <strong>&#9876; Fight one solo</strong>
+                    <span>Put a Raven in the opposing force and let the AI drive it.</span>
+                </a>
+            </div>
+
+            <h2>Common questions</h2>
+
+            <div class="faq">
+                <h3>What is the best Raven variant?</h3>
+                <p>The RVN-3L for most games, and the RVN-4L from the Civil War era onward, because it adds stealth armour to the same electronics.</p>
+
+                <h3>What does the Raven do?</h3>
+                <p>It is an electronic warfare and scout 'Mech. The RVN-3L carries Guardian ECM, a Beagle active probe, TAG and a Narc beacon, so it finds and marks targets for other units.</p>
+
+                <h3>Which faction uses the Raven?</h3>
+                <p>Mainly the Capellan Confederation, which built it. The Federated Suns captured and refitted many, and the Free Worlds League and Draconis Combine bought some.</p>
+
+                <h3>Which force pack has a Raven?</h3>
+                <p>The Inner Sphere Urban Lance, with cards for the RVN-1X and RVN-3X.</p>
+
+                <h3>Is the Raven good for beginners?</h3>
+                <p>Learn a simpler light first, such as the Jenner. The Raven is only worth its points when you know how to use TAG, Narc and ECM.</p>
+            </div>
+
+            <p class="srcnote">Stats on this page are generated directly from our variant database, which is reconciled against the Master Unit List for Battle Value, introduction dates and per-era faction availability. Alpha Strike damage values are the standard card figures. History is from the Technical Readouts as summarised on <a href="https://www.sarna.net" target="_blank" rel="noopener" style="color:#ff8c00;">Sarna.net</a>. If you spot something wrong, <a href="mailto:DaveAsp81@gmail.com" style="color:#ff8c00;">tell me</a> and I will fix it.</p>
+
+        </div>
+    </div>
+
+    </main>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4>BattleTech HQ</h4>
+            <p>Guides, tools and opinions for the modern MechWarrior, from the
+            <a href="https://www.youtube.com/@DaveAsp81" target="_blank" rel="noopener" style="color:#ff8c00;">BattleTech Down Under</a>
+            YouTube channel. Something wrong or missing?
+            <a href="mailto:DaveAsp81@gmail.com" style="color:#ff8c00;">Tell me</a>.</p>
+            <p style="margin-top:14px;"><a class="bmc-button" href="https://buymeacoffee.com/daveasp" target="_blank" rel="noopener">&#9749; Buy me a coffee</a></p>
+        </div>
+        <div class="footer-section">
+            <h4>Tools</h4>
+            <ul>
+                <li><a href="/lance-builder">Lance Builder</a></li>
+                <li><a href="/game-tracker">Game Tracker</a></li>
+                <li><a href="/dice-roller">Dice Roller</a></li>
+                <li><a href="/opfor-command">OpFor Command</a></li>
+                <li><a href="/campaign">Campaign Tracker</a></li>
+                <li><a href="/scenario-generator">Scenario Generator</a></li>
+                <li><a href="/paint-tool">Paint Tool</a></li>
+                <li><a href="/compare">Mech Compare</a></li>
+                <li><a href="/mech-finder">Mech Finder</a></li>
+                <li><a href="/tools">All tools &rarr;</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h4>Reading</h4>
+            <ul>
+                <li><a href="/articles/battletech-beginner-guide">Start here</a></li>
+                <li><a href="/cheat-sheets">Rules cheat sheets</a></li>
+                <li><a href="/mechs">Mech Guides</a></li>
+                <li><a href="/units">Famous units</a></li>
+                <li><a href="/stockists">Where to buy</a></li>
+                <li><a href="/guides">All guides &amp; articles</a></li>
+                <li><a href="/rating-scale">How guides are rated</a></li>
+                <li><a href="/search">Search the site</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h4>Elsewhere</h4>
+            <ul>
+                <li><a href="https://www.sarna.net" target="_blank" rel="noopener">Sarna.net &mdash; BattleTech Wiki</a></li>
+                <li><a href="https://www.masterunitlist.info" target="_blank" rel="noopener">Master Unit List</a></li>
+                <li><a href="https://megamek.org" target="_blank" rel="noopener">MegaMek &mdash; free digital BT</a></li>
+                <li><a href="https://store.catalystgamelabs.com" target="_blank" rel="noopener">Catalyst Game Labs</a></li>
+                <li><a href="https://battletech.com" target="_blank" rel="noopener">Official BattleTech</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p><a href="/about">About</a> &middot; <a href="/contact">Contact</a> &middot;
+           <a href="/privacy">Privacy</a> &middot;
+           <a href="/affiliate-disclosure">Affiliate disclosure</a> &middot;
+           <a href="/image-credits">Image credits</a></p>
+        <p>&copy; 2026 BattleTech HQ. Unofficial fansite. BattleTech is a registered trademark of Topps Company, Inc.</p>
+        <p class="affiliate-note">As an Amazon Associate I earn from qualifying purchases.</p>
+    </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the best Raven variant?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The RVN-3L for most games, and the RVN-4L from the Civil War era onward, because it adds stealth armour to the same electronics."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the Raven do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is an electronic warfare and scout 'Mech. The RVN-3L carries Guardian ECM, a Beagle active probe, TAG and a Narc beacon, so it finds and marks targets for other units."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which faction uses the Raven?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mainly the Capellan Confederation, which built it. The Federated Suns captured and refitted many, and the Free Worlds League and Draconis Combine bought some."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which force pack has a Raven?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Inner Sphere Urban Lance, with cards for the RVN-1X and RVN-3X."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the Raven good for beginners?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Learn a simpler light first, such as the Jenner. The Raven is only worth its points when you know how to use TAG, Narc and ECM."
+      }
+    }
+  ]
+}
+</script>
+
+<script>
+/* Click tracking. Answers the question the pageview count cannot: does a
+   reader of this page go on to use a tool? Fails silently if gtag is absent
+   or blocked, and never interferes with the navigation itself. */
+(function () {
+    var CHASSIS = 'raven';
+    var TOOLS = {
+        'lance-builder': 'lance-builder',
+        'opfor-command': 'opfor-command',
+        'game-tracker': 'game-tracker',
+        'campaign': 'campaign-tracker',
+        'paint-tool': 'paint-tool'
+    };
+
+    /* The site serves clean URLs (/opfor-command) but pages may also link
+       with an extension (opfor-command.html). Reduce both to the slug so the
+       lookup works either way, and tolerate a trailing slash. */
+    function slug(href) {
+        var path = href.split('?')[0].split('#')[0];
+        if (path.charAt(path.length - 1) === '/') {
+            path = path.slice(0, -1);
+        }
+        var last = path.split('/').pop().toLowerCase();
+        if (last.slice(-5) === '.html') {
+            last = last.slice(0, -5);
+        }
+        return last;
+    }
+
+    function send(name, params) {
+        if (typeof gtag !== 'function') return;
+        try { gtag('event', name, params); } catch (err) { /* never block */ }
+    }
+
+    function strip(host) {
+        host = (host || '').toLowerCase();
+        return host.indexOf('www.') === 0 ? host.slice(4) : host;
+    }
+
+    document.addEventListener('click', function (ev) {
+        var el = ev.target;
+        if (!el || typeof el.closest !== 'function') return;
+        var a = el.closest('a');
+        if (!a) return;
+
+        var href = a.getAttribute('href') || '';
+        if (!href || href.charAt(0) === '#') return;
+
+        var file = slug(href);
+        if (TOOLS[file]) {
+            send('tool_handoff', {
+                tool: TOOLS[file],
+                chassis: CHASSIS,
+                placement: a.closest('.tool-cta') ? 'cta' : 'inline'
+            });
+            return;
+        }
+
+        var lower = href.toLowerCase();
+        if (lower.indexOf('http://') === 0 || lower.indexOf('https://') === 0) {
+            var host = '';
+            try { host = new URL(href, window.location.href).hostname; }
+            catch (err) { host = 'unknown'; }
+            host = strip(host);
+            if (host && host !== strip(window.location.hostname)) {
+                send('outbound_click', { destination: host, chassis: CHASSIS });
+            }
+            return;
+        }
+
+        if (href.indexOf('mailto:') === 0) {
+            send('feedback_click', { chassis: CHASSIS });
+        }
+    }, true);
+})();
+</script>
+
+</body>
+</html>

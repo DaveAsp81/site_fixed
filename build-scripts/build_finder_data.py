@@ -77,6 +77,9 @@ GUIDES = {
     "hollander": "Hollander",
     "regent": "Regent", "eris": "Eris", "rakshasa": "Rakshasa",
     "solitaire": "Solitaire", "vulture-mk-iv": "Vulture Mk IV",
+    "stalker": "Stalker", "raven": "Raven", "blackjack": "Blackjack",
+    "wolfhound": "Wolfhound", "orion": "Orion",
+    "marauder-ii": "Marauder II", "shadow-cat": "Shadow Cat",
 }
 
 # What /articles/best-beginner-mechs says about each, keyed by DB chassis.
