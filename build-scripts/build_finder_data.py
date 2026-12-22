@@ -72,6 +72,8 @@ GUIDES = {
     "king-crab": "King Crab", "stormcrow": "Ryoken",
     "mad-cat-mk-ii": "Mad Cat Mk II", "uziel": "Uziel",
     "hollander": "Hollander",
+    "regent": "Regent", "eris": "Eris", "rakshasa": "Rakshasa",
+    "solitaire": "Solitaire", "vulture-mk-iv": "Vulture Mk IV",
 }
 
 # What /articles/best-beginner-mechs says about each, keyed by DB chassis.
