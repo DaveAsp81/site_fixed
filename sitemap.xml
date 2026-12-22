@@ -31,8 +31,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
-
-  <!-- Lore & History Articles -->
   <url>
     <loc>https://battletechhq.com/articles/battletech-lore-explained</loc>
     <lastmod>2026-12-21</lastmod>
@@ -123,8 +121,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-
-  <!-- Beginner & Buying Guides -->
   <url>
     <loc>https://battletechhq.com/articles/battletech-beginner-guide</loc>
     <lastmod>2026-12-21</lastmod>
@@ -155,8 +151,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
-
-  <!-- Tactics & Gameplay -->
   <url>
     <loc>https://battletechhq.com/articles/alpha-strike-vs-classic</loc>
     <lastmod>2026-12-21</lastmod>
@@ -199,8 +193,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
-
-  <!-- Painting & Hobby -->
   <url>
     <loc>https://battletechhq.com/articles/battletech-painting-tutorial</loc>
     <lastmod>2026-12-21</lastmod>
@@ -231,16 +223,12 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
-
-  <!-- Tools & Updates -->
   <url>
     <loc>https://battletechhq.com/articles/lance-builder-update</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
-
-  <!-- Site Pages -->
   <url>
     <loc>https://battletechhq.com/stockists</loc>
     <lastmod>2026-12-20</lastmod>
@@ -663,6 +651,48 @@
   </url>
   <url>
     <loc>https://battletechhq.com/srm-carrier</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://battletechhq.com/force-packs</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://battletechhq.com/articles/inner-sphere-command-lance</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://battletechhq.com/articles/inner-sphere-battle-lance</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://battletechhq.com/articles/inner-sphere-direct-fire-lance</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://battletechhq.com/articles/inner-sphere-urban-lance</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://battletechhq.com/articles/clan-command-star</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://battletechhq.com/articles/wolfs-dragoons-assault-star</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

@@ -274,7 +274,7 @@
         ranked.slice(0, 15).forEach(function (r, i) { if (!r.owned.length) top[r.m.n] = 15 - i; });
         var best = null, bestScore = 0, bestHits = [];
         data.packs.forEach(function (p, i) {
-            if (a.packs.indexOf(i) !== -1) return;
+            if (p.gone || a.packs.indexOf(i) !== -1) return;
             var s = 0, hits = [];
             p.mechs.forEach(function (n) { if (top[n]) { s += top[n]; hits.push(n); } });
             if (hits.length >= 2 && s > bestScore) { best = p; bestScore = s; bestHits = hits; }
