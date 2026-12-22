@@ -634,7 +634,7 @@ async function hydrateMissing() {
     if (!missing) return;
     const lookup = {};
     try {
-        const res = await fetch('mechs.json');
+        const res = await fetch('mechs.json?v=3');
         const db = await res.json();
         db.forEach(m => m.variants.forEach(v => {
             lookup[`${m.chassis} ${v.name}`] = { v, vehicle:false };
