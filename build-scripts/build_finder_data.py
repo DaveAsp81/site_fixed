@@ -50,7 +50,10 @@ NAME_TO_DB = {
     "Nova": "Black Hawk", "Adder": "Puma", "Stone Rhino": "Behemoth",
     "Vapor Eagle": "Goshawk", "Conjurer": "Hellhound",
     "Horned Owl": "Peregrine", "Incubus": "Vixen", "Huntsman": "Nobori-nin",
-    "Howler": "Baboon", "Ebony Jaguar": "Cauldron-Born", "Axeman": "Axman",
+    "Howler": "Baboon", "Ebon Jaguar": "Cauldron-Born", "Mongrel": "Grendel",
+    # mechs.json files the Clan OmniMech under Dragonfly; its "Viper" is the
+    # Black Python, a different 'Mech.
+    "Viper": "Dragonfly", "Black Python": "Viper", "Bane": "Kraken",
 }
 
 # Mech guides on this site: page slug -> mechs.json chassis.
@@ -141,8 +144,6 @@ def short_weapons(weapons):
 def main():
     db = {m["chassis"]: m for m in json.load(open("mechs.json"))}
     fp = json.load(open("force-packs.json"))
-    aliases = fp.get("aliases", {})
-    db_to_pack_name = {v: k for k, v in aliases.items()}
 
     pool = {}   # db chassis -> entry
 
@@ -156,13 +157,20 @@ def main():
         return pool[dbname]
 
     packs = []
-    for i, p in enumerate(fp["packs"]):
+    gone = set()   # packs a shop may not have, never suggested first
+    for i, p in enumerate(q for q in fp["packs"] if q.get("kind") != "vehicle"):
         packs.append({"name": p["name"], "faction": p["faction"],
                       "mechs": p["mechs"], "amazon": p.get("amazon", "")})
+        if p.get("status") in ("retired", "limited", "soon"):
+            packs[-1]["gone"] = 1
+            gone.add(i)
         for m in p["mechs"]:
             e = entry(m)
             if e is not None:
                 e["packs"].append(i)
+
+    for e in pool.values():
+        e["packs"].sort(key=lambda i: (i in gone, i))
 
     unscored = {}
     for b in BOXES:
