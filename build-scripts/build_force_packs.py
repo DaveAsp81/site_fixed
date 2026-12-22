@@ -140,7 +140,7 @@ def chip(status):
 
 def box_table(site, pack):
     out = ['<div class="table-wrap"><table class="comparison-table fp-box">',
-           "<thead><tr><th>'Mech</th><th>Tons</th><th>Card side</th><th>Role</th><th>BV</th><th>PV</th><th>Our verdict</th></tr></thead>",
+           "<thead><tr><th>'Mech</th><th>Card side</th><th>Our verdict</th><th>Role</th><th>BV</th><th>PV</th><th>Tons</th></tr></thead>",
            "<tbody>"]
     for name in pack["mechs"]:
         sides = [re.sub(r"^%s (?=C\b)" % re.escape(name), "", s.strip()) for s in pack["cards"][name].split(" / ")]
@@ -148,11 +148,12 @@ def box_table(site, pack):
         for i, side in enumerate(sides):
             m, v = site.variant(name, side)
             tier = site.verdict(name, side)
-            head = ('<td rowspan="%d"><strong>%s</strong></td><td rowspan="%d">%d</td>'
-                    % (len(sides), link(name, g and "/" + g), len(sides), m["tons"])) if i == 0 else ""
-            out.append("<tr>%s<td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>" % (
-                head, esc(side), esc(v["role"]), format(v["bv"], ","), v["pv"],
-                '<span class="fp-tier fp-tier-%s">%s</span>' % (slug(tier), tier) if tier else "No guide yet"))
+            head = '<td rowspan="%d"><strong>%s</strong></td>' % (len(sides), link(name, g and "/" + g)) if i == 0 else ""
+            tail = '<td rowspan="%d">%d</td>' % (len(sides), m["tons"]) if i == 0 else ""
+            out.append('<tr>%s<td class="fp-code">%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td>%s</tr>' % (
+                head, esc(side),
+                '<span class="fp-tier fp-tier-%s">%s</span>' % (slug(tier), tier) if tier else "No guide yet",
+                esc(v["role"]), format(v["bv"], ","), v["pv"], tail))
     out += ["</tbody>", "</table></div>"]
     return "\n".join(out)
 
@@ -165,7 +166,7 @@ def force_table(site, title, units):
         ids.append(v["id"])
         tons, bv, pv = tons + m["tons"], bv + v["bv"], pv + v["pv"]
         g = site.guide(name)
-        rows.append("<tr><td>%s</td><td>%s</td><td>%d</td><td>%s/%s/%s</td><td>%s</td><td>%s</td><td>%d</td></tr>" % (
+        rows.append("<tr><td>%s</td><td class=\"fp-code\">%s</td><td>%d</td><td>%s/%s/%s</td><td class=\"fp-weapons\">%s</td><td>%s</td><td>%d</td></tr>" % (
             link(name, g and "/" + g), esc(var), m["tons"], w, r, j,
             esc(", ".join(x.replace("1x ", "") for x in v["weapons"])), format(v["bv"], ","), v["pv"]))
     kind = "Star" if len(units) == 5 else "Lance"

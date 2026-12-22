@@ -200,3 +200,15 @@ insignia is drawn. Colours come from `assets/data/paint-schemes.json`, so
 re-run this after changing a unit's scheme or adding a unit (add it to
 `UNITS` in the script, and to `UNITS` in `structured_data.py` for the
 breadcrumb).
+
+## Force packs
+
+    python build-scripts/build_force_packs.py         # tables, lookup and pack list
+    python build-scripts/build_force_packs.py --art   # also redraw the pictures
+    python build-scripts/build_finder_data.py         # Mech Finder reads the same file
+
+Both read `force-packs.json`, the catalogue of every ForcePack. To add a pack,
+add an entry at the **end** of `packs` (Mech Finder links store a pack's
+position), then run both. When Catalyst retires one, set its `status` to
+`retired`. Re-run after adding a mech guide too, so its links appear. The Lance
+Builder still has its own copy of the older pack list inside `lance-builder.html`.

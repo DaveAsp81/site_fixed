@@ -1747,6 +1747,8 @@ article a:focus-visible { color: #ffaa33; }
 .fp-mech { display: grid; grid-template-columns: 130px 1fr; gap: 24px; align-items: start; padding: 20px 0; border-top: 1px solid #262626; }
 .fp-mech > img { width: 100%; height: auto; }
 .fp-mech h3 { margin-top: 0; }
+.fp-code { white-space: nowrap; }
+.fp-weapons { min-width: 210px; }
 .fp-tier { font-weight: 600; white-space: nowrap; }
 .fp-tier-worth-it { color: #3ad17a; }
 .fp-tier-solid { color: #e0e0e0; }

@@ -23,9 +23,10 @@
         return { tr: tr, n: key(tr.getAttribute('data-n')), alt: key(tr.getAttribute('data-alt')) };
     });
 
-    // 0 exact, 1 starts the name, 2 starts a later word or the other name, 3 anywhere
+    // 0 exact, 0.5 exact other name, 1 starts the name, 2 starts a later word or the other name, 3 anywhere
     function rank(r, q) {
-        if (r.n === q || r.alt === q) return 0;
+        if (r.n === q) return 0;
+        if (r.alt === q) return 0.5;
         if (r.n.indexOf(q) === 0) return 1;
         if ((' ' + r.n + ' ' + r.alt).indexOf(' ' + q) !== -1) return 2;
         if (r.n.indexOf(q) !== -1 || r.alt.indexOf(q) !== -1) return 3;
