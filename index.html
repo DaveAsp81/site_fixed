@@ -85,7 +85,7 @@
         .solo-note { color: #bbb; line-height: 1.7; margin: 0 0 26px; max-width: 780px; }
         .solo-pair {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
             gap: 24px;
             margin: 0 0 50px;
         }
@@ -252,7 +252,6 @@
         }
         .mech-feature-all a { color: #ff8c00; text-decoration: none; }
         .mech-feature-all a:hover { text-decoration: underline; }
-        }
 
         /* Mech guide cards */
         .mech-card-image {
@@ -272,7 +271,6 @@
 
         /* ── Compact homepage hero (from closed PR 1) ─────────── */
         .hero.hero-home { text-align: left; padding: 64px 30px 56px; margin-bottom: 0; }
-        .hero.hero-home + .container .about-strip { margin-top: 24px; }
         .hero-home-inner { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
         .hero.hero-home p.hero-home-kicker { margin: 0 0 14px; max-width: none; font-size: 0.9rem; }
         .hero-home-kicker { font-family: 'Rajdhani', sans-serif; color: #ff8c00; letter-spacing: 3px; text-transform: uppercase; font-weight: 700; font-size: 0.9rem; margin-bottom: 14px; }
@@ -312,7 +310,46 @@
         .verdict-item strong { display: block; color: var(--vc); font-family: 'Rajdhani', sans-serif; text-transform: uppercase; letter-spacing: 1.5px; font-size: 1.05rem; margin-bottom: 6px; }
         .verdict-item p { color: #bbb; font-size: 0.9rem; line-height: 1.55; margin: 0; }
         @media (max-width: 900px) { .verdict-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-        @media (max-width: 480px) { .verdict-strip { grid-template-columns: 1fr; } }
+        @media (max-width: 480px) { .verdict-strip { gap: 10px; } .verdict-item { padding: 12px; } }
+
+        /* ── Quick start tiles and search ─────────────────────── */
+        .quick-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 24px 0 14px; }
+        .quick-tile { display: block; background: #161616; border: 1px solid #2a2a2a; border-left: 3px solid #ff8c00; border-radius: 6px; padding: 14px 16px; text-decoration: none; transition: border-color .2s, background .2s; }
+        .quick-tile:hover { border-color: #ff8c00; background: #1f1a14; }
+        .quick-tile strong { display: block; color: #fff; font-family: 'Rajdhani', sans-serif; font-size: 1.15rem; line-height: 1.25; }
+        .quick-tile span { display: block; color: #aaa; font-size: 0.85rem; line-height: 1.4; margin-top: 3px; }
+        .quick-search { display: flex; gap: 10px; align-items: center; }
+        .quick-search input { flex: 1; min-width: 0; min-height: 46px; background: #111; border: 1px solid #444; border-radius: 6px; color: #eee; padding: 0 14px; font: inherit; font-size: 1rem; }
+        .quick-search button { min-height: 46px; background: transparent; color: #ff8c00; border: 1px solid #ff8c00; border-radius: 6px; padding: 0 22px; font: inherit; font-weight: 700; cursor: pointer; }
+        .quick-search button:hover { background: #ff8c00; color: #000; }
+        .quick-search a { color: #ff8c00; text-decoration: none; font-weight: 600; white-space: nowrap; padding: 10px 6px; }
+        .quick-search a:hover { text-decoration: underline; }
+        @media (max-width: 900px) { .quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+        @media (max-width: 768px) { .quick-grid { margin-top: 0; } .quick-tile { padding: 12px; } }
+        @media (max-width: 480px) { .quick-search { flex-wrap: wrap; } .quick-search a { flex: 1 1 100%; padding: 6px 0; } }
+
+        /* ── Article cards: the whole card is the link ────────── */
+        .article-card-content { position: static; }
+        .article-card .read-more { position: static; }
+        .article-card .read-more::after { content: ''; position: absolute; inset: 0; z-index: 2; }
+
+        /* On a phone each article becomes a short row, not a full screen */
+        @media (max-width: 600px) {
+            .hero.hero-home { padding: 28px 20px 26px; }
+            .hero.hero-home p.hero-home-lead { margin-bottom: 20px; line-height: 1.55; }
+            .hero-home-actions { gap: 10px; }
+            .hero-home-stats { display: none; }
+            .articles-grid { gap: 12px; margin-top: 20px; }
+            .article-card { display: grid; grid-template-columns: 116px minmax(0, 1fr); }
+            .article-card-image { height: 100%; min-height: 104px; }
+            .article-card-image > img { position: absolute; inset: 0; }
+            .article-card-content { padding: 14px; }
+            .article-card h3 { font-size: 1.15rem; line-height: 1.25; margin-bottom: 8px; }
+            .article-card p { display: none; }
+            .article-card .read-more { font-size: 0.95rem; }
+            .section-divider { margin: 40px 0 18px; }
+            .section-more { margin: 14px 0 36px; }
+        }
     </style>
 <link href="https://cdn-images.mailchimp.com/embedcode/classic-061523.css" rel="stylesheet" type="text/css">
     <link rel="canonical" href="https://battletechhq.com/">
@@ -372,11 +409,23 @@
 
     <div class="container">
 
-        <!-- ── ABOUT STRIP ───────────────────────────────────────── -->
-        <div class="about-strip">
-            <p>This site is run by David — host of the <strong>BattleTech Down Under</strong> YouTube channel. I've been playing and painting BattleTech for years and built these tools and guides because the ones I wanted didn't exist. If something's wrong or missing, <a href="mailto:DaveAsp81@gmail.com" style="color:#ff8c00;">let me know</a>.</p>
-            <a href="https://www.youtube.com/@DaveAsp81" target="_blank" class="yt-btn" rel="noopener">▶ Watch on YouTube</a>
-        </div>
+        <!-- ── QUICK START ───────────────────────────────────────── -->
+        <section class="quick-grid" aria-label="Popular tools and guides">
+            <a class="quick-tile" href="/lance-builder"><strong>Build a lance</strong><span>Lance Builder with BV, factions and eras</span></a>
+            <a class="quick-tile" href="/mechs"><strong>Look up a 'Mech</strong><span>Guides with every variant ranked</span></a>
+            <a class="quick-tile" href="/articles/faction-color-schemes"><strong>See paint schemes</strong><span>Great Houses, Clans and mercenaries</span></a>
+            <a class="quick-tile" href="/paint-tool"><strong>Try your own colours</strong><span>Paint Tool with matching paints</span></a>
+            <a class="quick-tile" href="/mech-finder"><strong>Pick my first 'Mech</strong><span>A short quiz for new players</span></a>
+            <a class="quick-tile" href="/compare"><strong>Compare 'Mechs</strong><span>Up to three variants side by side</span></a>
+            <a class="quick-tile" href="/dice-roller"><strong>Roll the dice</strong><span>To-hit, missiles and hit locations</span></a>
+            <a class="quick-tile" href="/opfor-command"><strong>Play solo</strong><span>OpFor Command runs the enemy</span></a>
+        </section>
+        <form class="quick-search" action="/search" method="get" role="search">
+            <label class="sr-only" for="home-q">Search the site</label>
+            <input id="home-q" type="search" name="q" placeholder="Try: Atlas or heat" autocomplete="off">
+            <button type="submit">Search</button>
+            <a href="/tools">All tools &rarr;</a>
+        </form>
 
         <!-- ── LANCE BUILDER ─────────────────────────────────────── -->
         <div class="tool-hero" id="tools">
@@ -408,6 +457,12 @@
                 <div class="sep"></div>
                 <div style="color:#8b8b8b; font-size:0.75rem;">[ PRINT ROSTER ] [ EXPORT ]</div>
             </div>
+        </div>
+
+        <!-- ── ABOUT STRIP ───────────────────────────────────────── -->
+        <div class="about-strip">
+            <p>This site is run by David — host of the <strong>BattleTech Down Under</strong> YouTube channel. I've been playing and painting BattleTech for years and built these tools and guides because the ones I wanted didn't exist. If something's wrong or missing, <a href="mailto:DaveAsp81@gmail.com" style="color:#ff8c00;">let me know</a>.</p>
+            <a href="https://www.youtube.com/@DaveAsp81" target="_blank" class="yt-btn" rel="noopener">▶ Watch on YouTube</a>
         </div>
 
         <!-- ── SOLO PLAY ─────────────────────────────────────────── -->
@@ -593,7 +648,7 @@
 
         <!-- ── LORE ──────────────────────────────────────────────── -->
         
-        <p class="section-more"><a href="/guides#gameplay">All 8 gameplay & strategy articles &rarr;</a></p><div class="section-divider" id="lore">
+        <p class="section-more"><a href="/guides#gameplay">All 9 gameplay & strategy articles &rarr;</a></p><div class="section-divider" id="lore">
             <h2>Lore & Universe</h2>
         </div>
         <div class="articles-grid">
@@ -625,7 +680,7 @@
 
         <!-- ── PAINTING ──────────────────────────────────────────── -->
         
-        <p class="section-more"><a href="/guides#lore">All 10 lore & universe articles &rarr;</a></p><div class="section-divider" id="painting">
+        <p class="section-more"><a href="/guides#lore">All 15 lore & universe articles &rarr;</a></p><div class="section-divider" id="painting">
             <h2>Painting & Hobby</h2>
         </div>
         <div class="articles-grid">
@@ -655,7 +710,8 @@
             </div>
         </div>
 
-        
+        <p class="section-more"><a href="/guides#painting">All 5 painting & hobby articles &rarr;</a></p>
+
         <!-- ── NEWSLETTER ────────────────────────────────────────────── -->
         <div style="margin: 60px 0; background: linear-gradient(135deg, rgba(255,140,0,0.08), rgba(20,20,20,0.95)); border: 1px solid rgba(255,140,0,0.3); border-radius: 12px; padding: 40px; text-align:center;">
             <h2 style="color:#ff8c00; margin-bottom:8px;">📬 BattleTech HQ Newsletter</h2>
@@ -681,7 +737,7 @@
 
         <!-- ── GEAR / BUYING GUIDE ───────────────────────────────── -->
         
-        <p class="section-more"><a href="/guides#painting">All 5 painting & hobby articles &rarr;</a></p><div class="section-divider" id="gear">
+        <div class="section-divider" id="gear">
             <h2>Recommended Gear</h2>
         </div>
         <p style="color:#888; margin-bottom:24px;">These are products I actually use and recommend. Prices are approximate and vary by retailer.</p>
@@ -777,5 +833,35 @@
     </div>
 </footer>
 
+<script>
+/* Count which part of the homepage people click, so the layout can be judged
+   on evidence. Each area has its own event name because names show up in the
+   Google Analytics Events report without any setup. Never send a parameter
+   called "source": Analytics reads it as the traffic source. */
+(function () {
+    function send(name, params) {
+        try { gtag('event', name, params); } catch (err) { /* never block */ }
+    }
+    var areas = [
+        ['.hero-home', 'home_hero_click'],
+        ['.quick-grid, .quick-search', 'home_quick_click'],
+        ['header, footer', 'home_menu_click'],
+        ['main', 'home_section_click']
+    ];
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a || a.classList.contains('skip-link')) { return; }
+        for (var i = 0; i < areas.length; i++) {
+            if (a.closest(areas[i][0])) {
+                send(areas[i][1], { link_url: a.getAttribute('href') });
+                return;
+            }
+        }
+    });
+    document.querySelector('.quick-search').addEventListener('submit', function () {
+        send('home_search', {});
+    });
+})();
+</script>
 </body>
 </html>
