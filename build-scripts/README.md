@@ -165,7 +165,7 @@ Edited by hand, no build step:
 
 ## The one versioned file
 
-`assets/js/opfor-command.v2.js` is the OpFor Command application, extracted
+`assets/js/opfor-command.v3.js` is the OpFor Command application, extracted
 from the page it used to sit inline in. Its filename carries a version because
 `_headers` caches it for a year as `immutable`. Editing it in place without
 renaming means returning visitors keep the old copy for up to a year, so:

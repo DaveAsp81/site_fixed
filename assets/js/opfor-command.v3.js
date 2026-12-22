@@ -1023,7 +1023,7 @@ async function loadData(){
     /* Bump CATALOGUE_V whenever mechs.json changes. force-cache is worth
        keeping for a 15MB file, but without a version key returning players
        keep the old copy indefinitely. v2 = run-MP rounding correction. */
-    const CATALOGUE_V='2';
+    const CATALOGUE_V='3';
     const r=await fetch('mechs.json?v='+CATALOGUE_V,{cache:'force-cache'});
     if(r.ok){
       const n=normalise(await r.json());

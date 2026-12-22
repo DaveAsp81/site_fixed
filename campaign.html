@@ -690,7 +690,7 @@ function cleanCampaign(d) {
 let CATALOGUE = [];
 async function loadCatalogue() {
   let sawNetworkError = false;
-  for (const f of ['mechs.json?v=2','vehicles.json?v=1']) {
+  for (const f of ['mechs.json?v=3','vehicles.json?v=1']) {
     try {
       const r = await fetch(f);
       if (!r.ok) continue;
