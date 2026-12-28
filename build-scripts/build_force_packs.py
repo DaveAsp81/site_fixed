@@ -49,7 +49,8 @@ STATUS = {"retired": "Retired", "unclear": "May be retired", "limited": "Limited
 RETIRED_BOXES = {"agoac", "clan", "beginner", "beginner22"}
 VEHICLE_GUIDES = {"Demolisher": "demolisher", "Schrek PPC Carrier": "schrek", "Pegasus": "pegasus",
                   "Manticore": "manticore", "SRM Carrier": "srm-carrier", "Hetzer": "hetzer",
-                  "Bulldog": "bulldog"}
+                  "Bulldog": "bulldog", "Vedette": "vedette", "LRM Carrier": "lrm-carrier",
+                  "Warrior H-7": "warrior", "Ontos": "ontos"}
 # Other names people search for, where mechs.json does not already supply one.
 ALSO = {"Mongrel": "Grendel", "Bane": "Kraken", "Black Python": "Viper",
         "Loki Mk II": "Hellbringer Mk II", "Savage Wolf": "Mad Cat Mk IV",

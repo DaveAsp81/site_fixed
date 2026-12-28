@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-T2794K8B9W"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-T2794K8B9W');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Every Valkyrie variant ranked. The Federated Suns&#x27; 30-ton missile &#x27;Mech, why an LRM 10 on a light works so well, and which refit to field.">
+    <meta name="keywords" content="Valkyrie BattleTech, Valkyrie VLK-QA, VLK-QD, VLK-QS5, Valkyrie variants, Federated Suns light mech, LRM light mech, Inner Sphere Command Lance">
+    <title>Valkyrie: Every Variant Ranked | BattleTech HQ</title>
+    <link rel="canonical" href="https://battletechhq.com/valkyrie">
+    <meta property="og:title" content="Valkyrie: Every Variant Ranked">
+    <meta property="og:description" content="Fifteen Valkyrie variants ranked, from the VLK-QA of 2787 to the Dark Age rebuilds, and how to use the best light fire support &#x27;Mech there is.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://battletechhq.com/valkyrie">
+    <meta property="og:image" content="https://battletechhq.com/assets/images/og/valkyrie.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:site_name" content="BattleTech HQ">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Valkyrie: Every Variant Ranked">
+    <meta name="twitter:description" content="Fifteen Valkyrie variants ranked, from the VLK-QA of 2787 to the Dark Age rebuilds, and how to use the best light fire support &#x27;Mech there is.">
+    <meta name="twitter:image" content="https://battletechhq.com/assets/images/og/valkyrie.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+    <meta name="theme-color" content="#ff8c00">
+    <style>
+        .mech-hero {
+            background: linear-gradient(135deg, rgba(255,140,0,0.12), rgba(20,20,20,0.98));
+            border: 2px solid #ff8c00;
+            border-radius: 12px;
+            padding: 36px;
+            margin: 40px 0 30px;
+        }
+        .mech-hero h1 { color: #ff8c00; font-size: 2.2rem; margin: 0 0 6px; }
+        .mech-hero-grid {
+            display: flex;
+            gap: 34px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+        .mech-hero-grid .verdict-box { flex: 1; min-width: 300px; }
+        .mech-schematic {
+            flex: 0 0 240px;
+            margin: 0;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid #2a2a2a;
+            border-radius: 8px;
+            padding: 18px 18px 14px;
+        }
+        .mech-schematic img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+        }
+        .mech-schematic figcaption {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.74rem;
+            line-height: 1.5;
+            letter-spacing: 0.02em;
+            color: #777;
+            margin-top: 14px;
+            border-top: 1px solid #262626;
+            padding-top: 10px;
+        }
+        @media (max-width: 640px) {
+            .mech-schematic { flex: 0 0 100%; max-width: 260px; margin: 0 auto; }
+        }
+        .mech-hero .sub {
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #888;
+            font-size: 0.8rem;
+            margin-bottom: 22px;
+        }
+        .verdict-box {
+            background: rgba(0,0,0,0.35);
+            border-left: 3px solid #ff8c00;
+            padding: 20px 24px;
+            border-radius: 0 8px 8px 0;
+        }
+        .verdict-box p { color: #ddd; line-height: 1.75; margin: 0 0 12px; }
+        .verdict-box p:last-child { margin-bottom: 0; }
+
+        .breadcrumb {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #777;
+            margin: 24px 0 0;
+        }
+        .breadcrumb a { color: #ff8c00; text-decoration: none; }
+
+        .mech-body h2 {
+            color: #ff8c00;
+            font-size: 1.5rem;
+            margin: 48px 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #2a2a2a;
+        }
+        .mech-body h3 { color: #e8e8e8; font-size: 1.12rem; margin: 0; }
+        .mech-body p { color: #c8c8c8; line-height: 1.8; margin: 0 0 18px; max-width: 800px; }
+        .mech-body ul { color: #c8c8c8; line-height: 1.8; max-width: 800px; }
+        .mech-body li { margin-bottom: 8px; }
+
+        .heat-callout {
+            background: rgba(176,58,36,0.10);
+            border: 1px solid rgba(176,58,36,0.45);
+            border-radius: 10px;
+            padding: 24px 28px;
+            margin: 26px 0;
+        }
+        .heat-callout h3 { color: #e07a5f; margin-bottom: 14px; }
+        .heat-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.92rem; }
+        .heat-table th {
+            text-align: left;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            color: #999;
+            padding: 8px 10px;
+            border-bottom: 1px solid #333;
+        }
+        .heat-table td { padding: 8px 10px; border-bottom: 1px solid #222; color: #ccc; }
+        .heat-table td.bad { color: #e07a5f; font-weight: 600; }
+
+        .vcard {
+            background: rgba(20,20,20,0.98);
+            border: 1px solid #2a2a2a;
+            border-left: 3px solid #ff8c00;
+            border-radius: 8px;
+            padding: 22px 24px;
+            margin-bottom: 18px;
+        }
+        .vcard-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 8px; }
+        .vstats {
+            font-family: 'Courier New', monospace;
+            font-size: 0.82rem;
+            color: #8a8a8a;
+            line-height: 1.7;
+            margin: 0 0 12px;
+        }
+        .vcard p:last-child { margin-bottom: 0; }
+
+        .tier {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 3px 11px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+        .tier-pick { background: rgba(90,160,90,0.18); border: 1px solid rgba(90,160,90,0.5); color: #7fbf7f; }
+        .tier-solid { background: rgba(255,140,0,0.15); border: 1px solid rgba(255,140,0,0.45); color: #ff8c00; }
+        .tier-situational { background: rgba(140,140,140,0.15); border: 1px solid rgba(140,140,140,0.4); color: #aaa; }
+        .tier-trap { background: rgba(176,58,36,0.18); border: 1px solid rgba(176,58,36,0.5); color: #e07a5f; }
+
+        .rubric {
+            background: rgba(20,20,20,0.98);
+            border: 1px solid #2a2a2a;
+            border-radius: 8px;
+            padding: 8px 24px;
+            margin: 20px 0 14px;
+        }
+        .rubric-row {
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+            padding: 16px 0;
+            border-bottom: 1px solid #1e1e1e;
+        }
+        .rubric-row:last-child { border-bottom: none; }
+        .rubric-row .tier { flex: 0 0 96px; text-align: center; margin-top: 3px; }
+        .rubric-row p { margin: 0; color: #bbb; font-size: 0.94rem; line-height: 1.65; }
+        .rubric-note {
+            font-size: 0.87rem !important;
+            color: #888 !important;
+            line-height: 1.7 !important;
+            border-left: 2px solid #333;
+            padding-left: 16px;
+        }
+
+        .table-wrap { overflow-x: auto; margin: 22px 0 10px; }        .vtable { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 900px; }
+        .vtable th {
+            text-align: left;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            font-size: 0.72rem;
+            color: #999;
+            padding: 10px;
+            border-bottom: 1px solid #333;
+            position: sticky;
+            top: 0;
+            background: #0e0e0e;
+        }
+        .vtable td { padding: 9px 10px; border-bottom: 1px solid #1e1e1e; color: #bbb; vertical-align: top; }
+        .vtable tr.era-row th {
+            color: #ff8c00;
+            background: rgba(255,140,0,0.07);
+            font-size: 0.75rem;
+            position: static;
+        }
+        .vtable td.vname { color: #e8e8e8; font-weight: 600; white-space: nowrap; }
+        .vtable td.wpn { color: #999; font-size: 0.82rem; }
+        .vtable td.num { font-family: 'Courier New', monospace; white-space: nowrap; }
+        .beaten {
+            display: block;
+            margin-top: 6px;
+            font-size: 0.72rem;
+            color: #8a6a5f;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 0.03em;
+            white-space: nowrap;
+        }
+
+        .fam {
+            background: rgba(20,20,20,0.98);
+            border: 1px solid #2a2a2a;
+            border-top: 3px solid #3d7ea6;
+            border-radius: 8px;
+            padding: 20px 22px;
+        }
+        .fam-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin: 22px 0; }
+
+        .tool-cta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin: 30px 0 10px;
+        }
+        .tool-cta a {
+            display: block;
+            background: rgba(20,20,20,0.98);
+            border: 1px solid #2a2a2a;
+            border-left: 3px solid #ff8c00;
+            border-radius: 8px;
+            padding: 22px 24px;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .tool-cta a:hover { border-color: #ff8c00; background: rgba(255,140,0,0.06); }
+        .tool-cta strong { color: #ff8c00; display: block; margin-bottom: 6px; font-size: 1.05rem; }
+        .tool-cta span { color: #999; font-size: 0.9rem; line-height: 1.6; }
+
+        .faq h3 { color: #ff8c00; font-size: 1.05rem; margin: 26px 0 8px; }
+
+        .srcnote {
+            font-size: 0.82rem;
+            color: #777;
+            border-top: 1px solid #2a2a2a;
+            padding-top: 18px;
+            margin-top: 44px;
+            line-height: 1.7;
+            max-width: 800px;
+        }
+        .mech-plate {
+            margin: 28px 0;
+            padding: 0;
+            background: #0d0d0d;
+            border: 1px solid #2a2a2a;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .mech-plate img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+        }
+        .mech-plate figcaption {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.76rem;
+            line-height: 1.6;
+            color: #777;
+            padding: 12px 18px 14px;
+            border-top: 1px solid #262626;
+        }
+        .voice-note {
+            background: rgba(61,126,166,0.08);
+            border-left: 3px solid #3d7ea6;
+            border-radius: 0 8px 8px 0;
+            padding: 14px 20px;
+            margin: 26px 0 0;
+            color: #9db4c4;
+            font-size: 0.92rem;
+            line-height: 1.7;
+            max-width: 820px;
+        }
+        .voice-note strong { color: #bcd4e4; }
+    </style>
+    <link rel="manifest" href="/site.webmanifest">
+    <script defer src="/assets/js/site.js"></script>
+    <script type="application/ld+json" data-sd="site">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://battletechhq.com/valkyrie#article","headline":"Valkyrie: Every Variant Ranked","description":"Every Valkyrie variant ranked. The Federated Suns' 30-ton missile 'Mech, why an LRM 10 on a light works so well, and which refit to field.","image":"https://battletechhq.com/assets/images/og/valkyrie.jpg","url":"https://battletechhq.com/valkyrie","mainEntityOfPage":"https://battletechhq.com/valkyrie","author":{"@id":"https://battletechhq.com/about#david-white"},"publisher":{"@id":"https://battletechhq.com/#organization"},"isPartOf":{"@id":"https://battletechhq.com/#website"},"inLanguage":"en","breadcrumb":{"@id":"https://battletechhq.com/valkyrie#breadcrumb"},"articleSection":"Mech Guides"},{"@type":"BreadcrumbList","@id":"https://battletechhq.com/valkyrie#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://battletechhq.com/"},{"@type":"ListItem","position":2,"name":"Mechs","item":"https://battletechhq.com/mechs"},{"@type":"ListItem","position":3,"name":"Valkyrie","item":"https://battletechhq.com/valkyrie"}]},{"@type":"Person","@id":"https://battletechhq.com/about#david-white","name":"David White","url":"https://battletechhq.com/about","sameAs":["https://www.youtube.com/@DaveAsp81","https://www.reddit.com/user/daveasp1981"]},{"@type":"Organization","@id":"https://battletechhq.com/#organization","name":"BattleTech HQ","url":"https://battletechhq.com/","logo":{"@type":"ImageObject","url":"https://battletechhq.com/assets/images/icon-512.png","width":512,"height":512},"sameAs":["https://www.youtube.com/@DaveAsp81"]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+    <header>
+    <div class="header-content">
+        <a href="/" class="logo">BattleTech HQ</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+            <span aria-hidden="true">&#9776;</span> Menu
+        </button>
+        <nav id="site-nav" aria-label="Main">
+            <ul>
+                <li><a href="/lance-builder">Lance Builder</a></li>
+                <li><a href="/tools">Tools</a></li>
+                <li><a href="/mechs" aria-current="page">Mech Guides</a></li>
+                <li><a href="/guides">Articles</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a class="nav-search" href="/search"><span aria-hidden="true">&#9906;</span> Search</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+<main id="main">
+
+    <div class="container">
+
+        <p class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/mechs">Mechs</a> &rsaquo; Valkyrie</p>
+
+        <div class="mech-hero">
+            <h1>Valkyrie</h1>
+            <p class="sub">30 tons &middot; Inner Sphere &middot; 15 variants &middot; 2787 to 3139</p>
+            <div class="mech-hero-grid">
+            <figure class="mech-schematic">
+                <picture>
+                    <source srcset="assets/images/valkyrie-schematic.webp" type="image/webp">
+                    <img src="assets/images/valkyrie-schematic.png"
+                         alt="Illustration of a Valkyrie BattleMech, a lean humanoid with a column of missile tubes in its chest and a laser in place of its right hand"
+                         width="309" height="418" loading="eager" decoding="async">
+                </picture>
+                <figcaption>Ten missile tubes in the chest, one laser on the arm, and a very good sense of when to leave.</figcaption>
+            </figure>
+            <div class="verdict-box">
+                <p>Somebody put an LRM 10 on a thirty-ton 'Mech, and for once nobody had to apologise for it.</p>
+                <p>It was designed for the Star League. The Star League fell over before the first one was finished, so when Corean started production on New Avalon in 2787, the Federated Suns got nearly all of them. They've been the Davion light 'Mech ever since. There was also a lawsuit, because Harvard thought it looked a good deal like their Wasp LAM. There's always a lawsuit.</p>
+                <p><strong>Most lights have to go and find the enemy.</strong> This one can stand twenty hexes back, behind a tree, and still be useful. When somebody comes to do something about it, it jumps five hexes away and carries on.</p>
+                <p>It has six tons of armour, which is a lot for thirty tons. That's why there are so many old Valkyrie pilots.</p>
+                <p>One warning. There's one ton of missiles, which is twelve shots. I've watched people fire at everything they could see and then spend the second half of the game holding a medium laser.</p>
+                <p><strong>What it is.</strong> Thirty tons, walking five, running eight and jumping five on a 150-rated engine. 15 variants rated here, the earliest from 2787, the newest from 3139.</p>
+            </div>
+            </div>
+        </div>
+
+        <aside class="rules-update" aria-label="Rules update">
+            <p><strong>2026 Core Rulebook:</strong> The extended-range LRM on the QD6 and QD8 no longer halves its cluster roll inside minimum range, and it can use Artemis now, so both got better. An ammunition explosion gives the pilot one hit where it used to give two, which matters on the QA and QF because they have no CASE. <a href="/articles/core-rulebook-changes">What changed in the new rules &rarr;</a></p>
+        </aside>
+
+        <div class="mech-body">
+
+            <h2>Why it earns its tonnage</h2>
+            <p>The VLK-QA is 723 Battle Value and does 1/2/1 with indirect fire. It doesn't sound like much. But it does it from turn one, from behind a hill, on a 'Mech with armour 3 and structure 3 that can leave whenever it likes.</p>
+            <p>The LRM and the laser make seven heat, and a full jump makes five more. That's 12 against 11 sinks, so heat is somebody else's hobby.</p>
+            <p><strong>Two of them is a nice number.</strong> For about the price of one heavy you get twenty missiles a turn from two directions, and both of them can run away.</p>
+
+            <h2>QA to QDD</h2>
+            <p>The QF swaps the laser for a flamer. It was the most common version in the Succession Wars, which tells you more about the supply of lasers than about the flamer.</p>
+            <p>The QD arrived in 3049 with CASE, Artemis, a pulse laser and better armour. It's the one to have in the Clan Invasion.</p>
+            <p>After that it goes in all directions. The QS5 and QW5 carry multi-missile launchers, the QD3 is fast, and the QT2 is a Taurian one with a light PPC. The QD5 took an ATM 3 from Clan Diamond Shark, who turned out to be the only people selling the ammunition. That project was abandoned.</p>
+
+            <h2>How these are rated</h2>
+            <p>Every verdict below is against <strong>other Valkyrie variants</strong>. These are separate builds, so engine, armour and jump all differ. None of them fails the Trap test.</p>
+
+            <div class="rubric">
+                <div class="rubric-row">
+                    <span class="tier tier-pick">Worth it</span>
+                    <p>Nothing in its era does the chassis's job better for the money.</p>
+                </div>
+                <div class="rubric-row">
+                    <span class="tier tier-solid">Solid</span>
+                    <p>Does the job competently. Another variant does it better or cheaper, but there is no reason to avoid this one.</p>
+                </div>
+                <div class="rubric-row">
+                    <span class="tier tier-situational">Situational</span>
+                    <p>Only earns its Battle Value if you specifically need what it carries. C3, stealth, a command console, flak, jump jets.</p>
+                </div>
+                <div class="rubric-row">
+                    <span class="tier tier-trap">Trap</span>
+                    <p>Another variant in the same era, at no more than 3 percent above its Battle Value, matches or beats it on every Alpha Strike damage band, on armour, on structure, and carries every special ability it has. Nothing gained, something lost, no dearer.</p>
+                </div>
+            </div>
+            <p class="rubric-note">Only the Trap tier is calculated. It is worked out from the variant data rather than decided by me, which means it is falsifiable: to argue with it you only have to name something the cheaper machine gives up. The other three are my opinion and you should treat them that way. None of the 15 Valkyrie variants fail the Trap test. <a href="/rating-scale" style="color:#ff8c00;">The full rating scale is here</a>, including what it deliberately does not measure.</p>
+
+            <h2>The variants worth arguing about</h2>
+            <p>All 15 are in the table further down. These are the ones that change how you think about the chassis.</p>
+
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>VLK-QA: the original</h3>
+    <span class="tier tier-pick">Worth it</span>
+  </div>
+  <p class="vstats">30 tons &middot; BV 723 &middot; PV 22 &middot; Missile Boat &middot; 2787<br>
+  Walk 5 / Run 8 / Jump 5 &middot; 11 Single &middot; 150 Fusion Engine<br>
+  1x Medium Laser, 1x LRM 10</p>
+  <p>An LRM 10 and a medium laser. 1/2/1 with indirect fire for 723. It&#x27;s on the first card in the Command Lance, and in 3025 it&#x27;s one of the best light &#x27;Mechs anybody can bring.</p>
+</div>
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>VLK-QF: the flamer one</h3>
+    <span class="tier tier-situational">Situational</span>
+  </div>
+  <p class="vstats">30 tons &middot; BV 653 &middot; PV 19 &middot; Missile Boat &middot; 2967<br>
+  Walk 5 / Run 8 / Jump 5 &middot; 11 Single &middot; 150 Fusion Engine<br>
+  1x Flamer, 1x LRM 10</p>
+  <p>70 points cheaper and it can&#x27;t hurt a &#x27;Mech up close. Take it if you&#x27;re expecting infantry or want to set fire to a wood. Otherwise pay for the laser.</p>
+</div>
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>VLK-QD: the good refit</h3>
+    <span class="tier tier-pick">Worth it</span>
+  </div>
+  <p class="vstats">30 tons &middot; BV 807 &middot; PV 25 &middot; Missile Boat &middot; 3049<br>
+  Walk 5 / Run 8 / Jump 5 &middot; 10 Single &middot; 150 Fusion Engine<br>
+  1x Medium Pulse Laser, 1x LRM 10</p>
+  <p>A medium pulse laser, Artemis on the LRM, CASE, and armour 4. 2/2/1 for 807. Eighty-four points over the QA and worth all of them.</p>
+</div>
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>VLK-QS5: the flexible one</h3>
+    <span class="tier tier-pick">Worth it</span>
+  </div>
+  <p class="vstats">30 tons &middot; BV 774 &middot; PV 25 &middot; Missile Boat &middot; 3070<br>
+  Walk 5 / Run 8 / Jump 5 &middot; 10 Single &middot; 150 Fusion Engine<br>
+  1x Medium Laser, 1x MML 9</p>
+  <p>An MML 9, which is LRMs at a distance and SRMs up close. 2/2/1 with armour 4 and CASE for 774. It does what the QD does and costs less.</p>
+</div>
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>VLK-QD3: the runner</h3>
+    <span class="tier tier-solid">Solid</span>
+  </div>
+  <p class="vstats">30 tons &middot; BV 882 &middot; PV 30 &middot; Striker &middot; 3067<br>
+  Walk 7 / Run 11 / Jump 6 &middot; 10 IS Double &middot; 210 Fusion Engine<br>
+  2x ER Medium Laser, 1x LRM 5</p>
+  <p>Walks seven, runs eleven, jumps six. Two ER medium lasers and an LRM 5. 2/2/0 for 882. A Striker, not a Missile Boat, and you should fly it like one.</p>
+</div>
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>VLK-QD8: the long one</h3>
+    <span class="tier tier-pick">Worth it</span>
+  </div>
+  <p class="vstats">30 tons &middot; BV 787 &middot; PV 21 &middot; Missile Boat &middot; 3102<br>
+  Walk 6 / Run 9 / Jump 6 &middot; 10 IS Double &middot; 180 XL Engine<br>
+  1x Light PPC, 1x Extended LRM 10</p>
+  <p>A light PPC and an extended LRM 10. 1/2/2 for 787. Hardly anything of thirty tons can do two damage at long range. The rules changes helped it as well.</p>
+</div>
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>VLK-QD5: the one with no ammunition</h3>
+    <span class="tier tier-situational">Situational</span>
+  </div>
+  <p class="vstats">30 tons &middot; BV 690 &middot; PV 21 &middot; Missile Boat &middot; 3101<br>
+  Walk 5 / Run 8 / Jump 5 &middot; 10 IS Double &middot; 150 XL Engine(IS)<br>
+  1x Medium Pulse Laser, 1x MML 7, 1x ATM 3</p>
+  <p>An MML 7 and an ATM 3, 3/2/1 for 690. On paper it&#x27;s the hardest-hitting Valkyrie up close. In the story its owners couldn&#x27;t buy the missiles. If your table doesn&#x27;t care about the story, it&#x27;s a bargain.</p>
+</div>
+
+            <h2>On the table</h2>
+            <p><strong>Piloting one.</strong> Find a hill or a wood about fifteen hexes out and stay behind it. Fire the LRM at whatever your spotter can see, and count your shots. When something fast comes for you, jump away and use the laser on the way. In the last third of the game, when things are damaged, come forward and help finish them.</p>
+            <p><strong>Opposing one.</strong> Get inside six hexes. The LRM has a minimum range and the medium laser isn't much of a threat. A Jenner or a Locust will do it, or a Phoenix Hawk if you want to be sure. If you can't catch it, stay out of sight of its spotter and make it use up its twelve shots.</p>
+
+            <h2>Against OpFor Command</h2>
+            <p>If you run solo games with our <a href="/opfor-command" style="color:#ff8c00;">AI opponent</a>, this is what to expect. 11 of the 15 variants are tagged Missile Boat.</p>
+            <ul>
+                <li>Missile Boats hang back and fire indirectly, so they'll sit behind something and annoy you.</li>
+                <li>The <strong>QD3</strong>, <strong>QD4</strong> and <strong>QT2</strong> are Strikers and will come round your side.</li>
+                <li>The <strong>QD2</strong> is a Sniper, with two light AC/2s that you will barely notice.</li>
+                <li>All of them jump at least five.</li>
+            </ul>
+            <p>Send one fast 'Mech after it early. Do not send two.</p>
+
+            <h2>All 15 variants</h2>
+            <p>Damage figures are the Alpha Strike short, medium and long values. BV is Battle Value 2.0.</p>
+            <p>Want to see the VLK-QA, VLK-QD and VLK-QS5 side by side? <a href="/compare?m=valkyrie-vlk-qa,valkyrie-vlk-qd,valkyrie-vlk-qs5" style="color:#ff8c00;">Open them in Mech Compare</a>, then swap in any other variant.</p>
+
+            <div class="table-wrap">
+                <table class="vtable">
+                    <thead>
+                        <tr><th>Variant</th><th>Intro</th><th>BV</th><th>PV</th><th>Role</th><th>Weapons</th><th>S/M/L</th><th>Verdict</th></tr>
+                    </thead>
+                    <tbody>
+<tr class="era-row"><th colspan="8">Early Succession War</th></tr>
+<tr><td class="vname">VLK-QA</td><td>2787</td><td>723</td><td>22</td><td>Missile Boat</td><td class="wpn">1x Medium Laser, 1x LRM 10</td><td class="num">1/2/1</td><td><span class="tier tier-pick">Worth it</span></td></tr>
+<tr class="era-row"><th colspan="8">Late Succession War - LosTech</th></tr>
+<tr><td class="vname">VLK-QF</td><td>2967</td><td>653</td><td>19</td><td>Missile Boat</td><td class="wpn">1x Flamer, 1x LRM 10</td><td class="num">1/1/1</td><td><span class="tier tier-situational">Situational</span></td></tr>
+<tr class="era-row"><th colspan="8">Clan Invasion</th></tr>
+<tr><td class="vname">VLK-QD</td><td>3049</td><td>807</td><td>25</td><td>Missile Boat</td><td class="wpn">1x Medium Pulse Laser, 1x LRM 10</td><td class="num">2/2/1</td><td><span class="tier tier-pick">Worth it</span></td></tr>
+<tr class="era-row"><th colspan="8">Civil War</th></tr>
+<tr><td class="vname">VLK-QD1</td><td>3067</td><td>878</td><td>22</td><td>Missile Boat</td><td class="wpn">1x ER Medium Laser, 1x LRM 15</td><td class="num">2/2/2</td><td><span class="tier tier-solid">Solid</span></td></tr>
+<tr><td class="vname">VLK-QD3</td><td>3067</td><td>882</td><td>30</td><td>Striker</td><td class="wpn">2x ER Medium Laser, 1x LRM 5</td><td class="num">2/2/0</td><td><span class="tier tier-solid">Solid</span></td></tr>
+<tr class="era-row"><th colspan="8">Jihad</th></tr>
+<tr><td class="vname">VLK-QS5</td><td>3070</td><td>774</td><td>25</td><td>Missile Boat</td><td class="wpn">1x Medium Laser, 1x MML 9</td><td class="num">2/2/1</td><td><span class="tier tier-pick">Worth it</span></td></tr>
+<tr><td class="vname">VLK-QD2</td><td>3072</td><td>638</td><td>16</td><td>Sniper</td><td class="wpn">1x ER Medium Laser, 2x Light AC/2</td><td class="num">1/1/1</td><td><span class="tier tier-situational">Situational</span></td></tr>
+<tr><td class="vname">VLK-QW5</td><td>3072</td><td>701</td><td>24</td><td>Missile Boat</td><td class="wpn">1x Medium Laser, 1x MML 7</td><td class="num">2/2/1</td><td><span class="tier tier-solid">Solid</span></td></tr>
+<tr class="era-row"><th colspan="8">Early Republic</th></tr>
+<tr><td class="vname">VLK-QT2</td><td>3081</td><td>863</td><td>26</td><td>Striker</td><td class="wpn">1x Light PPC, 1x Streak SRM 6</td><td class="num">2/2/1</td><td><span class="tier tier-solid">Solid</span></td></tr>
+<tr><td class="vname">VLK-QD4</td><td>3085</td><td>657</td><td>24</td><td>Striker</td><td class="wpn">1x ER Medium Laser, 1x MML 7</td><td class="num">2/2/0</td><td><span class="tier tier-solid">Solid</span></td></tr>
+<tr><td class="vname">VLK-QD6</td><td>3088</td><td>827</td><td>22</td><td>Missile Boat</td><td class="wpn">1x ER Medium Laser, 1x Extended LRM 10</td><td class="num">1/2/1</td><td><span class="tier tier-solid">Solid</span></td></tr>
+<tr class="era-row"><th colspan="8">Late Republic</th></tr>
+<tr><td class="vname">VLK-QD5</td><td>3101</td><td>690</td><td>21</td><td>Missile Boat</td><td class="wpn">1x Medium Pulse Laser, 1x MML 7, 1x ATM 3</td><td class="num">3/2/1</td><td><span class="tier tier-situational">Situational</span></td></tr>
+<tr><td class="vname">VLK-QD8</td><td>3102</td><td>787</td><td>21</td><td>Missile Boat</td><td class="wpn">1x Light PPC, 1x Extended LRM 10</td><td class="num">1/2/2</td><td><span class="tier tier-pick">Worth it</span></td></tr>
+<tr><td class="vname">VLK-QDD</td><td>3106</td><td>834</td><td>24</td><td>Missile Boat</td><td class="wpn">1x ER Medium Laser, 1x LRM 10</td><td class="num">1/2/1</td><td><span class="tier tier-solid">Solid</span></td></tr>
+<tr class="era-row"><th colspan="8">Dark Age</th></tr>
+<tr><td class="vname">C</td><td>3139</td><td>936</td><td>26</td><td>Missile Boat</td><td class="wpn">1x Medium Pulse Laser, 1x LRM 10</td><td class="num">2/2/1</td><td><span class="tier tier-solid">Solid</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Where and when you can field it</h2>
+            <p>Availability for the VLK-QA by era, straight off the Master Unit List.</p>
+
+            <div class="table-wrap">
+                <table class="vtable" style="min-width:600px;">
+                    <thead><tr><th>Era</th><th>Available to</th></tr></thead>
+                    <tbody>
+<tr><td class="vname">Early Succession War (2781 - 2900)</td><td>Federated Suns, Mercenary</td></tr>
+<tr><td class="vname">Late Succession War - LosTech (2901 - 3019)</td><td>Federated Suns, Kell Hounds, Lyran Commonwealth, Mercenary, Taurian Concordat, Wolf&#x27;s Dragoons</td></tr>
+<tr><td class="vname">Late Succession War - Renaissance (3020 - 3049)</td><td>ComStar, Federated Suns, Kell Hounds, Lyran Commonwealth, Mercenary, Taurian Concordat, Wolf&#x27;s Dragoons</td></tr>
+<tr><td class="vname">Clan Invasion (3050 - 3061)</td><td>ComStar, Federated Commonwealth, Federated Suns, Kell Hounds, Lyran Alliance, Lyran Commonwealth, Mercenary, Taurian Concordat, Wolf&#x27;s Dragoons</td></tr>
+<tr><td class="vname">Civil War (3062 - 3067)</td><td>ComStar, Federated Commonwealth, Federated Suns, Kell Hounds, Lyran Alliance, Mercenary, Taurian Concordat, Wolf&#x27;s Dragoons</td></tr>
+<tr><td class="vname">Jihad (3068 - 3080)</td><td>Calderon Protectorate, ComStar, Federated Suns, Filtvelt Coalition, Fronc Reaches, Kell Hounds, Lyran Alliance, Mercenary, Taurian Concordat, Wolf&#x27;s Dragoons</td></tr>
+<tr><td class="vname">Early Republic (3081 - 3100)</td><td>Calderon Protectorate, Federated Suns, Filtvelt Coalition, Fronc Reaches, Mercenary, Taurian Concordat</td></tr>
+<tr><td class="vname">Late Republic (3101 - 3130)</td><td>Calderon Protectorate, Federated Suns, Filtvelt Coalition, Fronc Reaches, Mercenary, Taurian Concordat</td></tr>
+<tr><td class="vname">Dark Age (3131 - 3150)</td><td>Calderon Protectorate, Filtvelt Coalition, Fronc Reaches, Pirates, Taurian Concordat</td></tr>
+<tr><td class="vname">ilClan (3151 - 9999)</td><td>Filtvelt Coalition, Fronc Reaches, Pirates</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Related machines</h2>
+
+            <div class="fam-grid">
+<div class="fam">
+  <h3>Javelin</h3>
+  <p class="vstats">30 tons &middot; Inner Sphere &middot; 11 variants &middot; BV 590 to 1155</p>
+  <p>The same weight with two SRM 6s. It does its work at three hexes, not twenty.</p>
+</div>
+<div class="fam">
+  <h3><a href="/stinger" style="color:#e8e8e8;">Stinger</a></h3>
+  <p class="vstats">20 tons &middot; Mixed &middot; 17 variants &middot; BV 341 to 754</p>
+  <p>The lighter scout that a Valkyrie often replaced.</p>
+</div>
+<div class="fam">
+  <h3><a href="/hollander" style="color:#e8e8e8;">Hollander</a></h3>
+  <p class="vstats">35 tons &middot; Inner Sphere &middot; 3 variants &middot; BV 873 to 953</p>
+  <p>Another light with a gun that&#x27;s too big for it. A Gauss rifle, in this case.</p>
+</div>
+</div>
+
+            <h2>Take it to the table</h2>
+
+            <div class="tool-cta">
+                <a href="/lance-builder">
+                    <strong>&#9881; Build a lance around it</strong>
+                    <span>Filter by faction and era, track BV and tonnage live, and print the roster.</span>
+                </a>
+                <a href="/opfor-command">
+                    <strong>&#9876; Fight one solo</strong>
+                    <span>Put a Valkyrie in the opposing force and let the AI drive it.</span>
+                </a>
+            </div>
+
+            <h2>Common questions</h2>
+
+            <div class="faq">
+                <h3>Is the Valkyrie a good &#x27;Mech?</h3>
+                <p>Yes. It is one of the best light fire support 'Mechs in the game. It has an LRM 10, six tons of armour and a five-hex jump for 723 Battle Value.</p>
+
+                <h3>What is the best Valkyrie variant?</h3>
+                <p>The VLK-QA in the Succession Wars, the VLK-QD in the Clan Invasion era, and the VLK-QS5 in the Jihad.</p>
+
+                <h3>Which faction uses the Valkyrie?</h3>
+                <p>The Federated Suns, mainly. For most of its life it was built in one factory on New Avalon.</p>
+
+                <h3>Which force pack has a Valkyrie?</h3>
+                <p>The Inner Sphere Command Lance, with cards for the VLK-QA and VLK-QD.</p>
+
+                <h3>How much ammunition does a Valkyrie carry?</h3>
+                <p>The VLK-QA has one ton of LRM ammunition, which is twelve shots. Don't fire it at targets you will probably miss.</p>
+            </div>
+
+            <p class="srcnote">Stats on this page are generated directly from our variant database, which is reconciled against the Master Unit List for Battle Value, introduction dates and per-era faction availability. Alpha Strike damage values are the standard card figures. History is from the Technical Readouts as summarised on <a href="https://www.sarna.net" target="_blank" rel="noopener" style="color:#ff8c00;">Sarna.net</a>. If you spot something wrong, <a href="mailto:DaveAsp81@gmail.com" style="color:#ff8c00;">tell me</a> and I will fix it.</p>
+
+        </div>
+    </div>
+
+    </main>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4>BattleTech HQ</h4>
+            <p>Guides, tools and opinions for the modern MechWarrior, from the
+            <a href="https://www.youtube.com/@DaveAsp81" target="_blank" rel="noopener" style="color:#ff8c00;">BattleTech Down Under</a>
+            YouTube channel. Something wrong or missing?
+            <a href="mailto:DaveAsp81@gmail.com" style="color:#ff8c00;">Tell me</a>.</p>
+            <p style="margin-top:14px;"><a class="bmc-button" href="https://buymeacoffee.com/daveasp" target="_blank" rel="noopener">&#9749; Buy me a coffee</a></p>
+        </div>
+        <div class="footer-section">
+            <h4>Tools</h4>
+            <ul>
+                <li><a href="/lance-builder">Lance Builder</a></li>
+                <li><a href="/game-tracker">Game Tracker</a></li>
+                <li><a href="/dice-roller">Dice Roller</a></li>
+                <li><a href="/opfor-command">OpFor Command</a></li>
+                <li><a href="/campaign">Campaign Tracker</a></li>
+                <li><a href="/scenario-generator">Scenario Generator</a></li>
+                <li><a href="/paint-tool">Paint Tool</a></li>
+                <li><a href="/compare">Mech Compare</a></li>
+                <li><a href="/mech-finder">Mech Finder</a></li>
+                <li><a href="/tools">All tools &rarr;</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h4>Reading</h4>
+            <ul>
+                <li><a href="/articles/battletech-beginner-guide">Start here</a></li>
+                <li><a href="/cheat-sheets">Rules cheat sheets</a></li>
+                <li><a href="/mechs">Mech Guides</a></li>
+                <li><a href="/units">Famous units</a></li>
+                <li><a href="/stockists">Where to buy</a></li>
+                <li><a href="/guides">All guides &amp; articles</a></li>
+                <li><a href="/rating-scale">How guides are rated</a></li>
+                <li><a href="/search">Search the site</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h4>Elsewhere</h4>
+            <ul>
+                <li><a href="https://www.sarna.net" target="_blank" rel="noopener">Sarna.net &mdash; BattleTech Wiki</a></li>
+                <li><a href="https://www.masterunitlist.info" target="_blank" rel="noopener">Master Unit List</a></li>
+                <li><a href="https://megamek.org" target="_blank" rel="noopener">MegaMek &mdash; free digital BT</a></li>
+                <li><a href="https://store.catalystgamelabs.com" target="_blank" rel="noopener">Catalyst Game Labs</a></li>
+                <li><a href="https://battletech.com" target="_blank" rel="noopener">Official BattleTech</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p><a href="/about">About</a> &middot; <a href="/contact">Contact</a> &middot;
+           <a href="/privacy">Privacy</a> &middot;
+           <a href="/affiliate-disclosure">Affiliate disclosure</a> &middot;
+           <a href="/image-credits">Image credits</a></p>
+        <p>&copy; 2026 BattleTech HQ. Unofficial fansite. BattleTech is a registered trademark of Topps Company, Inc.</p>
+        <p class="affiliate-note">As an Amazon Associate I earn from qualifying purchases.</p>
+    </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is the Valkyrie a good 'Mech?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It is one of the best light fire support 'Mechs in the game. It has an LRM 10, six tons of armour and a five-hex jump for 723 Battle Value."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the best Valkyrie variant?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The VLK-QA in the Succession Wars, the VLK-QD in the Clan Invasion era, and the VLK-QS5 in the Jihad."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which faction uses the Valkyrie?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Federated Suns, mainly. For most of its life it was built in one factory on New Avalon."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which force pack has a Valkyrie?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Inner Sphere Command Lance, with cards for the VLK-QA and VLK-QD."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much ammunition does a Valkyrie carry?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The VLK-QA has one ton of LRM ammunition, which is twelve shots. Don't fire it at targets you will probably miss."
+      }
+    }
+  ]
+}
+</script>
+
+<script>
+/* Click tracking. Answers the question the pageview count cannot: does a
+   reader of this page go on to use a tool? Fails silently if gtag is absent
+   or blocked, and never interferes with the navigation itself. */
+(function () {
+    var CHASSIS = 'valkyrie';
+    var TOOLS = {
+        'lance-builder': 'lance-builder',
+        'opfor-command': 'opfor-command',
+        'game-tracker': 'game-tracker',
+        'campaign': 'campaign-tracker',
+        'paint-tool': 'paint-tool'
+    };
+
+    /* The site serves clean URLs (/opfor-command) but pages may also link
+       with an extension (opfor-command.html). Reduce both to the slug so the
+       lookup works either way, and tolerate a trailing slash. */
+    function slug(href) {
+        var path = href.split('?')[0].split('#')[0];
+        if (path.charAt(path.length - 1) === '/') {
+            path = path.slice(0, -1);
+        }
+        var last = path.split('/').pop().toLowerCase();
+        if (last.slice(-5) === '.html') {
+            last = last.slice(0, -5);
+        }
+        return last;
+    }
+
+    function send(name, params) {
+        if (typeof gtag !== 'function') return;
+        try { gtag('event', name, params); } catch (err) { /* never block */ }
+    }
+
+    function strip(host) {
+        host = (host || '').toLowerCase();
+        return host.indexOf('www.') === 0 ? host.slice(4) : host;
+    }
+
+    document.addEventListener('click', function (ev) {
+        var el = ev.target;
+        if (!el || typeof el.closest !== 'function') return;
+        var a = el.closest('a');
+        if (!a) return;
+
+        var href = a.getAttribute('href') || '';
+        if (!href || href.charAt(0) === '#') return;
+
+        var file = slug(href);
+        if (TOOLS[file]) {
+            send('tool_handoff', {
+                tool: TOOLS[file],
+                chassis: CHASSIS,
+                placement: a.closest('.tool-cta') ? 'cta' : 'inline'
+            });
+            return;
+        }
+
+        var lower = href.toLowerCase();
+        if (lower.indexOf('http://') === 0 || lower.indexOf('https://') === 0) {
+            var host = '';
+            try { host = new URL(href, window.location.href).hostname; }
+            catch (err) { host = 'unknown'; }
+            host = strip(host);
+            if (host && host !== strip(window.location.hostname)) {
+                send('outbound_click', { destination: host, chassis: CHASSIS });
+            }
+            return;
+        }
+
+        if (href.indexOf('mailto:') === 0) {
+            send('feedback_click', { chassis: CHASSIS });
+        }
+    }, true);
+})();
+</script>
+
+</body>
+</html>
