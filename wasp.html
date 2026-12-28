@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-T2794K8B9W"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-T2794K8B9W');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Every Wasp variant ranked. The first &#x27;Mech that could jump, what a 20-ton scout is for, and which of the twenty versions is worth 400 points.">
+    <meta name="keywords" content="Wasp BattleTech, Wasp WSP-1A, WSP-1S, WSP-3K, Wasp variants, bug mech, light scout mech, Inner Sphere Battle Lance, best Wasp variant">
+    <title>Wasp: Every Variant Ranked | BattleTech HQ</title>
+    <link rel="canonical" href="https://battletechhq.com/wasp">
+    <meta property="og:title" content="Wasp: Every Variant Ranked">
+    <meta property="og:description" content="Twenty Wasp variants ranked, from the 2464 prototype to the Clan-armed Wasp C, and how to get value from a &#x27;Mech that should never stand still.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://battletechhq.com/wasp">
+    <meta property="og:image" content="https://battletechhq.com/assets/images/og/wasp.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:site_name" content="BattleTech HQ">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Wasp: Every Variant Ranked">
+    <meta name="twitter:description" content="Twenty Wasp variants ranked, from the 2464 prototype to the Clan-armed Wasp C, and how to get value from a &#x27;Mech that should never stand still.">
+    <meta name="twitter:image" content="https://battletechhq.com/assets/images/og/wasp.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+    <meta name="theme-color" content="#ff8c00">
+    <style>
+        .mech-hero {
+            background: linear-gradient(135deg, rgba(255,140,0,0.12), rgba(20,20,20,0.98));
+            border: 2px solid #ff8c00;
+            border-radius: 12px;
+            padding: 36px;
+            margin: 40px 0 30px;
+        }
+        .mech-hero h1 { color: #ff8c00; font-size: 2.2rem; margin: 0 0 6px; }
+        .mech-hero-grid {
+            display: flex;
+            gap: 34px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+        .mech-hero-grid .verdict-box { flex: 1; min-width: 300px; }
+        .mech-schematic {
+            flex: 0 0 240px;
+            margin: 0;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid #2a2a2a;
+            border-radius: 8px;
+            padding: 18px 18px 14px;
+        }
+        .mech-schematic img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+        }
+        .mech-schematic figcaption {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.74rem;
+            line-height: 1.5;
+            letter-spacing: 0.02em;
+            color: #777;
+            margin-top: 14px;
+            border-top: 1px solid #262626;
+            padding-top: 10px;
+        }
+        @media (max-width: 640px) {
+            .mech-schematic { flex: 0 0 100%; max-width: 260px; margin: 0 auto; }
+        }
+        .mech-hero .sub {
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #888;
+            font-size: 0.8rem;
+            margin-bottom: 22px;
+        }
+        .verdict-box {
+            background: rgba(0,0,0,0.35);
+            border-left: 3px solid #ff8c00;
+            padding: 20px 24px;
+            border-radius: 0 8px 8px 0;
+        }
+        .verdict-box p { color: #ddd; line-height: 1.75; margin: 0 0 12px; }
+        .verdict-box p:last-child { margin-bottom: 0; }
+
+        .breadcrumb {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #777;
+            margin: 24px 0 0;
+        }
+        .breadcrumb a { color: #ff8c00; text-decoration: none; }
+
+        .mech-body h2 {
+            color: #ff8c00;
+            font-size: 1.5rem;
+            margin: 48px 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #2a2a2a;
+        }
+        .mech-body h3 { color: #e8e8e8; font-size: 1.12rem; margin: 0; }
+        .mech-body p { color: #c8c8c8; line-height: 1.8; margin: 0 0 18px; max-width: 800px; }
+        .mech-body ul { color: #c8c8c8; line-height: 1.8; max-width: 800px; }
+        .mech-body li { margin-bottom: 8px; }
+
+        .heat-callout {
+            background: rgba(176,58,36,0.10);
+            border: 1px solid rgba(176,58,36,0.45);
+            border-radius: 10px;
+            padding: 24px 28px;
+            margin: 26px 0;
+        }
+        .heat-callout h3 { color: #e07a5f; margin-bottom: 14px; }
+        .heat-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.92rem; }
+        .heat-table th {
+            text-align: left;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            color: #999;
+            padding: 8px 10px;
+            border-bottom: 1px solid #333;
+        }
+        .heat-table td { padding: 8px 10px; border-bottom: 1px solid #222; color: #ccc; }
+        .heat-table td.bad { color: #e07a5f; font-weight: 600; }
+
+        .vcard {
+            background: rgba(20,20,20,0.98);
+            border: 1px solid #2a2a2a;
+            border-left: 3px solid #ff8c00;
+            border-radius: 8px;
+            padding: 22px 24px;
+            margin-bottom: 18px;
+        }
+        .vcard-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 8px; }
+        .vstats {
+            font-family: 'Courier New', monospace;
+            font-size: 0.82rem;
+            color: #8a8a8a;
+            line-height: 1.7;
+            margin: 0 0 12px;
+        }
+        .vcard p:last-child { margin-bottom: 0; }
+
+        .tier {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 3px 11px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+        .tier-pick { background: rgba(90,160,90,0.18); border: 1px solid rgba(90,160,90,0.5); color: #7fbf7f; }
+        .tier-solid { background: rgba(255,140,0,0.15); border: 1px solid rgba(255,140,0,0.45); color: #ff8c00; }
+        .tier-situational { background: rgba(140,140,140,0.15); border: 1px solid rgba(140,140,140,0.4); color: #aaa; }
+        .tier-trap { background: rgba(176,58,36,0.18); border: 1px solid rgba(176,58,36,0.5); color: #e07a5f; }
+
+        .rubric {
+            background: rgba(20,20,20,0.98);
+            border: 1px solid #2a2a2a;
+            border-radius: 8px;
+            padding: 8px 24px;
+            margin: 20px 0 14px;
+        }
+        .rubric-row {
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+            padding: 16px 0;
+            border-bottom: 1px solid #1e1e1e;
+        }
+        .rubric-row:last-child { border-bottom: none; }
+        .rubric-row .tier { flex: 0 0 96px; text-align: center; margin-top: 3px; }
+        .rubric-row p { margin: 0; color: #bbb; font-size: 0.94rem; line-height: 1.65; }
+        .rubric-note {
+            font-size: 0.87rem !important;
+            color: #888 !important;
+            line-height: 1.7 !important;
+            border-left: 2px solid #333;
+            padding-left: 16px;
+        }
+
+        .table-wrap { overflow-x: auto; margin: 22px 0 10px; }        .vtable { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 900px; }
+        .vtable th {
+            text-align: left;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            font-size: 0.72rem;
+            color: #999;
+            padding: 10px;
+            border-bottom: 1px solid #333;
+            position: sticky;
+            top: 0;
+            background: #0e0e0e;
+        }
+        .vtable td { padding: 9px 10px; border-bottom: 1px solid #1e1e1e; color: #bbb; vertical-align: top; }
+        .vtable tr.era-row th {
+            color: #ff8c00;
+            background: rgba(255,140,0,0.07);
+            font-size: 0.75rem;
+            position: static;
+        }
+        .vtable td.vname { color: #e8e8e8; font-weight: 600; white-space: nowrap; }
+        .vtable td.wpn { color: #999; font-size: 0.82rem; }
+        .vtable td.num { font-family: 'Courier New', monospace; white-space: nowrap; }
+        .beaten {
+            display: block;
+            margin-top: 6px;
+            font-size: 0.72rem;
+            color: #8a6a5f;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 0.03em;
+            white-space: nowrap;
+        }
+
+        .fam {
+            background: rgba(20,20,20,0.98);
+            border: 1px solid #2a2a2a;
+            border-top: 3px solid #3d7ea6;
+            border-radius: 8px;
+            padding: 20px 22px;
+        }
+        .fam-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin: 22px 0; }
+
+        .tool-cta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin: 30px 0 10px;
+        }
+        .tool-cta a {
+            display: block;
+            background: rgba(20,20,20,0.98);
+            border: 1px solid #2a2a2a;
+            border-left: 3px solid #ff8c00;
+            border-radius: 8px;
+            padding: 22px 24px;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .tool-cta a:hover { border-color: #ff8c00; background: rgba(255,140,0,0.06); }
+        .tool-cta strong { color: #ff8c00; display: block; margin-bottom: 6px; font-size: 1.05rem; }
+        .tool-cta span { color: #999; font-size: 0.9rem; line-height: 1.6; }
+
+        .faq h3 { color: #ff8c00; font-size: 1.05rem; margin: 26px 0 8px; }
+
+        .srcnote {
+            font-size: 0.82rem;
+            color: #777;
+            border-top: 1px solid #2a2a2a;
+            padding-top: 18px;
+            margin-top: 44px;
+            line-height: 1.7;
+            max-width: 800px;
+        }
+        .mech-plate {
+            margin: 28px 0;
+            padding: 0;
+            background: #0d0d0d;
+            border: 1px solid #2a2a2a;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .mech-plate img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+        }
+        .mech-plate figcaption {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.76rem;
+            line-height: 1.6;
+            color: #777;
+            padding: 12px 18px 14px;
+            border-top: 1px solid #262626;
+        }
+        .voice-note {
+            background: rgba(61,126,166,0.08);
+            border-left: 3px solid #3d7ea6;
+            border-radius: 0 8px 8px 0;
+            padding: 14px 20px;
+            margin: 26px 0 0;
+            color: #9db4c4;
+            font-size: 0.92rem;
+            line-height: 1.7;
+            max-width: 820px;
+        }
+        .voice-note strong { color: #bcd4e4; }
+    </style>
+    <link rel="manifest" href="/site.webmanifest">
+    <script defer src="/assets/js/site.js"></script>
+    <script type="application/ld+json" data-sd="site">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://battletechhq.com/wasp#article","headline":"Wasp: Every Variant Ranked","description":"Every Wasp variant ranked. The first 'Mech that could jump, what a 20-ton scout is for, and which of the twenty versions is worth 400 points.","image":"https://battletechhq.com/assets/images/og/wasp.jpg","url":"https://battletechhq.com/wasp","mainEntityOfPage":"https://battletechhq.com/wasp","author":{"@id":"https://battletechhq.com/about#david-white"},"publisher":{"@id":"https://battletechhq.com/#organization"},"isPartOf":{"@id":"https://battletechhq.com/#website"},"inLanguage":"en","datePublished":"2026-12-28","dateModified":"2026-12-28","breadcrumb":{"@id":"https://battletechhq.com/wasp#breadcrumb"},"articleSection":"Mech Guides"},{"@type":"BreadcrumbList","@id":"https://battletechhq.com/wasp#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://battletechhq.com/"},{"@type":"ListItem","position":2,"name":"Mechs","item":"https://battletechhq.com/mechs"},{"@type":"ListItem","position":3,"name":"Wasp","item":"https://battletechhq.com/wasp"}]},{"@type":"Person","@id":"https://battletechhq.com/about#david-white","name":"David White","url":"https://battletechhq.com/about","sameAs":["https://www.youtube.com/@DaveAsp81","https://www.reddit.com/user/daveasp1981"]},{"@type":"Organization","@id":"https://battletechhq.com/#organization","name":"BattleTech HQ","url":"https://battletechhq.com/","logo":{"@type":"ImageObject","url":"https://battletechhq.com/assets/images/icon-512.png","width":512,"height":512},"sameAs":["https://www.youtube.com/@DaveAsp81"]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+    <header>
+    <div class="header-content">
+        <a href="/" class="logo">BattleTech HQ</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+            <span aria-hidden="true">&#9776;</span> Menu
+        </button>
+        <nav id="site-nav" aria-label="Main">
+            <ul>
+                <li><a href="/lance-builder">Lance Builder</a></li>
+                <li><a href="/tools">Tools</a></li>
+                <li><a href="/mechs" aria-current="page">Mech Guides</a></li>
+                <li><a href="/guides">Articles</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a class="nav-search" href="/search"><span aria-hidden="true">&#9906;</span> Search</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+<main id="main">
+
+    <div class="container">
+
+        <p class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/mechs">Mechs</a> &rsaquo; Wasp</p>
+
+        <div class="mech-hero">
+            <h1>Wasp</h1>
+            <p class="sub">20 tons &middot; Inner Sphere &middot; 20 variants &middot; 2464 to 3143</p>
+            <div class="mech-hero-grid">
+            <figure class="mech-schematic">
+                <picture>
+                    <source srcset="assets/images/wasp-schematic.webp" type="image/webp">
+                    <img src="assets/images/wasp-schematic.png"
+                         alt="Illustration of a Wasp BattleMech, a slim humanoid holding a medium laser up in its right hand, with a small missile launcher at its left hip"
+                         width="309" height="418" loading="eager" decoding="async">
+                </picture>
+                <figcaption>The missiles are down by the left leg. Nobody knows why.</figcaption>
+            </figure>
+            <div class="verdict-box">
+                <p>The first 'Mech that ever jumped, and people have been landing it badly ever since.</p>
+                <p>General Mechanics brought it out in 2464 as a scout for the Terran Hegemony. The jump jets took about ten years to become reliable. The version everybody knows, the WSP-1A, followed in 2471, and then nobody ever really stopped building it. It's one of the most numerous 'Mechs there has ever been.</p>
+                <p><strong>It has a medium laser and an SRM 2.</strong> That is all of it. The missile launcher is in the left leg, which is an odd place to keep missiles, and it has never once appeared there in a picture. Somebody told me the drawings were classified. I think the artist forgot.</p>
+                <p>What it's good at is being somewhere else. Six hexes in any direction, over anything, every turn, for under 400 Battle Value. It holds objectives, it spots for people with proper guns, and it gets behind things that turn slowly.</p>
+                <p>It has three tons of armour. If you find yourself trading shots in one, something has already gone wrong.</p>
+                <p><strong>What it is.</strong> Twenty tons, walking six, running nine and jumping six on a 120-rated engine. 20 variants rated here, the earliest from 2464, the newest from 3143.</p>
+            </div>
+            </div>
+        </div>
+
+        <aside class="rules-update" aria-label="Rules update">
+            <p><strong>2026 Core Rulebook:</strong> Punches are now easier to land, so do not finish a turn next to something big. Smaller Piloting penalties for leg and hip damage help a 'Mech that lives on its jump jets. <a href="/articles/core-rulebook-changes">What changed in the new rules &rarr;</a></p>
+        </aside>
+
+        <div class="mech-body">
+
+            <h2>Why it earns its tonnage</h2>
+            <p>The WSP-1A costs 384 Battle Value. In a 5,000 point force that's small change, and it buys another unit to move. Having one more thing to move than the other side is worth more than new players think.</p>
+            <p>Jumping six and firing both guns makes 11 heat against ten sinks. So you can do it nearly every turn and only the odd rest is needed.</p>
+            <p><strong>Do not buy it for damage.</strong> 1/1/0 on the card. It finishes things off. It doesn't start them.</p>
+
+            <h2>The leg problem</h2>
+            <p>Early WSP-1As had a weak part in the lower leg. Nobody knew until 2580, at Imbros III, when pilots who kept jumping and kicking found that the leg went on without them. It took thirty years to retrofit the lot.</p>
+            <p>I mention it because pilots still ask me whether it's safe to kick with a Wasp. It is. It's just not very frightening.</p>
+
+            <h2>Seven hundred years of refits</h2>
+            <p>The Succession Wars versions mostly swap the SRM 2 for whatever the owner had in the shed. The Federated Suns fitted a flamer and small lasers, the Capellans an SRM 4, and the Combine a machine gun with a bit more armour.</p>
+            <p>The later ones add speed, stealth armour or multi-missile launchers. They all cost more and they're all still twenty tons.</p>
+
+            <h2>How these are rated</h2>
+            <p>Every verdict below is against <strong>other Wasp variants</strong>. These are separate builds spread over nearly seven centuries, so engine, armour and jump all differ. 1 of the 20 fails the Trap test.</p>
+
+            <div class="rubric">
+                <div class="rubric-row">
+                    <span class="tier tier-pick">Worth it</span>
+                    <p>Nothing in its era does the chassis's job better for the money.</p>
+                </div>
+                <div class="rubric-row">
+                    <span class="tier tier-solid">Solid</span>
+                    <p>Does the job competently. Another variant does it better or cheaper, but there is no reason to avoid this one.</p>
+                </div>
+                <div class="rubric-row">
+                    <span class="tier tier-situational">Situational</span>
+                    <p>Only earns its Battle Value if you specifically need what it carries. C3, stealth, a command console, flak, jump jets.</p>
+                </div>
+                <div class="rubric-row">
+                    <span class="tier tier-trap">Trap</span>
+                    <p>Another variant in the same era, at no more than 3 percent above its Battle Value, matches or beats it on every Alpha Strike damage band, on armour, on structure, and carries every special ability it has. Nothing gained, something lost, no dearer.</p>
+                </div>
+            </div>
+            <p class="rubric-note">Only the Trap tier is calculated. It is worked out from the variant data rather than decided by me, which means it is falsifiable: to argue with it you only have to name something the cheaper machine gives up. The other three are my opinion and you should treat them that way. 1 of the 20 Wasp variants fail the Trap test. <a href="/rating-scale" style="color:#ff8c00;">The full rating scale is here</a>, including what it deliberately does not measure.</p>
+
+            <h2>The variants worth arguing about</h2>
+            <p>All 20 are in the table further down. These are the ones that change how you think about the chassis.</p>
+
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>WSP-1A: the original</h3>
+    <span class="tier tier-pick">Worth it</span>
+  </div>
+  <p class="vstats">20 tons &middot; BV 384 &middot; PV 14 &middot; Scout &middot; 2471<br>
+  Walk 6 / Run 9 / Jump 6 &middot; 10 Single &middot; 120 Fusion Engine<br>
+  1x SRM 2, 1x Medium Laser</p>
+  <p>A medium laser and an SRM 2, jumping six, for 384 Battle Value. Nearly everybody has some, in nearly every era. If you own one Wasp miniature, this is the sheet to print.</p>
+</div>
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>WSP-1D: the Davion one</h3>
+    <span class="tier tier-solid">Solid</span>
+  </div>
+  <p class="vstats">20 tons &middot; BV 403 &middot; PV 15 &middot; Scout &middot; 2823<br>
+  Walk 6 / Run 9 / Jump 6 &middot; 10 Single &middot; 120 Fusion Engine<br>
+  1x Flamer, 1x Medium Laser, 2x Small Laser</p>
+  <p>The SRMs come out and a flamer and two small lasers go in. 2/1/0 for 403, and no ammunition to blow up. Runs hotter and has to get closer. I like it against infantry.</p>
+</div>
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>WSP-1S: the Clan Invasion refit</h3>
+    <span class="tier tier-solid">Solid</span>
+  </div>
+  <p class="vstats">20 tons &middot; BV 423 &middot; PV 15 &middot; Scout &middot; 3049<br>
+  Walk 6 / Run 9 / Jump 6 &middot; 10 Single &middot; 120 Fusion Engine<br>
+  1x Medium Pulse Laser, 1x Flamer, 2x Small Laser</p>
+  <p>A medium pulse laser, a flamer and two small lasers for 423. Better at hitting things and worse at reaching them. It&#x27;s on the second card in the Battle Lance.</p>
+</div>
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>WSP-3S: the spotter</h3>
+    <span class="tier tier-solid">Solid</span>
+  </div>
+  <p class="vstats">20 tons &middot; BV 595 &middot; PV 15 &middot; Scout &middot; 3067<br>
+  Walk 6 / Run 9 / Jump 6 &middot; 10 IS Double &middot; 120 Light Engine<br>
+  2x ER Medium Laser, 1x TAG</p>
+  <p>Two ER medium lasers, Guardian ECM and TAG for 595. If you have Arrow IV or semi-guided LRMs at the back, this one earns its keep. If you don&#x27;t, it&#x27;s an expensive Wasp.</p>
+</div>
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>WSP-7MAF: the fast one</h3>
+    <span class="tier tier-pick">Worth it</span>
+  </div>
+  <p class="vstats">20 tons &middot; BV 488 &middot; PV 19 &middot; Scout &middot; 3071<br>
+  Walk 8 / Run 12 / Jump 8 &middot; 10 IS Double &middot; 160 XL Engine<br>
+  1x ER Medium Laser, 1x MML 5</p>
+  <p>Eight hexes walking, eight jumping, an ER medium laser and an MML 5. 2/1/0 for 488. The best of the Jihad versions, as long as nobody ever hits it.</p>
+</div>
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>WSP-3K: the angry one</h3>
+    <span class="tier tier-pick">Worth it</span>
+  </div>
+  <p class="vstats">20 tons &middot; BV 477 &middot; PV 17 &middot; Scout &middot; 3110<br>
+  Walk 6 / Run 9 / Jump 6 &middot; 10 Single &middot; 120 XL Engine<br>
+  1x Medium Laser, 1x MRM 10</p>
+  <p>An MRM 10 beside the medium laser. 2/2/0 for 477, which is twice what a Wasp normally does at medium range. The engine is an XL, so it breaks sooner too.</p>
+</div>
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>C: the Clan guns</h3>
+    <span class="tier tier-pick">Worth it</span>
+  </div>
+  <p class="vstats">20 tons &middot; BV 755 &middot; PV 19 &middot; Sniper &middot; 3143<br>
+  Walk 6 / Run 9 / Jump 6 &middot; 10 Clan Double &middot; 120 Fusion Engine(IS)<br>
+  1x Streak SRM 2 (I-OS), 1x ER Large Laser</p>
+  <p>A Clan ER large laser on a Wasp. 2/2/1 for 755. It can hide twenty-five hexes away and be a nuisance all day. It&#x27;s also twice the price of a WSP-1A, so treat it as a small sniper.</p>
+</div>
+
+            <h2>On the table</h2>
+            <p><strong>Piloting one.</strong> Jump every turn. The target modifier is the only real armour you have. Go for cover, objectives and rear arcs, in that order, and use the SRM on things that already have a hole in them. Move it late in the turn when you can, so you know where everybody is looking. If you lose initiative, end behind a hill.</p>
+            <p><strong>Opposing one.</strong> Don't waste an AC/20 on it. Pulse lasers, LB-X cluster rounds and anything with a targeting computer are what you want, and one or two hits will usually do. If you've nothing like that, ignore it until it lands somewhere stupid. It will.</p>
+
+            <h2>Against OpFor Command</h2>
+            <p>If you run solo games with our <a href="/opfor-command" style="color:#ff8c00;">AI opponent</a>, this is what to expect. 18 of the 20 variants are tagged Scout.</p>
+            <ul>
+                <li>Scouts keep moving, take cover and go round your flanks.</li>
+                <li>The <strong>WSP-3X</strong> is a Missile Boat and the <strong>C</strong> is a Sniper, so those two hang back.</li>
+                <li>The <strong>WSP-3S</strong> carries TAG. Expect it to be looking at you on somebody else's behalf.</li>
+                <li>Every one of them jumps.</li>
+            </ul>
+            <p>Keep one accurate gun free for it and get on with fighting the others.</p>
+
+            <h2>All 20 variants</h2>
+            <p>Damage figures are the Alpha Strike short, medium and long values. BV is Battle Value 2.0.</p>
+            <p>Want to see the WSP-1A, WSP-1D and WSP-3K side by side? <a href="/compare?m=wasp-wsp-1a,wasp-wsp-1d,wasp-wsp-3k" style="color:#ff8c00;">Open them in Mech Compare</a>, then swap in any other variant.</p>
+
+            <div class="table-wrap">
+                <table class="vtable">
+                    <thead>
+                        <tr><th>Variant</th><th>Intro</th><th>BV</th><th>PV</th><th>Role</th><th>Weapons</th><th>S/M/L</th><th>Verdict</th></tr>
+                    </thead>
+                    <tbody>
+<tr class="era-row"><th colspan="8">Age of War</th></tr>
+<tr><td class="vname">WSP-1</td><td>2464</td><td>314</td><td>11</td><td>Scout</td><td class="wpn">1x Medium Laser</td><td class="num">1/1/0</td><td><span class="tier tier-situational">Situational</span></td></tr>
+<tr><td class="vname">WSP-1A</td><td>2471</td><td>384</td><td>14</td><td>Scout</td><td class="wpn">1x SRM 2, 1x Medium Laser</td><td class="num">1/1/0</td><td><span class="tier tier-pick">Worth it</span></td></tr>
+<tr class="era-row"><th colspan="8">Early Succession War</th></tr>
+<tr><td class="vname">WSP-1L</td><td>2799</td><td>335</td><td>14</td><td>Scout</td><td class="wpn">1x SRM 4</td><td class="num">1/1/0</td><td><span class="tier tier-solid">Solid</span></td></tr>
+<tr><td class="vname">WSP-1K</td><td>2818</td><td>376</td><td>14</td><td>Scout</td><td class="wpn">1x Medium Laser, 1x Machine Gun</td><td class="num">1/1/0</td><td><span class="tier tier-trap">Trap</span><span class="beaten">beaten by WSP-1L</span></td></tr>
+<tr><td class="vname">WSP-1D</td><td>2823</td><td>403</td><td>15</td><td>Scout</td><td class="wpn">1x Flamer, 1x Medium Laser, 2x Small Laser</td><td class="num">2/1/0</td><td><span class="tier tier-solid">Solid</span></td></tr>
+<tr class="era-row"><th colspan="8">Late Succession War - LosTech</th></tr>
+<tr><td class="vname">WSP-1W</td><td>3009</td><td>373</td><td>12</td><td>Scout</td><td class="wpn">6x Small Laser</td><td class="num">2/0/0</td><td><span class="tier tier-situational">Situational</span></td></tr>
+<tr class="era-row"><th colspan="8">Clan Invasion</th></tr>
+<tr><td class="vname">WSP-1S</td><td>3049</td><td>423</td><td>15</td><td>Scout</td><td class="wpn">1x Medium Pulse Laser, 1x Flamer, 2x Small Laser</td><td class="num">2/1/0</td><td><span class="tier tier-solid">Solid</span></td></tr>
+<tr><td class="vname">WSP-3W</td><td>3050</td><td>342</td><td>10</td><td>Scout</td><td class="wpn">4x Small Laser, 2x Small Pulse Laser</td><td class="num">2/0/0</td><td><span class="tier tier-situational">Situational</span></td></tr>
+<tr><td class="vname">WSP-3M</td><td>3051</td><td>394</td><td>12</td><td>Scout</td><td class="wpn">1x Medium Pulse Laser, 1x SRM 2</td><td class="num">1/1/0</td><td><span class="tier tier-solid">Solid</span></td></tr>
+<tr class="era-row"><th colspan="8">Civil War</th></tr>
+<tr><td class="vname">WSP-4W</td><td>3065</td><td>551</td><td>14</td><td>Scout</td><td class="wpn">2x Small Pulse Laser, 2x ER Medium Laser</td><td class="num">2/1/0</td><td><span class="tier tier-solid">Solid</span></td></tr>
+<tr><td class="vname">WSP-3L</td><td>3067</td><td>534</td><td>18</td><td>Scout</td><td class="wpn">1x ER Medium Laser, 1x Rocket Launcher 10</td><td class="num">0/0/0</td><td><span class="tier tier-solid">Solid</span></td></tr>
+<tr><td class="vname">WSP-3S</td><td>3067</td><td>595</td><td>15</td><td>Scout</td><td class="wpn">2x ER Medium Laser, 1x TAG</td><td class="num">1/1/0</td><td><span class="tier tier-solid">Solid</span></td></tr>
+<tr class="era-row"><th colspan="8">Jihad</th></tr>
+<tr><td class="vname">WSP-7MAF</td><td>3071</td><td>488</td><td>19</td><td>Scout</td><td class="wpn">1x ER Medium Laser, 1x MML 5</td><td class="num">2/1/0</td><td><span class="tier tier-pick">Worth it</span></td></tr>
+<tr><td class="vname">WSP-8T</td><td>3075</td><td>439</td><td>14</td><td>Scout</td><td class="wpn">1x Light PPC, 1x MML 3</td><td class="num">1/1/1</td><td><span class="tier tier-solid">Solid</span></td></tr>
+<tr class="era-row"><th colspan="8">Early Republic</th></tr>
+<tr><td class="vname">WSP-3A</td><td>3082</td><td>401</td><td>16</td><td>Scout</td><td class="wpn">1x Medium Pulse Laser</td><td class="num">1/1/0</td><td><span class="tier tier-situational">Situational</span></td></tr>
+<tr><td class="vname">WSP-3P</td><td>3086</td><td>537</td><td>19</td><td>Scout</td><td class="wpn">1x ER Medium Laser, 1x Rocket Launcher 10</td><td class="num">1/1/0</td><td><span class="tier tier-solid">Solid</span></td></tr>
+<tr><td class="vname">WSP-3X</td><td>3088</td><td>521</td><td>15</td><td>Missile Boat</td><td class="wpn">2x Thunderbolt 5, 1x Medium Laser</td><td class="num">1/2/1</td><td><span class="tier tier-situational">Situational</span></td></tr>
+<tr class="era-row"><th colspan="8">Late Republic</th></tr>
+<tr><td class="vname">WSP-3K</td><td>3110</td><td>477</td><td>17</td><td>Scout</td><td class="wpn">1x Medium Laser, 1x MRM 10</td><td class="num">2/2/0</td><td><span class="tier tier-pick">Worth it</span></td></tr>
+<tr><td class="vname">WSP-5A</td><td>3114</td><td>517</td><td>17</td><td>Scout</td><td class="wpn">1x Streak SRM 2, 1x ER Medium Laser</td><td class="num">1/1/0</td><td><span class="tier tier-solid">Solid</span></td></tr>
+<tr class="era-row"><th colspan="8">Dark Age</th></tr>
+<tr><td class="vname">C</td><td>3143</td><td>755</td><td>19</td><td>Sniper</td><td class="wpn">1x Streak SRM 2 (I-OS), 1x ER Large Laser</td><td class="num">2/2/1</td><td><span class="tier tier-pick">Worth it</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Where and when you can field it</h2>
+            <p>Availability for the WSP-1A by era, straight off the Master Unit List.</p>
+
+            <div class="table-wrap">
+                <table class="vtable" style="min-width:600px;">
+                    <thead><tr><th>Era</th><th>Available to</th></tr></thead>
+                    <tbody>
+<tr><td class="vname">Star League (2571 - 2780)</td><td>Inner Sphere General, Mercenary, Periphery General, Star League General</td></tr>
+<tr><td class="vname">Early Succession War (2781 - 2900)</td><td>Inner Sphere General, Mercenary, Periphery General, Star League in Exile</td></tr>
+<tr><td class="vname">Late Succession War - LosTech (2901 - 3019)</td><td>ComStar, Inner Sphere General, Kell Hounds, Mercenary, Periphery General, Wolf&#x27;s Dragoons</td></tr>
+<tr><td class="vname">Late Succession War - Renaissance (3020 - 3049)</td><td>ComStar, Inner Sphere General, Kell Hounds, Mercenary, Periphery General, Wolf&#x27;s Dragoons</td></tr>
+<tr><td class="vname">Clan Invasion (3050 - 3061)</td><td>Inner Sphere General, Kell Hounds, Mercenary, Periphery General, Wolf&#x27;s Dragoons</td></tr>
+<tr><td class="vname">Civil War (3062 - 3067)</td><td>Inner Sphere General, Kell Hounds, Mercenary, Periphery General, Wolf&#x27;s Dragoons</td></tr>
+<tr><td class="vname">Jihad (3068 - 3080)</td><td>Escorpión Imperio, Inner Sphere General, Kell Hounds, Mercenary, Periphery General, Wolf&#x27;s Dragoons</td></tr>
+<tr><td class="vname">Early Republic (3081 - 3100)</td><td>Escorpión Imperio, Inner Sphere General, Mercenary, Periphery General, Raven Alliance</td></tr>
+<tr><td class="vname">Late Republic (3101 - 3130)</td><td>Escorpión Imperio, Inner Sphere General, Mercenary, Periphery General, Raven Alliance</td></tr>
+<tr><td class="vname">Dark Age (3131 - 3150)</td><td>Escorpión Imperio, Inner Sphere General, Mercenary, Periphery General, Raven Alliance, Scorpion Empire</td></tr>
+<tr><td class="vname">ilClan (3151 - 9999)</td><td>Inner Sphere General, Mercenary, Periphery General, Raven Alliance, Scorpion Empire</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Related machines</h2>
+
+            <div class="fam-grid">
+<div class="fam">
+  <h3><a href="/stinger" style="color:#e8e8e8;">Stinger</a></h3>
+  <p class="vstats">20 tons &middot; Mixed &middot; 17 variants &middot; BV 341 to 754</p>
+  <p>The rival. So similar that General Mechanics sued. Machine guns instead of missiles.</p>
+</div>
+<div class="fam">
+  <h3><a href="/locust" style="color:#e8e8e8;">Locust</a></h3>
+  <p class="vstats">20 tons &middot; Inner Sphere &middot; 24 variants &middot; BV 424 to 956</p>
+  <p>The other bug &#x27;Mech. Faster on the ground, and it can&#x27;t jump.</p>
+</div>
+<div class="fam">
+  <h3>Super-Wasp</h3>
+  <p class="vstats">25 tons &middot; Inner Sphere &middot; 1 variant &middot; BV 635</p>
+  <p>A heavier redesign at twenty-five tons. It didn&#x27;t catch on.</p>
+</div>
+</div>
+
+            <h2>Take it to the table</h2>
+
+            <div class="tool-cta">
+                <a href="/lance-builder">
+                    <strong>&#9881; Build a lance around it</strong>
+                    <span>Filter by faction and era, track BV and tonnage live, and print the roster.</span>
+                </a>
+                <a href="/opfor-command">
+                    <strong>&#9876; Fight one solo</strong>
+                    <span>Put a Wasp in the opposing force and let the AI drive it.</span>
+                </a>
+            </div>
+
+            <h2>Common questions</h2>
+
+            <div class="faq">
+                <h3>Is the Wasp any good?</h3>
+                <p>As a scout, yes. It jumps six hexes for 384 Battle Value, which makes it good at spotting, taking objectives and getting behind slow 'Mechs. It has very little armour and does very little damage.</p>
+
+                <h3>What is the best Wasp variant?</h3>
+                <p>The WSP-1A for most games. The WSP-7MAF is the best of the Jihad-era versions, and the WSP-3K hits hardest for its price in the Dark Age.</p>
+
+                <h3>Wasp or Stinger?</h3>
+                <p>They cost about the same and move the same. The Wasp's SRM 2 is better against damaged 'Mechs, and the Stinger's machine guns are better against infantry.</p>
+
+                <h3>Which force pack has a Wasp?</h3>
+                <p>The Inner Sphere Battle Lance, with cards for the WSP-1A and WSP-1S. The Bug 'Mech Company, due in early 2027, is listed with two.</p>
+
+                <h3>Was the Wasp the first &#x27;Mech with jump jets?</h3>
+                <p>Yes. It introduced them in 2464, although they were unreliable for about ten years.</p>
+            </div>
+
+            <p class="srcnote">Stats on this page are generated directly from our variant database, which is reconciled against the Master Unit List for Battle Value, introduction dates and per-era faction availability. Alpha Strike damage values are the standard card figures. History is from the Technical Readouts as summarised on <a href="https://www.sarna.net" target="_blank" rel="noopener" style="color:#ff8c00;">Sarna.net</a>. If you spot something wrong, <a href="mailto:DaveAsp81@gmail.com" style="color:#ff8c00;">tell me</a> and I will fix it.</p>
+
+        </div>
+    </div>
+
+    </main>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4>BattleTech HQ</h4>
+            <p>Guides, tools and opinions for the modern MechWarrior, from the
+            <a href="https://www.youtube.com/@DaveAsp81" target="_blank" rel="noopener" style="color:#ff8c00;">BattleTech Down Under</a>
+            YouTube channel. Something wrong or missing?
+            <a href="mailto:DaveAsp81@gmail.com" style="color:#ff8c00;">Tell me</a>.</p>
+            <p style="margin-top:14px;"><a class="bmc-button" href="https://buymeacoffee.com/daveasp" target="_blank" rel="noopener">&#9749; Buy me a coffee</a></p>
+        </div>
+        <div class="footer-section">
+            <h4>Tools</h4>
+            <ul>
+                <li><a href="/lance-builder">Lance Builder</a></li>
+                <li><a href="/game-tracker">Game Tracker</a></li>
+                <li><a href="/dice-roller">Dice Roller</a></li>
+                <li><a href="/opfor-command">OpFor Command</a></li>
+                <li><a href="/campaign">Campaign Tracker</a></li>
+                <li><a href="/scenario-generator">Scenario Generator</a></li>
+                <li><a href="/paint-tool">Paint Tool</a></li>
+                <li><a href="/compare">Mech Compare</a></li>
+                <li><a href="/mech-finder">Mech Finder</a></li>
+                <li><a href="/tools">All tools &rarr;</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h4>Reading</h4>
+            <ul>
+                <li><a href="/articles/battletech-beginner-guide">Start here</a></li>
+                <li><a href="/cheat-sheets">Rules cheat sheets</a></li>
+                <li><a href="/mechs">Mech Guides</a></li>
+                <li><a href="/units">Famous units</a></li>
+                <li><a href="/stockists">Where to buy</a></li>
+                <li><a href="/guides">All guides &amp; articles</a></li>
+                <li><a href="/rating-scale">How guides are rated</a></li>
+                <li><a href="/search">Search the site</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h4>Elsewhere</h4>
+            <ul>
+                <li><a href="https://www.sarna.net" target="_blank" rel="noopener">Sarna.net &mdash; BattleTech Wiki</a></li>
+                <li><a href="https://www.masterunitlist.info" target="_blank" rel="noopener">Master Unit List</a></li>
+                <li><a href="https://megamek.org" target="_blank" rel="noopener">MegaMek &mdash; free digital BT</a></li>
+                <li><a href="https://store.catalystgamelabs.com" target="_blank" rel="noopener">Catalyst Game Labs</a></li>
+                <li><a href="https://battletech.com" target="_blank" rel="noopener">Official BattleTech</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p><a href="/about">About</a> &middot; <a href="/contact">Contact</a> &middot;
+           <a href="/privacy">Privacy</a> &middot;
+           <a href="/affiliate-disclosure">Affiliate disclosure</a> &middot;
+           <a href="/image-credits">Image credits</a></p>
+        <p>&copy; 2026 BattleTech HQ. Unofficial fansite. BattleTech is a registered trademark of Topps Company, Inc.</p>
+        <p class="affiliate-note">As an Amazon Associate I earn from qualifying purchases.</p>
+    </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is the Wasp any good?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "As a scout, yes. It jumps six hexes for 384 Battle Value, which makes it good at spotting, taking objectives and getting behind slow 'Mechs. It has very little armour and does very little damage."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the best Wasp variant?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The WSP-1A for most games. The WSP-7MAF is the best of the Jihad-era versions, and the WSP-3K hits hardest for its price in the Dark Age."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wasp or Stinger?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They cost about the same and move the same. The Wasp's SRM 2 is better against damaged 'Mechs, and the Stinger's machine guns are better against infantry."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which force pack has a Wasp?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Inner Sphere Battle Lance, with cards for the WSP-1A and WSP-1S. The Bug 'Mech Company, due in early 2027, is listed with two."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was the Wasp the first 'Mech with jump jets?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It introduced them in 2464, although they were unreliable for about ten years."
+      }
+    }
+  ]
+}
+</script>
+
+<script>
+/* Click tracking. Answers the question the pageview count cannot: does a
+   reader of this page go on to use a tool? Fails silently if gtag is absent
+   or blocked, and never interferes with the navigation itself. */
+(function () {
+    var CHASSIS = 'wasp';
+    var TOOLS = {
+        'lance-builder': 'lance-builder',
+        'opfor-command': 'opfor-command',
+        'game-tracker': 'game-tracker',
+        'campaign': 'campaign-tracker',
+        'paint-tool': 'paint-tool'
+    };
+
+    /* The site serves clean URLs (/opfor-command) but pages may also link
+       with an extension (opfor-command.html). Reduce both to the slug so the
+       lookup works either way, and tolerate a trailing slash. */
+    function slug(href) {
+        var path = href.split('?')[0].split('#')[0];
+        if (path.charAt(path.length - 1) === '/') {
+            path = path.slice(0, -1);
+        }
+        var last = path.split('/').pop().toLowerCase();
+        if (last.slice(-5) === '.html') {
+            last = last.slice(0, -5);
+        }
+        return last;
+    }
+
+    function send(name, params) {
+        if (typeof gtag !== 'function') return;
+        try { gtag('event', name, params); } catch (err) { /* never block */ }
+    }
+
+    function strip(host) {
+        host = (host || '').toLowerCase();
+        return host.indexOf('www.') === 0 ? host.slice(4) : host;
+    }
+
+    document.addEventListener('click', function (ev) {
+        var el = ev.target;
+        if (!el || typeof el.closest !== 'function') return;
+        var a = el.closest('a');
+        if (!a) return;
+
+        var href = a.getAttribute('href') || '';
+        if (!href || href.charAt(0) === '#') return;
+
+        var file = slug(href);
+        if (TOOLS[file]) {
+            send('tool_handoff', {
+                tool: TOOLS[file],
+                chassis: CHASSIS,
+                placement: a.closest('.tool-cta') ? 'cta' : 'inline'
+            });
+            return;
+        }
+
+        var lower = href.toLowerCase();
+        if (lower.indexOf('http://') === 0 || lower.indexOf('https://') === 0) {
+            var host = '';
+            try { host = new URL(href, window.location.href).hostname; }
+            catch (err) { host = 'unknown'; }
+            host = strip(host);
+            if (host && host !== strip(window.location.hostname)) {
+                send('outbound_click', { destination: host, chassis: CHASSIS });
+            }
+            return;
+        }
+
+        if (href.indexOf('mailto:') === 0) {
+            send('feedback_click', { chassis: CHASSIS });
+        }
+    }, true);
+})();
+</script>
+
+</body>
+</html>

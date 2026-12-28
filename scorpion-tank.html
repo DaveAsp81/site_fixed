@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-T2794K8B9W"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-T2794K8B9W');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Every Scorpion Light Tank variant ranked. An AC/5 in a turret for 306 Battle Value, why you buy four, and which of the fifteen versions to use.">
+    <meta name="keywords" content="Scorpion Light Tank BattleTech, Scorpion tank, Scorpion variants, cheap BattleTech tank, Quikscell, Periphery militia, BattleTech combat vehicles, Budget Tank">
+    <title>Scorpion Light Tank: Every Variant Ranked | BattleTech HQ</title>
+    <link rel="canonical" href="https://battletechhq.com/scorpion-tank">
+    <meta property="og:title" content="Scorpion Light Tank: Every Variant Ranked">
+    <meta property="og:description" content="All 15 Scorpion Light Tank variants ranked, and how to win games with the cheapest tank in the Quikscell catalogue.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://battletechhq.com/scorpion-tank">
+    <meta property="og:image" content="https://battletechhq.com/assets/images/og/scorpion-tank.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:site_name" content="BattleTech HQ">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Scorpion Light Tank: Every Variant Ranked">
+    <meta name="twitter:description" content="All 15 Scorpion Light Tank variants ranked, and how to win games with the cheapest tank in the Quikscell catalogue.">
+    <meta name="twitter:image" content="https://battletechhq.com/assets/images/og/scorpion-tank.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+    <meta name="theme-color" content="#ff8c00">
+    <style>
+        .mech-hero {
+            background: linear-gradient(135deg, rgba(255,140,0,0.12), rgba(20,20,20,0.98));
+            border: 2px solid #ff8c00;
+            border-radius: 12px;
+            padding: 36px;
+            margin: 40px 0 30px;
+        }
+        .mech-hero h1 { color: #ff8c00; font-size: 2.2rem; margin: 0 0 6px; }
+        .mech-hero-grid {
+            display: flex;
+            gap: 34px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+        .mech-hero-grid .verdict-box { flex: 1; min-width: 300px; }
+        .mech-schematic {
+            flex: 0 0 240px;
+            margin: 0;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid #2a2a2a;
+            border-radius: 8px;
+            padding: 18px 18px 14px;
+        }
+        .mech-schematic img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+        }
+        .mech-schematic figcaption {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.74rem;
+            line-height: 1.5;
+            letter-spacing: 0.02em;
+            color: #777;
+            margin-top: 14px;
+            border-top: 1px solid #262626;
+            padding-top: 10px;
+        }
+        @media (max-width: 640px) {
+            .mech-schematic { flex: 0 0 100%; max-width: 260px; margin: 0 auto; }
+        }
+        .mech-hero .sub {
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #888;
+            font-size: 0.8rem;
+            margin-bottom: 22px;
+        }
+        .verdict-box {
+            background: rgba(0,0,0,0.35);
+            border-left: 3px solid #ff8c00;
+            padding: 20px 24px;
+            border-radius: 0 8px 8px 0;
+        }
+        .verdict-box p { color: #ddd; line-height: 1.75; margin: 0 0 12px; }
+        .verdict-box p:last-child { margin-bottom: 0; }
+
+        .breadcrumb {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #777;
+            margin: 24px 0 0;
+        }
+        .breadcrumb a { color: #ff8c00; text-decoration: none; }
+
+        .mech-body h2 {
+            color: #ff8c00;
+            font-size: 1.5rem;
+            margin: 48px 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #2a2a2a;
+        }
+        .mech-body h3 { color: #e8e8e8; font-size: 1.12rem; margin: 0; }
+        .mech-body p { color: #c8c8c8; line-height: 1.8; margin: 0 0 18px; max-width: 800px; }
+        .mech-body ul { color: #c8c8c8; line-height: 1.8; max-width: 800px; }
+        .mech-body li { margin-bottom: 8px; }
+
+        .heat-callout {
+            background: rgba(176,58,36,0.10);
+            border: 1px solid rgba(176,58,36,0.45);
+            border-radius: 10px;
+            padding: 24px 28px;
+            margin: 26px 0;
+        }
+        .heat-callout h3 { color: #e07a5f; margin-bottom: 14px; }
+        .heat-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.92rem; }
+        .heat-table th {
+            text-align: left;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            color: #999;
+            padding: 8px 10px;
+            border-bottom: 1px solid #333;
+        }
+        .heat-table td { padding: 8px 10px; border-bottom: 1px solid #222; color: #ccc; }
+        .heat-table td.bad { color: #e07a5f; font-weight: 600; }
+
+        .vcard {
+            background: rgba(20,20,20,0.98);
+            border: 1px solid #2a2a2a;
+            border-left: 3px solid #ff8c00;
+            border-radius: 8px;
+            padding: 22px 24px;
+            margin-bottom: 18px;
+        }
+        .vcard-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 8px; }
+        .vstats {
+            font-family: 'Courier New', monospace;
+            font-size: 0.82rem;
+            color: #8a8a8a;
+            line-height: 1.7;
+            margin: 0 0 12px;
+        }
+        .vcard p:last-child { margin-bottom: 0; }
+
+        .tier {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 3px 11px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+        .tier-pick { background: rgba(90,160,90,0.18); border: 1px solid rgba(90,160,90,0.5); color: #7fbf7f; }
+        .tier-solid { background: rgba(255,140,0,0.15); border: 1px solid rgba(255,140,0,0.45); color: #ff8c00; }
+        .tier-situational { background: rgba(140,140,140,0.15); border: 1px solid rgba(140,140,140,0.4); color: #aaa; }
+        .tier-trap { background: rgba(176,58,36,0.18); border: 1px solid rgba(176,58,36,0.5); color: #e07a5f; }
+
+        .rubric {
+            background: rgba(20,20,20,0.98);
+            border: 1px solid #2a2a2a;
+            border-radius: 8px;
+            padding: 8px 24px;
+            margin: 20px 0 14px;
+        }
+        .rubric-row {
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+            padding: 16px 0;
+            border-bottom: 1px solid #1e1e1e;
+        }
+        .rubric-row:last-child { border-bottom: none; }
+        .rubric-row .tier { flex: 0 0 96px; text-align: center; margin-top: 3px; }
+        .rubric-row p { margin: 0; color: #bbb; font-size: 0.94rem; line-height: 1.65; }
+        .rubric-note {
+            font-size: 0.87rem !important;
+            color: #888 !important;
+            line-height: 1.7 !important;
+            border-left: 2px solid #333;
+            padding-left: 16px;
+        }
+
+        .table-wrap { overflow-x: auto; margin: 22px 0 10px; }        .vtable { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 900px; }
+        .vtable th {
+            text-align: left;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            font-size: 0.72rem;
+            color: #999;
+            padding: 10px;
+            border-bottom: 1px solid #333;
+            position: sticky;
+            top: 0;
+            background: #0e0e0e;
+        }
+        .vtable td { padding: 9px 10px; border-bottom: 1px solid #1e1e1e; color: #bbb; vertical-align: top; }
+        .vtable tr.era-row th {
+            color: #ff8c00;
+            background: rgba(255,140,0,0.07);
+            font-size: 0.75rem;
+            position: static;
+        }
+        .vtable td.vname { color: #e8e8e8; font-weight: 600; white-space: nowrap; }
+        .vtable td.wpn { color: #999; font-size: 0.82rem; }
+        .vtable td.num { font-family: 'Courier New', monospace; white-space: nowrap; }
+        .beaten {
+            display: block;
+            margin-top: 6px;
+            font-size: 0.72rem;
+            color: #8a6a5f;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 0.03em;
+            white-space: nowrap;
+        }
+
+        .fam {
+            background: rgba(20,20,20,0.98);
+            border: 1px solid #2a2a2a;
+            border-top: 3px solid #3d7ea6;
+            border-radius: 8px;
+            padding: 20px 22px;
+        }
+        .fam-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin: 22px 0; }
+
+        .tool-cta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin: 30px 0 10px;
+        }
+        .tool-cta a {
+            display: block;
+            background: rgba(20,20,20,0.98);
+            border: 1px solid #2a2a2a;
+            border-left: 3px solid #ff8c00;
+            border-radius: 8px;
+            padding: 22px 24px;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .tool-cta a:hover { border-color: #ff8c00; background: rgba(255,140,0,0.06); }
+        .tool-cta strong { color: #ff8c00; display: block; margin-bottom: 6px; font-size: 1.05rem; }
+        .tool-cta span { color: #999; font-size: 0.9rem; line-height: 1.6; }
+
+        .faq h3 { color: #ff8c00; font-size: 1.05rem; margin: 26px 0 8px; }
+
+        .srcnote {
+            font-size: 0.82rem;
+            color: #777;
+            border-top: 1px solid #2a2a2a;
+            padding-top: 18px;
+            margin-top: 44px;
+            line-height: 1.7;
+            max-width: 800px;
+        }
+        .mech-plate {
+            margin: 28px 0;
+            padding: 0;
+            background: #0d0d0d;
+            border: 1px solid #2a2a2a;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .mech-plate img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+        }
+        .mech-plate figcaption {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.76rem;
+            line-height: 1.6;
+            color: #777;
+            padding: 12px 18px 14px;
+            border-top: 1px solid #262626;
+        }
+        .voice-note {
+            background: rgba(61,126,166,0.08);
+            border-left: 3px solid #3d7ea6;
+            border-radius: 0 8px 8px 0;
+            padding: 14px 20px;
+            margin: 26px 0 0;
+            color: #9db4c4;
+            font-size: 0.92rem;
+            line-height: 1.7;
+            max-width: 820px;
+        }
+        .voice-note strong { color: #bcd4e4; }
+    </style>
+    <link rel="manifest" href="/site.webmanifest">
+    <script defer src="/assets/js/site.js"></script>
+    <script type="application/ld+json" data-sd="site">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://battletechhq.com/scorpion-tank#article","headline":"Scorpion Light Tank: Every Variant Ranked","description":"Every Scorpion Light Tank variant ranked. An AC/5 in a turret for 306 Battle Value, why you buy four, and which of the fifteen versions to use.","image":"https://battletechhq.com/assets/images/og/scorpion-tank.jpg","url":"https://battletechhq.com/scorpion-tank","mainEntityOfPage":"https://battletechhq.com/scorpion-tank","author":{"@id":"https://battletechhq.com/about#david-white"},"publisher":{"@id":"https://battletechhq.com/#organization"},"isPartOf":{"@id":"https://battletechhq.com/#website"},"inLanguage":"en","datePublished":"2026-12-28","dateModified":"2026-12-28","breadcrumb":{"@id":"https://battletechhq.com/scorpion-tank#breadcrumb"},"articleSection":"Vehicle Guides"},{"@type":"BreadcrumbList","@id":"https://battletechhq.com/scorpion-tank#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://battletechhq.com/"},{"@type":"ListItem","position":2,"name":"Vehicles","item":"https://battletechhq.com/mechs#vehicles"},{"@type":"ListItem","position":3,"name":"Scorpion Light Tank","item":"https://battletechhq.com/scorpion-tank"}]},{"@type":"Person","@id":"https://battletechhq.com/about#david-white","name":"David White","url":"https://battletechhq.com/about","sameAs":["https://www.youtube.com/@DaveAsp81","https://www.reddit.com/user/daveasp1981"]},{"@type":"Organization","@id":"https://battletechhq.com/#organization","name":"BattleTech HQ","url":"https://battletechhq.com/","logo":{"@type":"ImageObject","url":"https://battletechhq.com/assets/images/icon-512.png","width":512,"height":512},"sameAs":["https://www.youtube.com/@DaveAsp81"]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+    <header>
+    <div class="header-content">
+        <a href="/" class="logo">BattleTech HQ</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+            <span aria-hidden="true">&#9776;</span> Menu
+        </button>
+        <nav id="site-nav" aria-label="Main">
+            <ul>
+                <li><a href="/lance-builder">Lance Builder</a></li>
+                <li><a href="/tools">Tools</a></li>
+                <li><a href="/mechs" aria-current="page">Mech Guides</a></li>
+                <li><a href="/guides">Articles</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a class="nav-search" href="/search"><span aria-hidden="true">&#9906;</span> Search</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+<main id="main">
+
+    <div class="container">
+        <p class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/mechs#vehicles">Vehicles</a> &rsaquo; Scorpion Light Tank</p>
+        <div class="mech-hero vehicle-hero">
+            <h1>Scorpion Light Tank</h1>
+            <p class="sub">25 tons &middot; Tracked &middot; Inner Sphere &middot; 15 variants &middot; 2807 to 3089</p>
+            <div class="mech-hero-grid">
+            <figure class="mech-schematic">
+                <picture>
+                    <source srcset="assets/images/scorpion-tank-schematic.webp" type="image/webp">
+                    <img src="assets/images/scorpion-tank-schematic.png"
+                         alt="Illustration of a Scorpion Light Tank, a low tracked vehicle with a long autocannon in a wide flat turret"
+                         width="309" height="207" loading="eager" decoding="async">
+                </picture>
+                <figcaption>The Budget Tank. It comes with most of the parts.</figcaption>
+            </figure>
+            <div class="verdict-box">
+                <p>The cheapest tank that still has a proper gun on it. Buy four. One won't start.</p>
+                <p>Quikscell brought it out in 2807 and has been apologising for it since. They call it the Budget Tank. New ones have been known to turn up with bits missing, and I don't mean small bits. I once opened a crate and found a turret, a hull, and a note.</p>
+                <p><strong>But look at the price.</strong> An AC/5 in a turret and a machine gun, for 306 Battle Value. It will reach eighteen hexes and do five points when it gets there. On the edge of the Periphery, where a working 'Mech is something people travel to see, that's an army.</p>
+                <p>It has two crew, armour 2, and it cruises at four. It isn't fast, or tough, or accurate. Nobody has ever been frightened by a Scorpion. People have been frightened by twelve of them, though, and there's a famous training scenario about exactly that.</p>
+                <p>This is the tank. There's also a four-legged 'Mech called the Scorpion, which has its own problems.</p>
+                <p><strong>What it is.</strong> Twenty-five tons on tracks, a 100-rated combustion engine, a crew of two. 15 variants rated here, from 2807 to 3089.</p>
+            </div>
+            </div>
+        </div>
+
+        <div class="mech-body">
+
+            <h2>Why it earns its tonnage</h2>
+            <p>Numbers, and nothing else. Four Scorpions cost 1224 Battle Value, which is less than most heavy 'Mechs, and put four AC/5s on the table from four directions. Shooting at one of them with a real gun is a waste of the gun. Not shooting at them is how you lose armour.</p>
+            <p>They also count as units. They can sit on objectives, block roads, and give you more turns to move before your opponent has to be told your plan.</p>
+            <p><strong>If you can spend more, do.</strong> A <a href="/vedette" style="color:#ff8c00;">Vedette</a> is 475 points and has the same gun with better armour and more speed. The Scorpion is for when you want bodies.</p>
+
+            <h2>What people have put in the turret</h2>
+            <p>The early swaps are the best: LRMs in 2813, SRMs in 2840 and two medium lasers in 2875. All three beat the AC/5 at something and none of them costs much.</p>
+            <p>Later on people got ideas. There's a Capellan minesweeper, a version with a heavy rifle for worlds that can't get autocannon parts, and one with hardened armour that is nearly respectable.</p>
+
+            <div class="heat-callout vehicle-callout">
+                <h3>What changes when it is a tank</h3>
+                <p>No heat. A vehicle never builds heat, so it fires everything that reaches, every turn.</p>
+                <p>Motive damage. Hits can damage the drive system, costing movement or leaving the vehicle immobile. Tracked vehicles like this one are the least likely to suffer it.</p>
+                <p>Crew, not pilot. Critical hits can stun the crew, jam the turret or knock out weapons.</p>
+                <p>The full picture, with how to field tanks next to 'Mechs and Battle Armor, is in <a href="/articles/combined-arms-guide" style="color:#ff8c00;">our combined arms guide</a>.</p>
+            </div>
+
+            <h2>How these are rated</h2>
+            <p>Every verdict below is against <strong>other Scorpion Light Tank configurations</strong>, almost always within the same era. Vehicles use the same rating scale as our 'Mech guides, with one addition: because tank variants often change speed, a variant only counts as beaten if the cheaper one is at least as fast.</p>
+
+            <div class="rubric">
+                <div class="rubric-row"><span class="tier tier-pick">Worth it</span><p>Nothing in its era does the chassis's job better for the money.</p></div>
+                <div class="rubric-row"><span class="tier tier-solid">Solid</span><p>Does the job competently. Another variant does it better or cheaper, but there is no reason to avoid this one.</p></div>
+                <div class="rubric-row"><span class="tier tier-situational">Situational</span><p>Only earns its Battle Value if you specifically need what it carries. C3, artillery, anti-infantry weapons, experimental kit.</p></div>
+                <div class="rubric-row"><span class="tier tier-trap">Trap</span><p>Another variant in the same era, at no more than 3 percent above its Battle Value, matches or beats it on every Alpha Strike damage band, on armour, on structure and on movement, and carries every special ability it has.</p></div>
+            </div>
+            <p class="rubric-note">Only the Trap tier is calculated, from the variant data rather than by me. The other three are my opinion. None of the 15 Scorpion Light Tank variants fail the Trap test. <a href="/rating-scale" style="color:#ff8c00;">The full rating scale is here</a>.</p>
+
+            <h2>The variants worth arguing about</h2>
+            <p>All 15 are in the table further down. These are the ones that change how you think about the chassis.</p>
+
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>Scorpion Light Tank: the original</h3>
+    <span class="tier tier-solid">Solid</span>
+  </div>
+  <p class="vstats">25 tons &middot; BV 306 &middot; PV 11 &middot; Brawler &middot; 2807<br>
+  Cruise 4 / Flank 6 &middot; Tracked &middot; AS 1/1/1, armour 2, structure 2<br>
+  1x AC/5, 1x machine gun</p>
+  <p>306 Battle Value. 1/1/1 with a turret. The best thing I can say is that you'll never be upset to lose one.</p>
+</div>
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>Scorpion Light Tank (LRM): the useful one</h3>
+    <span class="tier tier-pick">Worth it</span>
+  </div>
+  <p class="vstats">25 tons &middot; BV 425 &middot; PV 14 &middot; Missile Boat &middot; 2813<br>
+  Cruise 4 / Flank 6 &middot; Tracked &middot; AS 1/1/1, armour 3, structure 2<br>
+  1x LRM 10, 1x LRM 5</p>
+  <p>Fifteen missiles a turn, indirect fire, and armour 3 for 425. It sits behind a hill where nobody can hit it. That suits a Scorpion very well.</p>
+</div>
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>Scorpion Light Tank (SRM): the ambusher</h3>
+    <span class="tier tier-pick">Worth it</span>
+  </div>
+  <p class="vstats">25 tons &middot; BV 373 &middot; PV 13 &middot; Ambusher &middot; 2840<br>
+  Cruise 4 / Flank 6 &middot; Tracked &middot; AS 2/2/0, armour 2, structure 2<br>
+  2x SRM 6</p>
+  <p>Two SRM 6s for 373. 2/2/0, which is twice what the others do. Park it round a corner and wait.</p>
+</div>
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>Scorpion Light Tank (ML): the laser one</h3>
+    <span class="tier tier-solid">Solid</span>
+  </div>
+  <p class="vstats">25 tons &middot; BV 320 &middot; PV 11 &middot; Ambusher &middot; 2875<br>
+  Cruise 4 / Flank 6 &middot; Tracked &middot; AS 2/1/0, armour 2, structure 2<br>
+  2x medium laser</p>
+  <p>Two medium lasers and no ammunition to explode, 2/1/0 for 320. Good value. It has to get close, and it isn't built for close.</p>
+</div>
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>Scorpion Light Tank (MRM): the shotgun</h3>
+    <span class="tier tier-solid">Solid</span>
+  </div>
+  <p class="vstats">25 tons &middot; BV 469 &middot; PV 13 &middot; Brawler &middot; 3060<br>
+  Cruise 4 / Flank 6 &middot; Tracked &middot; AS 2/2/0, armour 2, structure 2<br>
+  1x MRM 20</p>
+  <p>An MRM 20 for 469. 2/2/0. Lots of missiles and they go more or less where you point them.</p>
+</div>
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>Scorpion Light Tank (LAC): the pointless one</h3>
+    <span class="tier tier-situational">Situational</span>
+  </div>
+  <p class="vstats">25 tons &middot; BV 289 &middot; PV 10 &middot; Brawler &middot; 3072<br>
+  Cruise 4 / Flank 6 &middot; Tracked &middot; AS 1/0*/0*, armour 2, structure 2<br>
+  2x light AC/2</p>
+  <p>289 points, and it does almost nothing at any range. The cheapest Scorpion of all, which is the only reason to look at it.</p>
+</div>
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>Scorpion Light Tank (Hardened): the tough one</h3>
+    <span class="tier tier-solid">Solid</span>
+  </div>
+  <p class="vstats">25 tons &middot; BV 477 &middot; PV 14 &middot; Brawler &middot; 3089<br>
+  Cruise 4 / Flank 6 &middot; Tracked &middot; AS 1/1/0, armour 4, structure 2<br>
+  1x light AC/5, 1x machine gun</p>
+  <p>Eight tons of hardened armour, a fuel cell engine and CASE. Armour 4 for 477. It takes some killing. It doesn't do much back.</p>
+</div>
+            <div class="vcard">
+  <div class="vcard-head">
+    <h3>Scorpion Light Tank (Ultra): the quick one</h3>
+    <span class="tier tier-solid">Solid</span>
+  </div>
+  <p class="vstats">25 tons &middot; BV 425 &middot; PV 13 &middot; Brawler &middot; 3083<br>
+  Cruise 5 / Flank 8 &middot; Tracked &middot; AS 1/1/1, armour 2, structure 2<br>
+  1x Ultra AC/5</p>
+  <p>A fuel cell engine lets it cruise at five. One ton of ammunition for an Ultra AC/5 doesn't last long now that you can fire it twice every turn without a jam.</p>
+</div>
+
+            <h2>On the table</h2>
+            <p><strong>Crewing one.</strong> Bring at least three and spread them out. Keep them at twelve to eighteen hexes, in cover, and have all of them fire at the same thing. Move the ones on the flanks to threaten objectives. Don't let them bunch up, and don't get sentimental. If your opponent spends a whole turn killing two Scorpions, you're winning.</p>
+            <p><strong>Opposing one.</strong> Get close and use small weapons. Machine guns, medium lasers, SRMs and kicks all finish a Scorpion, and it would be silly to spend a Gauss rifle on one. Fast 'Mechs can work down the line one at a time. The SRM version is the only one that will punish you for coming near, so check which it is.</p>
+
+            <h2>Against OpFor Command</h2>
+            <p>Our <a href="/opfor-command" style="color:#ff8c00;">AI opponent</a> fields vehicles too, and drives them by their Master Unit List role. The 15 Scorpion Light Tank variants split into 9 Brawlers, 3 Missile Boats, 2 Ambushers, 1 Sniper. OpFor plays vehicles without heat and reminds you of motive damage on every order, so a Scorpion Light Tank in the opposing force behaves like a tank, not a &#39;Mech.</p>
+
+            <h2>All 15 variants</h2>
+            <p>Damage figures are the Alpha Strike short, medium and long values. BV is Battle Value 2.0. Movement is cruise and flank in Classic BattleTech hexes.</p>
+
+            <div class="table-wrap">
+                <table class="vtable">
+                    <thead>
+                        <tr><th>Variant</th><th>Intro</th><th>BV</th><th>PV</th><th>Role</th><th>Move</th><th>S/M/L</th><th>Arm/Str</th><th>Specials</th><th>Verdict</th></tr>
+                    </thead>
+                    <tbody>
+<tr class="era-row"><th colspan="10">Early Succession War</th></tr>
+<tr><td class="vname">Standard</td><td>2807</td><td>306</td><td>11</td><td>Brawler</td><td class="num">4/6</td><td class="num">1/1/1</td><td class="num">2/2</td><td class="wpn">EE, SRCH, TUR(1/1/1)</td><td><span class="tier tier-solid">Solid</span></td></tr>
+<tr><td class="vname">(LRM)</td><td>2813</td><td>425</td><td>14</td><td>Missile Boat</td><td class="num">4/6</td><td class="num">1/1/1</td><td class="num">3/2</td><td class="wpn">EE, IF1, SRCH, TUR(1/1/1, IF1)</td><td><span class="tier tier-pick">Worth it</span></td></tr>
+<tr><td class="vname">(SRM)</td><td>2840</td><td>373</td><td>13</td><td>Ambusher</td><td class="num">4/6</td><td class="num">2/2/0</td><td class="num">2/2</td><td class="wpn">EE, SRCH, SRM2/2, TUR(2/2/-, SRM2/2)</td><td><span class="tier tier-pick">Worth it</span></td></tr>
+<tr><td class="vname">(ML)</td><td>2875</td><td>320</td><td>11</td><td>Ambusher</td><td class="num">4/6</td><td class="num">2/1/0</td><td class="num">2/2</td><td class="wpn">CT1, EE, SRCH, TUR(2/1/-)</td><td><span class="tier tier-solid">Solid</span></td></tr>
+<tr class="era-row"><th colspan="10">Clan Invasion</th></tr>
+<tr><td class="vname">(Armor)</td><td>3055</td><td>325</td><td>11</td><td>Brawler</td><td class="num">4/6</td><td class="num">1/1/1</td><td class="num">2/2</td><td class="wpn">EE, SRCH, TUR(0*/1/1)</td><td><span class="tier tier-solid">Solid</span></td></tr>
+<tr><td class="vname">C</td><td>3055</td><td>354</td><td>10</td><td>Sniper</td><td class="num">4/6</td><td class="num">1/0*/0*</td><td class="num">2/2</td><td class="wpn">CASE,  EE,  FLK0*/0*/0*,  SRCH,  TUR(1/0*/0*,  FLK(0*, 0*, 0*)</td><td><span class="tier tier-solid">Solid</span></td></tr>
+<tr><td class="vname">(MRM)</td><td>3060</td><td>469</td><td>13</td><td>Brawler</td><td class="num">4/6</td><td class="num">2/2/0</td><td class="num">2/2</td><td class="wpn">EE, SRCH, TUR(2/2/-)</td><td><span class="tier tier-solid">Solid</span></td></tr>
+<tr class="era-row"><th colspan="10">Civil War</th></tr>
+<tr><td class="vname">(RAC)</td><td>3063</td><td>385</td><td>11</td><td>Brawler</td><td class="num">4/6</td><td class="num">1/1/1</td><td class="num">2/2</td><td class="wpn">EE, SRCH, TUR(1/1/1)</td><td><span class="tier tier-solid">Solid</span></td></tr>
+<tr class="era-row"><th colspan="10">Jihad</th></tr>
+<tr><td class="vname">(LAC)</td><td>3072</td><td>289</td><td>10</td><td>Brawler</td><td class="num">4/6</td><td class="num">1/0*/0*</td><td class="num">2/2</td><td class="wpn">EE, SRCH, TUR(0*/0*/0*)</td><td><span class="tier tier-situational">Situational</span></td></tr>
+<tr><td class="vname">(Minesweeper Prototype)</td><td>3078</td><td>350</td><td>12</td><td>Missile Boat</td><td class="num">3/5</td><td class="num">1/1/1</td><td class="num">2/2</td><td class="wpn">EE, IF1, MSW, SRCH</td><td><span class="tier tier-situational">Situational</span></td></tr>
+<tr class="era-row"><th colspan="10">Early Republic</th></tr>
+<tr><td class="vname">(Thunderbolt)</td><td>3081</td><td>414</td><td>12</td><td>Brawler</td><td class="num">4/6</td><td class="num">1/1/1</td><td class="num">2/2</td><td class="wpn">EE, IF1, SRCH, TUR(1/1/1,  IF1)</td><td><span class="tier tier-solid">Solid</span></td></tr>
+<tr><td class="vname">(Ultra)</td><td>3083</td><td>425</td><td>13</td><td>Brawler</td><td class="num">5/8</td><td class="num">1/1/1</td><td class="num">2/2</td><td class="wpn">CASE, FC, SRCH, TUR(1/1/1)</td><td><span class="tier tier-solid">Solid</span></td></tr>
+<tr><td class="vname">(Minesweeper)</td><td>3087</td><td>452</td><td>14</td><td>Missile Boat</td><td class="num">4/6</td><td class="num">1/1/1</td><td class="num">3/2</td><td class="wpn">CR, FC, IF1, MSW, SRCH</td><td><span class="tier tier-situational">Situational</span></td></tr>
+<tr><td class="vname">(Rifle)</td><td>3088</td><td>338</td><td>11</td><td>Brawler</td><td class="num">4/6</td><td class="num">1/1/1</td><td class="num">2/2</td><td class="wpn">EE, SRCH, TUR(1/1/1)</td><td><span class="tier tier-solid">Solid</span></td></tr>
+<tr><td class="vname">(Hardened)</td><td>3089</td><td>477</td><td>14</td><td>Brawler</td><td class="num">4/6</td><td class="num">1/1/0</td><td class="num">4/2</td><td class="wpn">CASE, CR, FC, SRCH, TUR(1/1/-)</td><td><span class="tier tier-solid">Solid</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Other vehicles doing a similar job</h2>
+
+            <div class="fam-grid">
+<div class="fam">
+  <h3><a href="/vedette" style="color:#e8e8e8;">Vedette Medium Tank</a></h3>
+  <p class="vstats">50 tons &middot; Inner Sphere &middot; 15 variants &middot; BV 458 to 1223</p>
+  <p>The same idea with twice the tonnage. Faster, tougher, and still cheap.</p>
+</div>
+<div class="fam">
+  <h3>Galleon Light Tank</h3>
+  <p class="vstats">30 tons &middot; Inner Sphere &middot; 14 variants &middot; BV 309 to 872</p>
+  <p>Another light tank for people with no money. Lasers instead of the autocannon.</p>
+</div>
+<div class="fam">
+  <h3>Desert Scorpion Light Tank</h3>
+  <p class="vstats">25 tons &middot; Inner Sphere &middot; 1 variants &middot; BV 554 to 554</p>
+  <p>A local rebuild with a fusion engine and a large laser. What the Scorpion could have been, if anyone had paid for it.</p>
+</div>
+</div>
+
+            <p>More vehicle guides: <a href="/ontos" style="color:#ff8c00;">Ontos</a>, <a href="/partisan" style="color:#ff8c00;">Partisan</a>.</p>
+
+, <a href="/demolisher" style="color:#ff8c00;">Demolisher</a>, <a href="/manticore" style="color:#ff8c00;">Manticore</a>, <a href="/schrek" style="color:#ff8c00;">Schrek PPC Carrier</a>, <a href="/bulldog" style="color:#ff8c00;">Bulldog</a>, <a href="/pegasus" style="color:#ff8c00;">Pegasus</a>, <a href="/savannah-master" style="color:#ff8c00;">Savannah Master</a>, <a href="/hetzer" style="color:#ff8c00;">Hetzer</a>, <a href="/srm-carrier" style="color:#ff8c00;">SRM Carrier</a>, <a href="/lrm-carrier" style="color:#ff8c00;">LRM Carrier</a>, <a href="/vedette" style="color:#ff8c00;">Vedette</a>, <a href="/warrior" style="color:#ff8c00;">Warrior VTOL</a>            <h2>Take it to the table</h2>
+
+            <div class="tool-cta">
+                <a href="/lance-builder">
+                    <strong>&#9881; Build a force around it</strong>
+                    <span>Switch on combat vehicles in the Lance Builder, track BV and tonnage live, and print the roster.</span>
+                </a>
+                <a href="/game-tracker">
+                    <strong>&#9876; Track it in a game</strong>
+                    <span>The Game Tracker handles vehicle armour, structure and motive damage alongside your &#39;Mechs.</span>
+                </a>
+            </div>
+
+            <h2>Common questions</h2>
+
+            <div class="faq">
+                <h3>Is the Scorpion Light Tank good?</h3>
+                <p>In groups, yes. One is easy to ignore and easy to kill. Four of them cost 1224 Battle Value and carry four AC/5s in turrets.</p>
+
+                <h3>What is the best Scorpion variant?</h3>
+                <p>The LRM version, because it can fire indirectly from behind cover. The SRM version does the most damage for its price at close range.</p>
+
+                <h3>Is the Scorpion a tank or a &#x27;Mech?</h3>
+                <p>Both exist. This page is about the 25-ton tracked tank. The Scorpion BattleMech is a 55-ton four-legged 'Mech, and it is the one in the Inner Sphere Security Lance force pack.</p>
+
+                <h3>Scorpion or Vedette?</h3>
+                <p>The Vedette is better one for one. It has the same AC/5 with more armour and speed, for 475 Battle Value against 306.</p>
+
+                <h3>Who makes the Scorpion Light Tank?</h3>
+                <p>Quikscell, since 2807. Several other companies have built it too, and it is common in the Periphery.</p>
+
+            </div>
+
+            <p class="srcnote">Stats on this page are generated from our vehicle database, which follows the Master Unit List for Battle Value, Point Value, introduction dates and Alpha Strike values. Weapon loadouts and history are from the Technical Readouts as summarised on <a href="https://www.sarna.net" target="_blank" rel="noopener" style="color:#ff8c00;">Sarna.net</a>. If you spot something wrong, <a href="mailto:DaveAsp81@gmail.com" style="color:#ff8c00;">tell me</a> and I will fix it.</p>
+
+        </div>
+    </div>
+
+    </main>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4>BattleTech HQ</h4>
+            <p>Guides, tools and opinions for the modern MechWarrior, from the
+            <a href="https://www.youtube.com/@DaveAsp81" target="_blank" rel="noopener" style="color:#ff8c00;">BattleTech Down Under</a>
+            YouTube channel. Something wrong or missing?
+            <a href="mailto:DaveAsp81@gmail.com" style="color:#ff8c00;">Tell me</a>.</p>
+            <p style="margin-top:14px;"><a class="bmc-button" href="https://buymeacoffee.com/daveasp" target="_blank" rel="noopener">&#9749; Buy me a coffee</a></p>
+        </div>
+        <div class="footer-section">
+            <h4>Tools</h4>
+            <ul>
+                <li><a href="/lance-builder">Lance Builder</a></li>
+                <li><a href="/game-tracker">Game Tracker</a></li>
+                <li><a href="/dice-roller">Dice Roller</a></li>
+                <li><a href="/opfor-command">OpFor Command</a></li>
+                <li><a href="/campaign">Campaign Tracker</a></li>
+                <li><a href="/scenario-generator">Scenario Generator</a></li>
+                <li><a href="/paint-tool">Paint Tool</a></li>
+                <li><a href="/compare">Mech Compare</a></li>
+                <li><a href="/mech-finder">Mech Finder</a></li>
+                <li><a href="/tools">All tools &rarr;</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h4>Reading</h4>
+            <ul>
+                <li><a href="/articles/battletech-beginner-guide">Start here</a></li>
+                <li><a href="/cheat-sheets">Rules cheat sheets</a></li>
+                <li><a href="/mechs">Mech Guides</a></li>
+                <li><a href="/units">Famous units</a></li>
+                <li><a href="/stockists">Where to buy</a></li>
+                <li><a href="/guides">All guides &amp; articles</a></li>
+                <li><a href="/rating-scale">How guides are rated</a></li>
+                <li><a href="/search">Search the site</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h4>Elsewhere</h4>
+            <ul>
+                <li><a href="https://www.sarna.net" target="_blank" rel="noopener">Sarna.net &mdash; BattleTech Wiki</a></li>
+                <li><a href="https://www.masterunitlist.info" target="_blank" rel="noopener">Master Unit List</a></li>
+                <li><a href="https://megamek.org" target="_blank" rel="noopener">MegaMek &mdash; free digital BT</a></li>
+                <li><a href="https://store.catalystgamelabs.com" target="_blank" rel="noopener">Catalyst Game Labs</a></li>
+                <li><a href="https://battletech.com" target="_blank" rel="noopener">Official BattleTech</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p><a href="/about">About</a> &middot; <a href="/contact">Contact</a> &middot;
+           <a href="/privacy">Privacy</a> &middot;
+           <a href="/affiliate-disclosure">Affiliate disclosure</a> &middot;
+           <a href="/image-credits">Image credits</a></p>
+        <p>&copy; 2026 BattleTech HQ. Unofficial fansite. BattleTech is a registered trademark of Topps Company, Inc.</p>
+        <p class="affiliate-note">As an Amazon Associate I earn from qualifying purchases.</p>
+    </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is the Scorpion Light Tank good?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In groups, yes. One is easy to ignore and easy to kill. Four of them cost 1224 Battle Value and carry four AC/5s in turrets."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the best Scorpion variant?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The LRM version, because it can fire indirectly from behind cover. The SRM version does the most damage for its price at close range."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the Scorpion a tank or a 'Mech?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both exist. This page is about the 25-ton tracked tank. The Scorpion BattleMech is a 55-ton four-legged 'Mech, and it is the one in the Inner Sphere Security Lance force pack."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Scorpion or Vedette?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Vedette is better one for one. It has the same AC/5 with more armour and speed, for 475 Battle Value against 306."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who makes the Scorpion Light Tank?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Quikscell, since 2807. Several other companies have built it too, and it is common in the Periphery."
+      }
+    }
+  ]
+}
+</script>
+
+<script>
+/* Click tracking. Answers the question the pageview count cannot: does a
+   reader of this page go on to use a tool? Fails silently if gtag is absent
+   or blocked, and never interferes with the navigation itself. */
+(function () {
+    var CHASSIS = 'scorpion-tank';
+    var TOOLS = {
+        'lance-builder': 'lance-builder',
+        'opfor-command': 'opfor-command',
+        'game-tracker': 'game-tracker',
+        'campaign': 'campaign-tracker',
+        'paint-tool': 'paint-tool'
+    };
+
+    /* The site serves clean URLs (/opfor-command) but pages may also link
+       with an extension (opfor-command.html). Reduce both to the slug so the
+       lookup works either way, and tolerate a trailing slash. */
+    function slug(href) {
+        var path = href.split('?')[0].split('#')[0];
+        if (path.charAt(path.length - 1) === '/') {
+            path = path.slice(0, -1);
+        }
+        var last = path.split('/').pop().toLowerCase();
+        if (last.slice(-5) === '.html') {
+            last = last.slice(0, -5);
+        }
+        return last;
+    }
+
+    function send(name, params) {
+        if (typeof gtag !== 'function') return;
+        try { gtag('event', name, params); } catch (err) { /* never block */ }
+    }
+
+    function strip(host) {
+        host = (host || '').toLowerCase();
+        return host.indexOf('www.') === 0 ? host.slice(4) : host;
+    }
+
+    document.addEventListener('click', function (ev) {
+        var el = ev.target;
+        if (!el || typeof el.closest !== 'function') return;
+        var a = el.closest('a');
+        if (!a) return;
+
+        var href = a.getAttribute('href') || '';
+        if (!href || href.charAt(0) === '#') return;
+
+        var file = slug(href);
+        if (TOOLS[file]) {
+            send('tool_handoff', {
+                tool: TOOLS[file],
+                chassis: CHASSIS,
+                placement: a.closest('.tool-cta') ? 'cta' : 'inline'
+            });
+            return;
+        }
+
+        var lower = href.toLowerCase();
+        if (lower.indexOf('http://') === 0 || lower.indexOf('https://') === 0) {
+            var host = '';
+            try { host = new URL(href, window.location.href).hostname; }
+            catch (err) { host = 'unknown'; }
+            host = strip(host);
+            if (host && host !== strip(window.location.hostname)) {
+                send('outbound_click', { destination: host, chassis: CHASSIS });
+            }
+            return;
+        }
+
+        if (href.indexOf('mailto:') === 0) {
+            send('feedback_click', { chassis: CHASSIS });
+        }
+    }, true);
+})();
+</script>
+
+</body>
+</html>

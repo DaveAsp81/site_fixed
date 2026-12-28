@@ -80,6 +80,9 @@ GUIDES = {
     "stalker": "Stalker", "raven": "Raven", "blackjack": "Blackjack",
     "wolfhound": "Wolfhound", "orion": "Orion",
     "marauder-ii": "Marauder II", "shadow-cat": "Shadow Cat",
+    "wasp": "Wasp", "stinger": "Stinger", "valkyrie": "Valkyrie",
+    "victor": "Victor", "annihilator": "Annihilator",
+    "mist-lynx": "Koshi",
 }
 
 # What /articles/best-beginner-mechs says about each, keyed by DB chassis.
